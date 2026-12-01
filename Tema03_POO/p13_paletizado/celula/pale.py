@@ -5,6 +5,10 @@ class PalePaletizador:
     def __init__(self):
         self.__cajas: list[CajaEstandar] = []
 
+    @property
+    def cajas(self) -> list[CajaEstandar]:
+        return self.__cajas.copy()
+
     def agregar_caja(self, caja_obj: CajaEstandar) -> None:
         self.__cajas.append(caja_obj)
 
