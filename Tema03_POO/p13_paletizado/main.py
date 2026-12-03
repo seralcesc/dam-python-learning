@@ -5,7 +5,8 @@
 # Ejercicio:   Proyecto 13: Célula de Paletizado Robotizado
 # Descripción: 2 Paquetes: embalaje / celula
 #
-# Acumular cajas del tipo CajaEstandar en una lista tipada con typing y obtener el peso total del palé.
+# Acumular cajas del tipo CajaEstandar en una lista tipada con typing y obtener
+# el peso total del palé.
 #
 # ============================================================
 
@@ -37,6 +38,7 @@ def ejecutar_aplicacion():
     peso_total = pale.calcular_peso_total_kg()
 
     print(
+        f"📦 Palé Célula ROB-01 | {num_cajas} Cajas apiladas | Peso Total: {peso_total:.2f} kg"
         f"📦 Palé Célula ROB-01 | {num_cajas} Cajas apiladas | Peso Total: {peso_total:.2f} kg"
     )
 
