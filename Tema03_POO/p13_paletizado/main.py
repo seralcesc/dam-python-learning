@@ -39,7 +39,6 @@ def ejecutar_aplicacion():
 
     print(
         f"📦 Palé Célula ROB-01 | {num_cajas} Cajas apiladas | Peso Total: {peso_total:.2f} kg"
-        f"📦 Palé Célula ROB-01 | {num_cajas} Cajas apiladas | Peso Total: {peso_total:.2f} kg"
     )
 
 
