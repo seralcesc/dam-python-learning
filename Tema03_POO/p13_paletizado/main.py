@@ -26,9 +26,18 @@ def ejecutar_aplicacion():
 
     print("-------------------------------------------")
 
-    caja1 = CajaEstandar("001")
+    caja1 = CajaEstandar("001", peso_caja1)
+    caja2 = CajaEstandar("002", peso_caja2)
+
+    pale = PalePaletizador()
+    pale.agregar_caja(caja1)
+    pale.agregar_caja(caja2)
+
+    num_cajas = len(pale.cajas)
+    peso_total = pale.calcular_peso_total_kg()
+
     print(
-        f"📦 Palé Célula ROB-01 | {num_cajas} Cajas apiladas | Peso Total: {peso_total} kg"
+        f"📦 Palé Célula ROB-01 | {num_cajas} Cajas apiladas | Peso Total: {peso_total:.2f} kg"
     )
 
 
