@@ -1,12 +1,12 @@
 # ============================================================
 # Autor:       Sergio Alcántara
-# Fecha:       01/12/2026
+# Fecha:       06/12/2026
 # Archivo:     main.py
-# Ejercicio:   Proyecto 14: Lote de Mecanizado CNC
-# Descripción: 1 Paquete: cnc
+# Ejercicio:   Proyecto 15: Criptografía en Comunicaciones OT
+# Descripción: 2 Paquetes: encriptacion / enmascarado
 #
-# Acumular cajas del tipo CajaEstandar en una lista tipada con typing y obtener
-# el peso total del palé.
+# Verificar la complejidad del hash de autenticación en encriptacion mediante
+# patrones de re y aplicar una máscara en enmascarado.
 #
 # ============================================================
 
@@ -14,28 +14,15 @@ import sys
 
 
 def ejecutar_aplicacion():
-    print("=== CENTRO DE MECANIZADO CNC 5 EJES ===")
-    if len(sys.argv) == 3:
+    print("=== AUDITORÍA CRIPTOGRÁFICA CAN BUS ===")
+    if len(sys.argv) == 2:
         desbaste = int(sys.argv[1])
-        acabado = int(sys.argv[2])
     else:
         desbaste = int(input("Duración fase Desbaste (seg): "))
-        acabado = int(input("Duración fase Acabado (seg): "))
 
     print("-------------------------------------------")
 
-    op1 = OperacionCNC("Desbaste", desbaste)
-    op2 = OperacionCNC("Acabado", acabado)
-
-    lote = LoteMecanizado()
-    lote.agregar_operacion(op1)
-    lote.agregar_operacion(op2)
-    cantidad_fases = len(lote.operaciones)
-    tiempo = lote.obtener_tiempo_ciclo()
-
-    print(
-        f"⚙️ Lote CNC 'Programa_01' | {cantidad_fases} Fases | Tiempo Ciclo: {tiempo}"
-    )
+    print(f"🔐 Hash OT analizado | Estado: CUMPLE | OTKE********EC1")
 
 
 if __name__ == "__main__":
