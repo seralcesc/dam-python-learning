@@ -4,6 +4,15 @@
 
 Una lista guarda varios elementos en orden. Se escribe entre corchetes, `[ ]`, y es **mutable**: se pueden sustituir, añadir o eliminar elementos en la misma lista.
 
+## Cómo funciona
+
+Una lista resulta útil cuando la cantidad de datos puede cambiar, por ejemplo al anotar precios de una compra. El nombre antes del punto permite ver **qué lista** recibe una operación: en `numeros.append(7)`, no se modifica el `7`, se modifica `numeros`.
+
+- Corchetes para elegir: `numeros[1]` intenta leer el segundo elemento.
+- Corchetes seguidos de una asignación para sustituir: `numeros[1] = 7` cambia ese elemento sin aumentar la longitud.
+- Método para cambiar el tamaño: `numeros.append(7)` añade una nueva posición al final.
+- Una posición se cuenta desde cero y debe existir para leerla o sustituirla. En cambio, un valor es el dato almacenado y puede repetirse.
+
 ## Crear y acceder
 
 ```python
@@ -15,6 +24,7 @@ print(numeros[-1])     # 40: última posición.
 print(numeros[1:3])    # [20, 30]: empieza en 1, termina antes de 3.
 print(numeros[::2])    # [10, 30]: toma un elemento de cada dos.
 
+# Se sobrescribe solo la posición 1; la lista sigue teniendo cuatro elementos.
 numeros[1] = 99
 print(numeros)         # [10, 99, 30, 40]
 ```
@@ -27,10 +37,12 @@ En `numeros.extend([1, 2])`, `numeros` es la lista que cambia, `extend` es el no
 
 ```python
 numeros = [10, 20]
+# Se amplía la lista existente con cada elemento del argumento.
 numeros.extend([1, 2])
 print(numeros)          # [10, 20, 1, 2]
 
 numeros = [10, 20]
+# Se añade el argumento entero como un elemento anidado.
 numeros.append([1, 2])
 print(numeros)          # [10, 20, [1, 2]]: la lista entera es un elemento.
 
@@ -81,6 +93,7 @@ print(datos)                # [3, 3, 2, 1]
 datos.reverse()             # Invierte el orden actual; no ordena por valor.
 print(datos)                # [1, 2, 3, 3]
 
+# Crear una copia permite añadir elementos sin cambiar el tamaño de la lista original.
 copia = datos.copy()
 copia.append(9)
 print(datos, copia)         # [1, 2, 3, 3] [1, 2, 3, 3, 9]

@@ -12,4 +12,5 @@ Tipos, operaciones, texto, control de flujo, listas, tuplas y patrones.
 - [Bucles y patrones de resolución](06_bucles_y_patrones.md): `for`, `while`, `range()`, centinela, media.
 - [Listas](07_listas.md): acceso, cambios y métodos de listas.
 - [Tuplas](09_tuplas.md): sintaxis, desempaquetado e inmutabilidad.
+- [Diccionarios](10_diccionarios.md): claves y valores, consultas y recuento de apariciones.
 - [Expresiones regulares con re](08_expresiones_regulares.md): `re`, `search()`, `fullmatch()`, `groups()`, `sub()`.

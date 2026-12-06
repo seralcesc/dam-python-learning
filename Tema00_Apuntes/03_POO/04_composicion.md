@@ -4,6 +4,12 @@
 
 Una clase compone objetos de otra cuando los utiliza como partes de su propio estado. Un palé contiene cajas; no es una caja.
 
+## Cómo funciona
+
+Un palé puede contener varias cajas. La lista se inicializa vacía cuando se crea el palé y cada llamada a `pale.agregar(caja)` recibe **una caja completa**, no solo su peso. Así el palé conserva el objeto y puede consultar sus atributos.
+
+En `sum(caja.peso_kg for caja in self._cajas)`, `for caja in self._cajas` recorre las cajas, `caja.peso_kg` obtiene un número de cada una y `sum()` agrega esos números. Sin cajas, no hay números que sumar y el resultado es `0`.
+
 ```python
 class Caja:
     def __init__(self, peso_kg):
@@ -11,12 +17,15 @@ class Caja:
 
 class Pale:
     def __init__(self):
+        # Cada objeto Pale crea su propia lista.
         self._cajas = []
 
     def agregar(self, caja):
+        # append incorpora la referencia al objeto Caja como un elemento más.
         self._cajas.append(caja)
 
     def peso_total(self):
+        # Se suman los pesos, no los objetos Caja.
         return sum(caja.peso_kg for caja in self._cajas)
 
     @property

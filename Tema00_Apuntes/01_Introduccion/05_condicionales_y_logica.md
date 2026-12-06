@@ -4,6 +4,14 @@
 
 Una condición decide qué bloque se ejecuta. En `if / elif / else` se ejecuta como máximo una rama; varios `if` separados pueden ejecutarse en la misma vuelta.
 
+## Cómo funciona
+
+Una comparación como `nota >= 5` devuelve `True` o `False`. `if` comprueba ese resultado; los dos puntos anuncian el bloque y la sangría marca qué instrucciones pertenecen a la condición.
+
+- `if` abre la comprobación; `elif` se evalúa solo si las ramas anteriores fallaron; `else` se ejecuta si no se cumplió ninguna.
+- `and` exige ambas condiciones; `or` exige al menos una; `not` invierte el resultado.
+- Un `if` dentro de otro permite comprobar algo solo después de superar la primera condición, por ejemplo, comprobar si un número es par solo cuando está en el intervalo.
+
 ```python
 edad = 17
 print(edad == 18, edad != 18, edad < 18)  # False True True
@@ -14,8 +22,10 @@ print(edad < 0 or edad > 120)  # False
 
 ```python
 nota = 8
+# Con 8, esta primera prueba da False y se pasa al elif.
 if nota >= 9:
     resultado = "Sobresaliente"
+# Tras encontrar una condición verdadera, se omite el else.
 elif nota >= 5:
     resultado = "Aprobado"
 else:
@@ -25,6 +35,7 @@ print(resultado)  # Aprobado
 
 ```python
 inicio, fin, numero = 1, 10, 4
+# La comprobación interior solo se ejecuta si el número está en el intervalo.
 if inicio <= numero <= fin:
     if numero % 2 == 0:
         print("Dentro del intervalo y par")

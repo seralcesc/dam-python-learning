@@ -4,16 +4,27 @@
 
 Una clase define datos y comportamiento. Cada instancia tiene sus propios atributos asignados mediante `self`; los atributos de clase se consultan en común mientras no se oculten en la instancia.
 
+## Cómo funciona
+
+En `coche_a = Coche("A")`, `Coche` es la clase, `"A"` es el modelo que recibe el parámetro `modelo` y `coche_a` guarda la instancia creada. `self` representa **esa instancia**: Python lo proporciona al llamar, por lo que no se escribe `Coche(self, "A")`.
+
+- `self.modelo = modelo` copia a la instancia el valor recibido como argumento.
+- `ruedas = 4`, fuera de los métodos, es un atributo de la clase. Las instancias pueden consultarlo.
+- `coche_a.describir()` llama a un método de ese objeto. Su `self.modelo` se refiere al modelo de `coche_a`, no al del otro coche.
+
 ```python
 class Coche:
+    # El valor se declara en la clase y sirve como valor común.
     ruedas = 4
 
     def __init__(self, modelo):
+        # El atributo pertenece al objeto; el parámetro solo existe durante la llamada.
         self.modelo = modelo
 
     def describir(self):
         return f"{self.modelo}: {self.ruedas} ruedas"
 
+# Esta llamada crea un objeto nuevo y pasa el texto al inicializador.
 coche_a = Coche("A")
 coche_b = Coche("B")
 print(coche_a.describir(), coche_b.describir())  # A: 4 ruedas B: 4 ruedas

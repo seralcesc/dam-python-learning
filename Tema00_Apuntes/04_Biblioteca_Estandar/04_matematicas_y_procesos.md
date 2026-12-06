@@ -4,11 +4,18 @@
 
 Los módulos de la biblioteca estándar se importan según la tarea. Las funciones incorporadas, como `abs()` y `pow()`, no requieren importación.
 
+## Cómo funciona
+
+Hay dos usos distintos en esta ficha. Las funciones matemáticas reciben valores y devuelven un cálculo: en `math.pow(2, 3)`, `2` es la base y `3`, el exponente; `math.ceil(1.2)` devuelve el entero inmediatamente superior o igual a `1.2`.
+
+Un proceso es otro programa en ejecución. En `subprocess.run([...])`, el primer elemento de la lista indica qué programa se ejecuta y los demás son los argumentos que se le pasan. En el ejemplo, `sys.executable` selecciona el intérprete actual y `-c` le pide ejecutar el texto que viene a continuación.
+
 ```python
 import math
 from statistics import mean
 from fractions import Fraction
 
+# La base y el exponente no se pueden intercambiar sin cambiar el resultado.
 print(math.pow(2, 3))                     # 8.0
 print(math.fabs(-0.4))                     # 0.4
 print(math.sqrt(3 ** 2 + 4 ** 2))         # 5.0
@@ -26,9 +33,13 @@ import subprocess
 import sys
 
 resultado = subprocess.run(
+    # Cada elemento de la lista se pasa por separado al programa.
     [sys.executable, "-c", "print(2 + 3)"],
+    # La salida se recoge en el resultado en lugar de escribirla directamente en la terminal.
     capture_output=True,
+    # La salida capturada se devuelve como texto.
     text=True,
+    # Si el programa falla, se lanza una excepción.
     check=True,
 )
 print(resultado.stdout.strip(), resultado.returncode)  # 5 0

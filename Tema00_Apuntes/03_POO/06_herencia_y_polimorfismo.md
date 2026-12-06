@@ -4,6 +4,12 @@
 
 La herencia expresa una relación «es un tipo de». Una subclase puede reutilizar o sobrescribir comportamiento. El polimorfismo permite llamar a la misma operación con objetos distintos.
 
+## Cómo funciona
+
+La herencia permite reutilizar una parte común. `class Coche(Vehiculo):` indica que un coche es un tipo de vehículo. En el inicializador, `super().__init__(nombre)` delega la preparación del nombre y después `Coche` añade su propio atributo `marchas`.
+
+Sobrescribir significa definir en la subclase un método con el mismo nombre que el heredado. Cuando se llama a `mover()` sobre un coche se utiliza la versión de `Coche`. En cambio, la función `iniciar(objeto)` solo necesita que el argumento sepa responder a `mover()`; no exige que sea un vehículo.
+
 ```python
 class Vehiculo:
     def __init__(self, nombre):
@@ -12,8 +18,10 @@ class Vehiculo:
     def mover(self):
         return "Desplazamiento genérico"
 
+# Entre paréntesis se indica de qué clase se hereda.
 class Coche(Vehiculo):
     def __init__(self, nombre, marchas):
+        # Se pasa nombre al método de inicialización que sigue en la jerarquía.
         super().__init__(nombre)
         self.marchas = marchas
 
@@ -25,6 +33,7 @@ class Barco:
         return "El barco navega"
 
 def iniciar(objeto):
+    # Se llama al método del objeto concreto, sea un coche o un barco.
     return objeto.mover()
 
 coche = Coche("Coche A", 5)

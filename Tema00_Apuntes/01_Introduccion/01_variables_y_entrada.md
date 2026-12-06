@@ -4,7 +4,16 @@
 
 Una variable da nombre a un valor. Las líneas que empiezan por `#` son comentarios y no se ejecutan.
 
+## Cómo funciona
+
+Una variable permite guardar un dato para usarlo después, sin repetir el valor en cada cálculo. En `precio = 2.50`, primero se obtiene el valor de la derecha y después se guarda bajo el nombre de la izquierda. A diferencia de Java, no hace falta escribir el tipo delante del nombre.
+
+- `int` guarda enteros; `float`, números con decimales; `str`, texto; `bool`, `True` o `False`.
+- `input("Cantidad: ")` muestra el mensaje, espera una entrada y devuelve lo escrito como texto.
+- En `int(input("Cantidad: "))` se ejecuta primero lo de dentro: se lee el texto y después `int()` intenta convertirlo. Un código como `"003"` no necesita esa conversión si no se van a hacer operaciones con él.
+
 ```python
+# Primero se guardan los datos; aún no se realiza ningún cálculo.
 unidades = 3            # int
 precio = 2.50           # float
 producto = "Cuaderno"   # str
@@ -15,6 +24,7 @@ unidades += 2           # 5
 ## Conversión de entradas
 
 ```python
+# Las comillas indican que el dato de entrada es texto.
 codigo = "0012"         # Se conserva como texto: los ceros son significativos.
 cantidad = int("12")    # 12
 importe = float("2.5")  # 2.5
@@ -25,6 +35,7 @@ entero = int(12.9)      # 12: trunca hacia cero.
 `input()` siempre devuelve texto. Una lectura de entero se escribe `int(input("Cantidad: "))`. `int("12.5")` y `float("2,5")` provocan `ValueError`.
 
 ```python
+# Las conversiones producen valores numéricos antes de multiplicar.
 unidades = int("3")
 precio = float("2.5")
 total = unidades * precio

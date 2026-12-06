@@ -1,6 +1,6 @@
 # Tema 00 · Apuntes de Python
 
-Guía de consulta rápida para los ejercicios de DAM. Cada ficha reúne una definición breve y ejemplos de casos distintos con su resultado.
+Guía de Python para los ejercicios de DAM. Las fichas explican desde el principio qué resuelve cada herramienta, cómo se leen sus argumentos y cómo cambian los datos al ejecutar el código. Los bloques de puntos clave resumen lo esencial para una consulta posterior.
 
 [Introducción](01_Introduccion/README.md) · [Programación modular](02_ProgramacionModular/README.md) · [Programación orientada a objetos](03_POO/README.md) · [Biblioteca estándar](04_Biblioteca_Estandar/README.md)
 
@@ -18,6 +18,7 @@ Tipos, operaciones, texto, control de flujo, listas, tuplas y patrones.
 | [Bucles y patrones de resolución](01_Introduccion/06_bucles_y_patrones.md) | `for`, `while`, `range()`, centinela, media |
 | [Listas](01_Introduccion/07_listas.md) | Acceso, cambios, `append()`, `insert()`, `extend()`, `remove()` y `pop()` |
 | [Tuplas](01_Introduccion/09_tuplas.md) | Sintaxis, coma final, desempaquetado e inmutabilidad |
+| [Diccionarios](01_Introduccion/10_diccionarios.md) | Claves y valores, `get()`, `items()`, recuentos |
 | [Expresiones regulares con re](01_Introduccion/08_expresiones_regulares.md) | `re`, `search()`, `fullmatch()`, `groups()`, `sub()` |
 
 ## Programación modular

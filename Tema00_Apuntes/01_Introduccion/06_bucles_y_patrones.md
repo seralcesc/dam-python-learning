@@ -4,19 +4,81 @@
 
 `for` recorre elementos; `while` repite mientras una condición sea verdadera. En `range(inicio, fin, paso)`, el primer argumento es el número inicial, el segundo marca el límite que no se incluye y el tercero indica cuánto se suma en cada vuelta. Por ejemplo, `range(1, 6, 2)` empieza en `1`, avanza de dos en dos y se detiene antes de `6`.
 
+## Cómo funciona
+
+Un bucle evita repetir a mano la misma instrucción. La sangría indica qué se repite y qué queda fuera. La diferencia es quién decide la siguiente vuelta.
+
+| Caso | Estructura | Cómo termina |
+| --- | --- | --- |
+| Revisar todas las notas de una lista | `for nota in notas:` | Al acabarse los elementos. |
+| Repetir hasta conseguir un dato válido | `while condicion:` | Cuando la condición sea falsa, o al ejecutar `break`. |
+
+En un `for`, la variable situada antes de `in` recibe un elemento distinto en cada vuelta. En un `while`, se suele preparar el estado antes del bucle, comprobarlo al principio y cambiarlo dentro. Sin ese cambio o una salida, el bucle puede no terminar.
+
 ```python
 print(list(range(1, 6, 2)))  # [1, 3, 5]
 print(list(range(3, 0, -1)))  # [3, 2, 1]
+# enumerate entrega juntos un índice y un elemento; se separan en estas dos variables.
 for indice, letra in enumerate("DAM"):
     print(indice, letra)  # 0 D / 1 A / 2 M
+```
+
+## Seguir un bucle while vuelta a vuelta
+
+La condición se comprueba **antes** de cada vuelta. En el siguiente caso, el contador empieza en `1`. Dentro del bloque se muestra y después se incrementa.
+
+```python
+contador = 1
+
+while contador <= 3:
+    print(contador)   # 1, 2 y 3 en líneas distintas.
+    contador += 1     # Equivale a contador = contador + 1.
+
+print("Fin:", contador)  # Fin: 4; el bucle ya ha terminado.
+```
+
+| Valor al evaluar | ¿Se cumple `contador <= 3`? | Qué pasa |
+| --- | --- | --- |
+| 1 | Sí | Se muestra 1; el contador pasa a 2. |
+| 2 | Sí | Se muestra 2; el contador pasa a 3. |
+| 3 | Sí | Se muestra 3; el contador pasa a 4. |
+| 4 | No | Se salta el bloque y se continúa después del bucle. |
+
+Si el incremento queda fuera de la sangría, la condición seguirá usando el valor inicial y el bucle no avanzará.
+
+## Seguir un bucle for vuelta a vuelta
+
+```python
+notas = [6, 8, 10]
+suma = 0       # Antes del bucle: todavía no se ha leído ninguna nota.
+for nota in notas:
+    suma += nota
+    print(nota, suma)  # 6 6 / 8 14 / 10 24, en líneas distintas.
+
+print(suma / len(notas))  # 8.0: la media se calcula después de pasar por todas.
+```
+
+`nota` es el elemento actual; `suma` guarda el acumulado de todas las vueltas. Si no hay datos, la media no se puede calcular sin comprobar antes la cantidad.
+
+## Qué hacen break y continue
+
+```python
+for numero in (3, -1, 5, 0, 7):
+    if numero == 0:
+        break           # Se sale del bucle entero; no se llega al 7.
+    if numero < 0:
+        continue        # Se salta solo esta vuelta y se pasa al 5.
+    print(numero)       # 3 y 5, en líneas distintas.
 ```
 
 ## Validación y centinela
 
 ```python
 # Simulación de entradas para que el ejemplo se ejecute sin teclado.
+# El iterador simula las respuestas, una detrás de otra.
 entradas = iter([-3, 0, 7])
 while True:
+    # Se obtiene un dato nuevo en cada vuelta; next no vuelve a entregar el anterior.
     numero = next(entradas)
     if numero > 0:
         break
@@ -26,6 +88,7 @@ print(numero)  # 7
 ```python
 total = 0
 for numero in (4, 8, 0, 20):
+    # La comprobación va antes de la suma para no procesar el centinela.
     if numero == 0:  # Centinela; no se procesa.
         break
     total += numero
@@ -49,6 +112,7 @@ for dato in datos:
     if dato > mayor:
         mayor = dato
     if dato < -3:
+        # Solo los datos que pasan el filtro cuentan para la media.
         cantidad += 1
         suma += dato
 print(mayor, suma / cantidad if cantidad else None)  # -2 -6.0

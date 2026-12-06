@@ -4,11 +4,24 @@
 
 Una tupla guarda varios elementos en orden. Suele escribirse entre paréntesis, `( )`, y es **inmutable**: una vez creada no se pueden añadir, eliminar ni sustituir sus elementos.
 
+## Cómo funciona
+
+Una tupla sirve para agrupar valores que forman una unidad fija, por ejemplo dos coordenadas. El acceso por índice se parece al de una lista, pero el resultado no admite cambios de posición.
+
+| Necesidad | Lista | Tupla |
+| --- | --- | --- |
+| Guardar dos valores | `[3, 5]` | `(3, 5)` |
+| Guardar uno | `[3]` | `(3,)` |
+| Cambiar el primero | `lista[0] = 9` | `tupla[0] = 9` falla. |
+
+El desempaquetado no altera la tupla: crea asignaciones a partir de sus posiciones. En `x, y = punto`, `x` recibe el primer valor y `y`, el segundo.
+
 ## Crear una tupla
 
 ```python
 vacia = ()
 punto = (3, 5)
+# La coma, y no la cantidad de paréntesis, hace que sea una tupla de un elemento.
 un_elemento = (3,)
 solo_entero = (3)
 
@@ -28,6 +41,7 @@ print(registro[0])      # Sensor A: primer elemento.
 print(registro[-1])     # True: último elemento.
 print(registro[:2])     # ('Sensor A', 18.5): se obtiene otra tupla.
 
+# El orden de la izquierda debe corresponder al de los elementos del registro.
 nombre, lectura, activo = registro
 print(nombre, lectura, activo)  # Sensor A 18.5 True
 ```
@@ -54,6 +68,7 @@ try:
 except TypeError:
     print("La tupla no admite cambios.")  # La tupla no admite cambios.
 
+# La conversión crea una lista nueva que sí puede modificarse.
 editable = list(punto)
 editable[0] = 9
 nuevo_punto = tuple(editable)
