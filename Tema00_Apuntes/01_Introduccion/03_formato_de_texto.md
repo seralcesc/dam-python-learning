@@ -46,5 +46,5 @@ print(f"Hola {nombre}, tienes {edad} años.")                  # f-string
 ## Errores frecuentes
 
 - Sin la `f`, las llaves se muestran literalmente.
-- `:.2f` cambia **cómo se muestra** el número, no el valor que guardaste.
+- `:.2f` cambia **cómo se muestra** el número, no el valor almacenado.
 - `:.1%` multiplica por 100 al mostrarlo. El valor de entrada es `0.845`, no `84.5`.

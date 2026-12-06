@@ -23,4 +23,8 @@ coche_a.ruedas = 3
 print(coche_a.ruedas, coche_b.ruedas, Coche.ruedas)  # 3 5 5
 ```
 
-`__init__` inicializa la instancia y `self` representa el objeto que está recibiendo la llamada. Asignar `coche_a.ruedas` no modifica `Coche.ruedas`. Las listas mutables que deben ser independientes se crean en `__init__`, no como atributos de clase.
+## Puntos clave
+
+- `__init__` inicializa la instancia y `self` representa el objeto que está recibiendo la llamada.
+- Asignar `coche_a.ruedas` no modifica `Coche.ruedas`.
+- Las listas mutables que deben ser independientes se crean en `__init__`, no como atributos de clase.

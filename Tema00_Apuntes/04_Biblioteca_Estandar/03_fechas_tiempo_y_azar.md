@@ -21,4 +21,10 @@ print(1 <= dado <= 6)  # True; ambos extremos están incluidos.
 print(azar.choice(["A", "B"]) in ("A", "B"))  # True
 ```
 
-`strptime()` convierte texto en fecha; `strftime()` convierte fecha en texto. `time.sleep()` pausa; `time.perf_counter()` permite medir la duración entre dos instantes. `random` no debe utilizarse para credenciales.
+## Puntos clave
+
+- `strptime()` convierte texto en fecha.
+- `strftime()` convierte fecha en texto.
+- `time.sleep()` pausa la ejecución.
+- `time.perf_counter()` permite medir la duración entre dos instantes.
+- `random` no debe utilizarse para credenciales.

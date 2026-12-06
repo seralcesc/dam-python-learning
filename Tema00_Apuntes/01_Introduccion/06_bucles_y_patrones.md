@@ -54,4 +54,8 @@ for dato in datos:
 print(mayor, suma / cantidad if cantidad else None)  # -2 -6.0
 ```
 
-Para detectar números primos se busca un divisor distinto de 1 y del propio número; para números perfectos se suman los divisores propios. En un `while`, la condición debe poder cambiar o existir una salida mediante `break`.
+## Puntos clave
+
+- Para detectar números primos se busca un divisor distinto de 1 y del propio número.
+- Para detectar números perfectos se suman los divisores propios.
+- En un `while`, la condición debe poder cambiar o existir una salida mediante `break`.

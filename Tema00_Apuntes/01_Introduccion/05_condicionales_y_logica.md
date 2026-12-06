@@ -30,4 +30,8 @@ if inicio <= numero <= fin:
         print("Dentro del intervalo y par")
 ```
 
-Precedencia lógica: paréntesis, `not`, `and`, `or`. Cero, cadenas y colecciones vacías se evalúan como falsos; eso **no** convierte `if edad:` en una comprobación de mayoría de edad. Un bisiesto es divisible por 400, o por 4 pero no por 100.
+## Puntos clave
+
+- Precedencia lógica: paréntesis, `not`, `and`, `or`.
+- Cero, cadenas y colecciones vacías se evalúan como falsos; eso **no** convierte `if edad:` en una comprobación de mayoría de edad.
+- Un bisiesto es divisible por 400, o por 4 pero no por 100.

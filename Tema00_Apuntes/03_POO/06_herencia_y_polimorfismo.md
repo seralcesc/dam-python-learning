@@ -48,4 +48,7 @@ print([c.__name__ for c in RelojDigital.mro()])
 # ['RelojDigital', 'Reloj', 'Calendario', 'object']
 ```
 
-En herencia múltiple, el MRO determina dónde se busca cada método. `super()` continúa al siguiente punto del MRO, no necesariamente a un padre concreto.
+## Puntos clave
+
+- En herencia múltiple, el MRO determina dónde se busca cada método.
+- `super()` continúa al siguiente punto del MRO, no necesariamente a un padre concreto.

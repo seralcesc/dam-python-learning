@@ -24,4 +24,8 @@ print(autonomia(16, 2))                  # 8.0; se pasa un número.
 print(Estimador().calcular(bateria, 2))  # 8.0; se pasa el objeto.
 ```
 
-Las anotaciones de tipo documentan la intención; por sí solas no impiden pasar otro tipo al ejecutar. En un proyecto con `modelos/` y `servicios/`, el modelo representa el estado, el servicio resuelve la operación y `main.py` prepara entradas y presenta la salida. La lectura interactiva y los argumentos de terminal pueden compartir el mismo servicio; véase [sys.argv](../04_Biblioteca_Estandar/04_matematicas_y_procesos.md#argumentos-y-procesos).
+## Puntos clave
+
+- Las anotaciones de tipo documentan la intención; por sí solas no impiden pasar otro tipo al ejecutar.
+- En un proyecto con `modelos/` y `servicios/`, el modelo representa el estado, el servicio resuelve la operación y `main.py` prepara entradas y presenta la salida.
+- La lectura interactiva y los argumentos de terminal pueden compartir el mismo servicio; véase [sys.argv](../04_Biblioteca_Estandar/04_matematicas_y_procesos.md#argumentos-y-procesos).

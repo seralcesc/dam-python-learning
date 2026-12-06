@@ -19,4 +19,9 @@ def es_pieza_valida(medida, nominal=10.0, margen=0.5):
 print(es_pieza_valida(10.5), es_pieza_valida(10.6))  # True False
 ```
 
-`print()` muestra información; no sustituye a `return`. Sin un retorno explícito, el resultado es `None`. Las variables creadas dentro de una función son locales. Los parámetros opcionales van después de los obligatorios.
+## Puntos clave
+
+- `print()` muestra información; no sustituye a `return`.
+- Sin un retorno explícito, el resultado es `None`.
+- Las variables creadas dentro de una función son locales.
+- Los parámetros opcionales van después de los obligatorios.

@@ -31,4 +31,8 @@ print(repr(producto))                            # Producto('Cable', 3)
 print(Producto.existencias_validas(-1))          # False
 ```
 
-`__str__` produce una representación legible; `__repr__` resulta útil para depurar. `__eq__`, `__lt__`, `__gt__`, `__add__` y `__sub__` definen el comportamiento de `==`, `<`, `>`, `+` y `-`. Cuando un método de operador no admite el otro tipo, puede devolver `NotImplemented` para dejar que Python pruebe la operación alternativa.
+## Puntos clave
+
+- `__str__` produce una representación legible; `__repr__` resulta útil para depurar.
+- `__eq__`, `__lt__`, `__gt__`, `__add__` y `__sub__` definen el comportamiento de `==`, `<`, `>`, `+` y `-`.
+- Cuando un método de operador no admite el otro tipo, puede devolver `NotImplemented` para dejar que Python pruebe la operación alternativa.

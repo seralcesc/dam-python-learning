@@ -37,4 +37,8 @@ with TemporaryDirectory() as temporal:
 | Comprimir una carpeta completa | `shutil.make_archive()` |
 | Controlar cada entrada | `ZipFile.write(..., arcname=...)` |
 
-La ruta del archivo en disco no es su nombre dentro del ZIP. `with` cierra ambos archivos automáticamente. Para construir y filtrar rutas también puede usarse [pathlib](01_pathlib.md).
+## Puntos clave
+
+- La ruta del archivo en disco no es su nombre dentro del ZIP.
+- `with` cierra ambos archivos automáticamente.
+- Para construir y filtrar rutas también puede usarse [pathlib](01_pathlib.md).

@@ -33,4 +33,9 @@ print("foto.jpg".startswith("foto"))  # True
 print("informe.PDF".lower().endswith((".pdf", ".txt")))  # True
 ```
 
-`split()` devuelve una lista; `partition()` devuelve tres partes y deja el separador vacío si no existe. `join()` espera elementos de tipo `str`. Para patrones más complejos, véase [expresiones regulares](08_expresiones_regulares.md).
+## Puntos clave
+
+- `split()` devuelve una lista.
+- `partition()` devuelve tres partes y deja el separador vacío si no existe.
+- `join()` espera elementos de tipo `str`.
+- Para patrones más complejos, véase [expresiones regulares](08_expresiones_regulares.md).

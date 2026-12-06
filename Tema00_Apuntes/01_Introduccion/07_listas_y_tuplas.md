@@ -38,4 +38,11 @@ copia.append(9)
 print(datos, copia)  # [1, 2, 3, 3] [1, 2, 3, 3, 9]
 ```
 
-`append([1, 2])` añade una sola sublista; `extend([1, 2])` añade dos valores. `remove()` e `index()` lanzan `ValueError` si falta el valor. `pop()` lanza `IndexError` si el índice no existe. La copia de una lista con sublistas es superficial. `(3)` es un entero; `(3,)` es una tupla.
+## Puntos clave
+
+- `append([1, 2])` añade una sola sublista.
+- `extend([1, 2])` añade dos valores.
+- `remove()` e `index()` lanzan `ValueError` si falta el valor.
+- `pop()` lanza `IndexError` si el índice no existe.
+- La copia de una lista con sublistas es superficial.
+- `(3)` es un entero; `(3,)` es una tupla.

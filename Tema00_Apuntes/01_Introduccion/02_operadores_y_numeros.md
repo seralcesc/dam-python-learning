@@ -27,4 +27,10 @@ recargo = base * 10 / 100
 print(recargo, base + recargo)  # 8.0 88.0
 ```
 
-`=` asigna; `+=`, `-=` y similares actualizan. `==` compara. `**`, no `^`, calcula potencias. `max()` y `min()` requieren datos o un valor por defecto.
+## Puntos clave
+
+- `=` asigna un valor.
+- `+=`, `-=` y operadores similares actualizan un valor.
+- `==` compara valores.
+- `**`, no `^`, calcula potencias.
+- `max()` y `min()` requieren datos o un valor por defecto.

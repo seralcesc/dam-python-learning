@@ -34,4 +34,8 @@ resultado = subprocess.run(
 print(resultado.stdout.strip(), resultado.returncode)  # 5 0
 ```
 
-Se pasan ejecutable y argumentos como lista; no hace falta usar un intérprete de comandos. `check=True` transforma un código de error en excepción. `os.name` identifica la familia del sistema, no su versión.
+## Puntos clave
+
+- Se pasan ejecutable y argumentos como lista; no hace falta usar un intérprete de comandos.
+- `check=True` transforma un código de error en excepción.
+- `os.name` identifica la familia del sistema, no su versión.

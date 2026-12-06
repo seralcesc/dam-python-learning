@@ -31,4 +31,8 @@ print(len(pale.cajas), pale.peso_total())  # 2 5.5
 print(len(Pale().cajas))  # 0: cada palé tiene su propia lista.
 ```
 
-La propiedad devuelve una tupla para no exponer la lista interna. Eso no vuelve inmutables las cajas que contiene. La [herencia](06_herencia_y_polimorfismo.md) representa una relación distinta: «es un tipo de».
+## Puntos clave
+
+- La propiedad devuelve una tupla para no exponer la lista interna.
+- Eso no vuelve inmutables las cajas que contiene.
+- La [herencia](06_herencia_y_polimorfismo.md) representa una relación distinta: «es un tipo de».

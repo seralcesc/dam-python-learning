@@ -41,4 +41,8 @@ import math as m
 print(math.sqrt(9), sqrt(9), m.sqrt(9))  # 3.0 3.0 3.0
 ```
 
-Cada archivo importa los nombres que usa. Deben evitarse nombres locales como `math.py` o `random.py` si ocultan módulos de la biblioteca estándar. `__pycache__` contiene archivos generados, no material de consulta.
+## Puntos clave
+
+- Cada archivo importa los nombres que usa.
+- Deben evitarse nombres locales como `math.py` o `random.py` si ocultan módulos de la biblioteca estándar.
+- `__pycache__` contiene archivos generados, no material de consulta.

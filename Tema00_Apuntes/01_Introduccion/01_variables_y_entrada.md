@@ -31,4 +31,7 @@ total = unidades * precio
 print(f"{total:.2f} €")  # 7.50 €
 ```
 
-El patrón **entrada → proceso → salida** separa lectura, cálculo y presentación. El [formato de texto](03_formato_de_texto.md) no altera el valor numérico.
+## Puntos clave
+
+- El patrón **entrada → proceso → salida** separa lectura, cálculo y presentación.
+- El [formato de texto](03_formato_de_texto.md) no altera el valor numérico.

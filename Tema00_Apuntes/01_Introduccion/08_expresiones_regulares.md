@@ -30,4 +30,9 @@ if coincidencia:
     print(ruta, float(valor))  # planta/linea1/temperatura 42.8
 ~~~
 
-`match()` empieza al principio, `search()` busca en cualquier posición y `fullmatch()` exige que coincida todo. `r"…"` conserva las barras del patrón; `\.` representa un punto literal. Si no hay coincidencia, se obtiene `None`: no se llama a `group()` sin comprobarlo. Para validar una IP real resulta preferible el módulo `ipaddress`; una expresión regular que solo cuente dígitos puede aceptar `999` como octeto.
+## Puntos clave
+
+- `match()` empieza al principio, `search()` busca en cualquier posición y `fullmatch()` exige que coincida todo.
+- `r"…"` conserva las barras del patrón; `\.` representa un punto literal.
+- Si no hay coincidencia, se obtiene `None`: no se llama a `group()` sin comprobarlo.
+- Para validar una IP real resulta preferible el módulo `ipaddress`; una expresión regular que solo cuente dígitos puede aceptar `999` como octeto.

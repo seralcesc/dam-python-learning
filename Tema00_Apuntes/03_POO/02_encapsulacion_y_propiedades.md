@@ -35,4 +35,8 @@ except ValueError:
     print(producto.precio)  # 15: el valor anterior se conserva.
 ```
 
-Una propiedad se lee sin paréntesis. Dentro del setter se escribe en `self._precio`; escribir en `self.precio` llamaría al mismo setter de nuevo. Una propiedad sin setter rechaza la asignación pública con `AttributeError`.
+## Puntos clave
+
+- Una propiedad se lee sin paréntesis.
+- Dentro del setter se escribe en `self._precio`; escribir en `self.precio` llamaría al mismo setter de nuevo.
+- Una propiedad sin setter rechaza la asignación pública con `AttributeError`.

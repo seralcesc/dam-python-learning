@@ -30,4 +30,9 @@ with TemporaryDirectory() as carpeta:
     salida.rmdir()
 ```
 
-`unlink()` elimina archivos; `missing_ok=True` evita el error si no existen. `rmdir()` solo elimina carpetas vacías. `iterdir()` recorre un nivel sin garantizar el orden; `glob("*.txt")` filtra y `rglob("*.txt")` recorre subcarpetas. `ruta.parents` permite recorrer los antecesores sin depender de un bucle manual.
+## Puntos clave
+
+- `unlink()` elimina archivos; `missing_ok=True` evita el error si no existen.
+- `rmdir()` solo elimina carpetas vacías.
+- `iterdir()` recorre un nivel sin garantizar el orden; `glob("*.txt")` filtra y `rglob("*.txt")` recorre subcarpetas.
+- `ruta.parents` permite recorrer los antecesores sin depender de un bucle manual.
