@@ -2,7 +2,7 @@
 
 [Índice general](../README.md) · [Índice del bloque](README.md)
 
-Una función agrupa una tarea con nombre. Los parámetros reciben argumentos y `return` entrega el resultado a quien la llama.
+Una función agrupa una tarea con nombre. Un **parámetro** es un nombre que aparece en la definición, como `unidades` en `def coste(unidades, precio=2.50)`. Un **argumento** es el valor que se pasa al llamar: en `coste(3)`, el `3` se asigna a `unidades` y `precio` conserva `2.50`. `return` devuelve el resultado al código que llamó a la función.
 
 ```python
 def coste(unidades, precio=2.50):

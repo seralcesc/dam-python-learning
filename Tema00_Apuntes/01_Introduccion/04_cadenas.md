@@ -13,6 +13,8 @@ print("*" * 4 + texto[-2:])  # ****on
 
 ## Separar y unir
 
+En `texto.split("-", 2)`, `texto` es la cadena que se divide, `"-"` indica por dónde se corta y `2` limita la operación a dos cortes. Por eso se obtienen hasta tres partes. En `"/".join(partes)`, la cadena que llama al método (`"/"`) es el separador; `partes` es la colección de cadenas que se unen.
+
 ```python
 print("  hola   mundo ".split())  # ['hola', 'mundo']
 print("fresa,melón,sandía".split(","))  # ['fresa', 'melón', 'sandía']

@@ -15,6 +15,8 @@ print(Path.cwd().is_absolute(), Path.home().is_absolute())  # True True
 
 ## Crear, recorrer y limpiar
 
+En `salida.mkdir(parents=True, exist_ok=True)`, `salida` es la carpeta que se quiere crear. `parents=True` permite crear también las carpetas intermedias que falten. `exist_ok=True` evita un error si la carpeta de destino ya existe.
+
 ```python
 from pathlib import Path
 from tempfile import TemporaryDirectory

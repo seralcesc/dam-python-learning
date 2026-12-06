@@ -2,7 +2,7 @@
 
 [Índice general](../README.md) · [Índice del bloque](README.md)
 
-`for` recorre elementos; `while` repite mientras una condición sea verdadera. En `range()` el límite final no se incluye.
+`for` recorre elementos; `while` repite mientras una condición sea verdadera. En `range(inicio, fin, paso)`, el primer argumento es el número inicial, el segundo marca el límite que no se incluye y el tercero indica cuánto se suma en cada vuelta. Por ejemplo, `range(1, 6, 2)` empieza en `1`, avanza de dos en dos y se detiene antes de `6`.
 
 ```python
 print(list(range(1, 6, 2)))  # [1, 3, 5]

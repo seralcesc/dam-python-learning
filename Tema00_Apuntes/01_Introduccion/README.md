@@ -10,5 +10,6 @@ Tipos, operaciones, texto, control de flujo, listas, tuplas y patrones.
 - [Cadenas de texto](04_cadenas.md): slicing, `split()`, `partition()`, `join()`, `strip()`.
 - [Comparaciones, lógica y condicionales](05_condicionales_y_logica.md): `if`, `elif`, `and`, `or`, `not`.
 - [Bucles y patrones de resolución](06_bucles_y_patrones.md): `for`, `while`, `range()`, centinela, media.
-- [Listas y tuplas](07_listas_y_tuplas.md): `append()`, `insert()`, `remove()`, `pop()`, `sort()`.
+- [Listas](07_listas.md): acceso, cambios y métodos de listas.
+- [Tuplas](09_tuplas.md): sintaxis, desempaquetado e inmutabilidad.
 - [Expresiones regulares con re](08_expresiones_regulares.md): `re`, `search()`, `fullmatch()`, `groups()`, `sub()`.

@@ -14,6 +14,8 @@ print(re.findall(r"MOT-\d+", texto))            # ['MOT-01', 'MOT-02']
 print(re.sub(r"\d+\.\d+", "[DATO]", texto))      # Sensor MOT-01: [DATO]; MOT-02: [DATO]
 ~~~
 
+En `re.search(patron, texto)`, el primer argumento describe **qué se busca** y el segundo indica **dónde se busca**. Si hay una coincidencia, `.group()` devuelve el trozo de texto encontrado. En `re.sub(patron, reemplazo, texto)`, el segundo argumento es el texto que ocupa el lugar de cada coincidencia.
+
 ## Validar y extraer
 
 ~~~python

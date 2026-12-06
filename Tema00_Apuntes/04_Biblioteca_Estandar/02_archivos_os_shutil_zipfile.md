@@ -39,7 +39,7 @@ with TemporaryDirectory() as temporal:
 
 ## Nombre en disco y nombre dentro del ZIP
 
-En `zip_salida.write(nota, arcname="lecturas/nota.txt")`, `nota` indica el archivo que se lee y `arcname` el nombre con el que aparece al abrir el ZIP.
+`ZipFile(ruta, "w")` abre el ZIP indicado por `ruta` en modo escritura (`"w"`); `"r"` significa lectura. En `zip_salida.write(nota, arcname="lecturas/nota.txt")`, `nota` indica el archivo que se lee y `arcname` el nombre con el que aparece al abrir el ZIP.
 
 - En disco: el ejemplo lee `datos/nota.txt`.
 - Dentro del ZIP: `namelist()` devuelve `['lecturas/nota.txt']`.
