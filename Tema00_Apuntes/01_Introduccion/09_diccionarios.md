@@ -1,6 +1,6 @@
 # Diccionarios
 
-[Índice general](../README.md) · [Introducción](README.md) · [Listas](07_listas.md) · [Tuplas](09_tuplas.md)
+[Índice general](../README.md) · [Introducción](README.md) · [Listas](07_listas.md) · [Tuplas](08_tuplas.md)
 
 Un diccionario guarda pares **clave: valor**. Una lista permite buscar por posición; un diccionario permite buscar por una clave elegida, como el nombre de un producto o el código de un sensor.
 

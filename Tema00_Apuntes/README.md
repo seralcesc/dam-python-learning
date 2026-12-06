@@ -17,9 +17,9 @@ Tipos, operaciones, texto, control de flujo, listas, tuplas y patrones.
 | [Comparaciones, lógica y condicionales](01_Introduccion/05_condicionales_y_logica.md) | `if`, `elif`, `and`, `or`, `not` |
 | [Bucles y patrones de resolución](01_Introduccion/06_bucles_y_patrones.md) | `for`, `while`, `range()`, centinela, media |
 | [Listas](01_Introduccion/07_listas.md) | Acceso, cambios, `append()`, `insert()`, `extend()`, `remove()` y `pop()` |
-| [Tuplas](01_Introduccion/09_tuplas.md) | Sintaxis, coma final, desempaquetado e inmutabilidad |
-| [Diccionarios](01_Introduccion/10_diccionarios.md) | Claves y valores, `get()`, `items()`, recuentos |
-| [Expresiones regulares con re](01_Introduccion/08_expresiones_regulares.md) | `re`, `search()`, `fullmatch()`, `groups()`, `sub()` |
+| [Tuplas](01_Introduccion/08_tuplas.md) | Sintaxis, coma final, desempaquetado e inmutabilidad |
+| [Diccionarios](01_Introduccion/09_diccionarios.md) | Claves y valores, `get()`, `items()`, recuentos |
+| [Expresiones regulares con re](01_Introduccion/10_expresiones_regulares.md) | `re`, `search()`, `fullmatch()`, `groups()`, `sub()` |
 
 ## Programación modular
 

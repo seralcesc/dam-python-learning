@@ -1,6 +1,6 @@
 # Listas
 
-[Índice general](../README.md) · [Introducción](README.md) · [Tuplas](09_tuplas.md)
+[Índice general](../README.md) · [Introducción](README.md) · [Tuplas](08_tuplas.md)
 
 Una lista guarda varios elementos en orden. Se escribe entre corchetes, `[ ]`, y es **mutable**: se pueden sustituir, añadir o eliminar elementos en la misma lista.
 

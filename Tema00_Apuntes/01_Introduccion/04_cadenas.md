@@ -65,4 +65,4 @@ El separador vacío permite distinguir un dato sin `=` de un valor que simplemen
 - `split()` devuelve una lista.
 - `partition()` devuelve tres partes y deja el separador vacío si no existe.
 - `join()` espera elementos de tipo `str`.
-- Para patrones más complejos, véase [expresiones regulares](08_expresiones_regulares.md).
+- Para patrones más complejos, véase [expresiones regulares](10_expresiones_regulares.md).
