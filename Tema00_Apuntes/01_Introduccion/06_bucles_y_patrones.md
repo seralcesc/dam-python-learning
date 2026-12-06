@@ -23,6 +23,31 @@ for indice, letra in enumerate("DAM"):
     print(indice, letra)  # 0 D / 1 A / 2 M
 ```
 
+## Tabla resumen del bucle for
+
+Se elige la forma según el dato que haga falta **en cada vuelta**. La tabla muestra solo la primera línea del bucle: debajo van las instrucciones con sangría.
+
+```python
+frutas = ["pera", "uva"]
+precios = [2, 3]
+tareas = {"leer": 2, "practicar": 4}
+```
+
+| Para… | Primera línea | Qué recibe cada variable |
+| --- | --- | --- |
+| Recorrer una lista, una tupla o una cadena | `for fruta in frutas:` | `fruta` vale `"pera"` y después `"uva"`. En `for letra in "DAM":`, `letra` vale `"D"`, `"A"` y `"M"`. |
+| Repetir 3 veces, contando desde cero | `for i in range(3):` | `i` vale `0`, `1`, `2`. El `3` no se incluye. |
+| Contar desde 1 hasta 3 | `for i in range(1, 4):` | `i` vale `1`, `2`, `3`. Se pone `4` como límite para incluir el `3`. |
+| Avanzar de dos en dos | `for i in range(1, 6, 2):` | `i` vale `1`, `3`, `5`: inicio `1`, límite excluido `6`, paso `2`. |
+| Contar hacia atrás | `for i in range(3, 0, -1):` | `i` vale `3`, `2`, `1`. El paso `-1` resta uno y el `0` no se incluye. |
+| Obtener posición y elemento | `for indice, fruta in enumerate(frutas):` | `indice` y `fruta` reciben `0` y `"pera"`; después, `1` y `"uva"`. Con `start=1`, el contador empieza en `1` sin modificar la lista. |
+| Recorrer las claves de un diccionario | `for tarea in tareas:` | `tarea` vale `"leer"` y después `"practicar"`. Equivale a recorrer `tareas.keys()`. |
+| Recorrer solo los valores de un diccionario | `for horas in tareas.values():` | `horas` vale `2` y después `4`. |
+| Obtener la clave y su valor | `for tarea, horas in tareas.items():` | Primero `"leer"` y `2`; después, `"practicar"` y `4`. |
+| Recorrer dos listas en paralelo | `for fruta, precio in zip(frutas, precios):` | Primero `"pera"` y `2`; después, `"uva"` y `3`. Si las listas tienen distinta longitud, se detiene al acabarse la más corta. |
+
+**Regla rápida:** para leer valores basta con `for elemento in colección`. `range()` genera números; `enumerate()` añade un contador; `items()` da clave y valor; `zip()` empareja elementos de varias colecciones.
+
 ## Seguir un bucle while vuelta a vuelta
 
 La condición se comprueba **antes** de cada vuelta. En el siguiente caso, el contador empieza en `1`. Dentro del bloque se muestra y después se incrementa.
