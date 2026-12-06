@@ -1,0 +1,44 @@
+# Módulos, paquetes e importaciones
+
+[Índice general](../README.md) · [Índice del bloque](README.md)
+
+Un módulo es un archivo `.py`. Un paquete agrupa módulos; en estos proyectos se identifica mediante `__init__.py`. `main.py` es el punto de entrada, no el lugar donde se concentra toda la lógica.
+
+```text
+proyecto/
+├── main.py
+└── materiales/
+    ├── __init__.py
+    └── calculos.py
+```
+
+**`materiales/calculos.py`**
+
+```python
+def calcular_coste(cantidad, precio):
+    return cantidad * precio
+```
+
+**`main.py`**
+
+```python
+from materiales.calculos import calcular_coste
+
+def main():
+    print(calcular_coste(3, 2.5))  # 7.5
+
+if __name__ == "__main__":
+    main()
+```
+
+La ejecución se inicia con `python main.py` desde la carpeta del proyecto. La guarda evita que `main()` se ejecute al importar el módulo. Un paquete hermano se importa por su nombre desde el punto de entrada; una importación relativa como `from .calculos import calcular_coste` solo tiene sentido dentro del paquete que contiene `calculos.py`.
+
+```python
+import math
+from math import sqrt
+import math as m
+
+print(math.sqrt(9), sqrt(9), m.sqrt(9))  # 3.0 3.0 3.0
+```
+
+Cada archivo importa los nombres que usa. Deben evitarse nombres locales como `math.py` o `random.py` si ocultan módulos de la biblioteca estándar. `__pycache__` contiene archivos generados, no material de consulta.
