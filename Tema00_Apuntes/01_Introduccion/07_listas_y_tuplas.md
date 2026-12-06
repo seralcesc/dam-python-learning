@@ -38,6 +38,22 @@ copia.append(9)
 print(datos, copia)  # [1, 2, 3, 3] [1, 2, 3, 3, 9]
 ```
 
+## Borrar por valor no es borrar por posición
+
+`remove(x)` busca el valor `x` y borra la primera coincidencia. `pop(i)` usa la **posición** `i` y devuelve el elemento retirado.
+
+```python
+por_valor = [9, 20, 1]
+por_valor.remove(1)
+print(por_valor)             # [9, 20]: se elimina el valor 1.
+
+por_indice = [9, 20, 1]
+retirado = por_indice.pop(1)
+print(por_indice, retirado)  # [9, 1] 20: se elimina el dato de la posición 1.
+```
+
+En una lista de números es fácil confundirlos: ambos reciben un entero, pero ese entero significa algo distinto.
+
 ## Puntos clave
 
 - `append([1, 2])` añade una sola sublista.

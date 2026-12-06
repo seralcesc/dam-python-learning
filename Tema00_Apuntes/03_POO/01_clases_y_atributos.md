@@ -23,6 +23,23 @@ coche_a.ruedas = 3
 print(coche_a.ruedas, coche_b.ruedas, Coche.ruedas)  # 3 5 5
 ```
 
+## De dónde sale el valor de un atributo
+
+En el ejemplo, `coche_a.ruedas` se encuentra primero en el propio coche. `coche_b` no tiene ese atributo de instancia, así que lee el valor de `Coche.ruedas`.
+
+```python
+class Coche:
+    ruedas = 4
+
+a = Coche()
+b = Coche()
+a.ruedas = 3
+Coche.ruedas = 6
+print(a.ruedas, b.ruedas, Coche.ruedas)  # 3 6 6
+```
+
+El cambio en la clase alcanza a las instancias que siguen leyendo el atributo común. No sustituye el valor individual de `a`.
+
 ## Puntos clave
 
 - `__init__` inicializa la instancia y `self` representa el objeto que está recibiendo la llamada.

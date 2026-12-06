@@ -19,6 +19,22 @@ def es_pieza_valida(medida, nominal=10.0, margen=0.5):
 print(es_pieza_valida(10.5), es_pieza_valida(10.6))  # True False
 ```
 
+## Mostrar un resultado no permite reutilizarlo
+
+`print()` escribe en pantalla; `return` entrega un valor al código que llamó a la función. Si se necesita seguir calculando, interesa el valor devuelto.
+
+```python
+def mostrar_doble(numero):
+    print(numero * 2)
+
+def calcular_doble(numero):
+    return numero * 2
+
+mostrado = mostrar_doble(4)        # Muestra 8 al llamar.
+print(mostrado)                   # None: la función no devuelve el 8.
+print(calcular_doble(4) + 1)      # 9: el 8 puede usarse en otro cálculo.
+```
+
 ## Puntos clave
 
 - `print()` muestra información; no sustituye a `return`.

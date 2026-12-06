@@ -37,6 +37,15 @@ with TemporaryDirectory() as temporal:
 | Comprimir una carpeta completa | `shutil.make_archive()` |
 | Controlar cada entrada | `ZipFile.write(..., arcname=...)` |
 
+## Nombre en disco y nombre dentro del ZIP
+
+En `zip_salida.write(nota, arcname="lecturas/nota.txt")`, `nota` indica el archivo que se lee y `arcname` el nombre con el que aparece al abrir el ZIP.
+
+- En disco: el ejemplo lee `datos/nota.txt`.
+- Dentro del ZIP: `namelist()` devuelve `['lecturas/nota.txt']`.
+
+Esto permite conservar la estructura que interesa para la entrega sin copiar al ZIP la ruta local completa.
+
 ## Puntos clave
 
 - La ruta del archivo en disco no es su nombre dentro del ZIP.

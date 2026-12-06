@@ -54,6 +54,19 @@ for dato in datos:
 print(mayor, suma / cantidad if cantidad else None)  # -2 -6.0
 ```
 
+## La condición de salida se comprueba antes de sumar
+
+Un centinela es un valor que marca el final y no forma parte de los datos. Si el centinela vale cero, sumarlo no cambia el total, pero contarlo sí cambia la media.
+
+```python
+datos = [4, 8, 0]
+print(sum(datos) / len(datos))  # 4.0: incluye el centinela.
+validos = datos[:-1]            # Aquí se sabe que termina en 0.
+print(sum(validos) / len(validos))  # 6.0: solo cuentan 4 y 8.
+```
+
+Si el centinela puede aparecer antes del último dato, se interrumpe el recorrido con `break`, como en el ejemplo anterior.
+
 ## Puntos clave
 
 - Para detectar números primos se busca un divisor distinto de 1 y del propio número.

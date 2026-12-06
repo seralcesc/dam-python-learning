@@ -35,6 +35,17 @@ except ValueError:
     print(producto.precio)  # 15: el valor anterior se conserva.
 ```
 
+## Por qué el setter guarda en self._precio
+
+Desde fuera, `producto.precio = 15` significa «llamar al setter con 15». El setter valida ese número y lo guarda en `self._precio`. El getter lee el mismo atributo interno.
+
+| Dentro del setter | Qué ocurre |
+| --- | --- |
+| `self._precio = valor` | Se guarda el dato validado. La llamada termina. |
+| `self.precio = valor` | Se vuelve a llamar al mismo setter con el mismo valor. Se repite hasta provocar `RecursionError`. |
+
+En `__init__` sí tiene sentido escribir `self.precio = precio`: así el valor inicial pasa por la misma validación que cualquier actualización.
+
 ## Puntos clave
 
 - Una propiedad se lee sin paréntesis.

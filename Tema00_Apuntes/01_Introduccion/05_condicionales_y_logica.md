@@ -30,6 +30,20 @@ if inicio <= numero <= fin:
         print("Dentro del intervalo y par")
 ```
 
+## Por qué importa el orden de las ramas
+
+`if / elif` se detiene en la **primera condición verdadera**. Si dos condiciones pueden cumplirse a la vez, la más específica se comprueba primero.
+
+```python
+nota = 9
+if nota >= 5:
+    print("Aprobado")       # Sale Aprobado: no llega a comprobar el 9.
+elif nota >= 9:
+    print("Sobresaliente")
+```
+
+En la clasificación anterior, el resultado correcto se obtiene colocando `nota >= 9` antes de `nota >= 5`. Dos `if` separados permitirían mostrar ambos mensajes.
+
 ## Puntos clave
 
 - Precedencia lógica: paréntesis, `not`, `and`, `or`.

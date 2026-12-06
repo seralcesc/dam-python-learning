@@ -30,6 +30,20 @@ with TemporaryDirectory() as carpeta:
     salida.rmdir()
 ```
 
+## Una ruta relativa no parte necesariamente del archivo .py
+
+`Path("datos")` se interpreta desde el directorio de trabajo (`Path.cwd()`). Si el programa se ejecuta desde otra carpeta, puede buscar `datos` en un sitio distinto del esperado.
+
+```python
+from pathlib import Path
+
+ruta_del_script = Path("proyecto") / "main.py"
+print(Path("datos").as_posix())                    # datos
+print((ruta_del_script.parent / "datos").as_posix())  # proyecto/datos
+```
+
+En un archivo `.py`, `Path(__file__).resolve().parent / "datos"` deja la ruta anclada junto al script, independientemente de dónde se lance.
+
 ## Puntos clave
 
 - `unlink()` elimina archivos; `missing_ok=True` evita el error si no existen.

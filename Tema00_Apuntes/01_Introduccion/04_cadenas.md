@@ -33,6 +33,19 @@ print("foto.jpg".startswith("foto"))  # True
 print("informe.PDF".lower().endswith((".pdf", ".txt")))  # True
 ```
 
+## Separar todas las partes o solo la primera
+
+`split("=")` corta en **cada** igual. `partition("=")` corta en el **primero** y conserva el resto. Resulta útil si el valor también puede contener ese signo.
+
+```python
+texto = "filtro=a=b"
+print(texto.split("="))      # ['filtro', 'a', 'b']
+print(texto.partition("=")) # ('filtro', '=', 'a=b')
+print("filtro".partition("="))  # ('filtro', '', '')
+```
+
+El separador vacío permite distinguir un dato sin `=` de un valor que simplemente está vacío.
+
 ## Puntos clave
 
 - `split()` devuelve una lista.
