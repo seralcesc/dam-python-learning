@@ -45,6 +45,10 @@ resultado = subprocess.run(
 print(resultado.stdout.strip(), resultado.returncode)  # 5 0
 ```
 
+## Retorno de función y código de salida
+
+`return` devuelve un valor a quien llamó a una función. `sys.exit(codigo)` solicita finalizar el programa con un código de salida: por convención, `0` indica éxito. Si se llama a otro programa con `subprocess.run()`, ese código se consulta en `resultado.returncode`; no es el texto que imprimió el subproceso.
+
 ## Puntos clave
 
 - Se pasan ejecutable y argumentos como lista; no hace falta usar un intérprete de comandos.

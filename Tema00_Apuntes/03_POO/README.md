@@ -10,3 +10,5 @@ Clases, propiedades, composición, herencia y polimorfismo.
 - [Composición y listas de objetos](04_composicion.md): listas de objetos y estado de cada instancia.
 - [Métodos de clase, estáticos y especiales](05_metodos_de_clase_y_especiales.md): `@classmethod`, `@staticmethod`, `__str__`, `__repr__`.
 - [Herencia, polimorfismo y duck typing](06_herencia_y_polimorfismo.md): `super()`, MRO, `isinstance()`, duck typing.
+- [Plantilla de proyecto](07_plantilla_de_proyecto.md): lectura interactiva y por argumentos, con lista de comprobación.
+- [Ejemplos ejecutables de POO](ejemplos/README.md): nueve scripts de práctica conservados sin cambios.

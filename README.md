@@ -29,12 +29,13 @@ El repositorio sigue el orden real de los **temas de la asignatura**. Dentro de 
 
 | Tema | Contenidos | Organización |
 |---|---|---|
+| [**00 — Apuntes**](Tema00_Apuntes/README.md) | Introducción, programación modular, POO y biblioteca estándar. | Guía Markdown y ejemplos de consulta. |
 | [**01 — Introducción a Python**](Tema01_IntroduccionPython/README.md) | Variables, tipos de datos, entrada/salida, operadores, cadenas, condicionales, bucles y patrones algorítmicos. | Una relación de 30 ejercicios distribuida en seis bloques. |
 | [**02 — Programación modular**](Tema02_ProgramacionModular/README.md) | Funciones, parámetros, valores de retorno, importaciones, módulos, paquetes y uso de la biblioteca estándar. | Una relación de 30 proyectos independientes, cada uno con su punto de entrada y su paquete. |
 
 En programación modular están incorporados los 30 proyectos: **01–29 realizados y 30 incompleto**. Los ejercicios introductorios se conservan como material de práctica y se están rehaciendo para afianzar los conceptos.
 
-Los índices, los apuntes y las indicaciones particulares están disponibles en el README de cada tema. Se añadirán nuevos temas conforme avance el curso.
+Los apuntes de todos los temas se consultan en el [índice de Tema 00](Tema00_Apuntes/README.md). Cada tema conserva su documentación de ejercicios y proyectos.
 
 ---
 
@@ -46,30 +47,36 @@ La estructura actual se organiza de la siguiente manera (el listado de proyectos
 dam-python-learning/
 ├── README.md
 ├── .gitignore
+├── Tema00_Apuntes/
+│   ├── README.md
+│   ├── 01_Introduccion/
+│   ├── 02_ProgramacionModular/
+│   ├── 03_POO/
+│   └── 04_Biblioteca_Estandar/
 ├── Tema01_IntroduccionPython/
 │   ├── README.md
-│   ├── apuntes/
 │   ├── Bloque01_Fundamentos/
 │   ├── Bloque02_Cadenas/
 │   ├── Bloque03_Condicionales/
 │   ├── Bloque04_While/
 │   ├── Bloque05_For/
 │   └── Bloque06_PatronesAlgoritmicos/
-└── Tema02_ProgramacionModular/
-    ├── README.md
-    ├── apuntes/
-    ├── p01_fichaje/
-    ├── p02_otp/
-    ├── ...
-    └── p30_empaquetador/
+├── Tema02_ProgramacionModular/
+│   ├── README.md
+│   ├── p01_fichaje/
+│   ├── ...
+│   └── p30_empaquetador/
+└── Tema03_POO/
+    ├── p01_vibracion/
+    └── ...
 ```
 
 ### Organización de los materiales
 
 - **Ejercicios introductorios:** archivos individuales como `ejer01.py` o `ejer06.py`, agrupados por bloques y conservando la numeración original del enunciado.
 - **Proyectos modulares:** carpetas independientes como `p01_fichaje`, con un archivo `main.py` y un paquete que contiene `__init__.py` y los módulos correspondientes.
-- **Apuntes:** esquemas, explicaciones y ejemplos de consulta dentro de cada tema.
-- **Documentación:** un README general para presentar el repositorio y un README por tema para consultar su contenido.
+- **Apuntes:** explicaciones y ejemplos de consulta en [Tema 00](Tema00_Apuntes/README.md).
+- **Documentación:** un README general para presentar el repositorio y índices de apuntes y README de prácticas cuando corresponde.
 
 ---
 
@@ -127,9 +134,9 @@ El commit registra los cambios en el ordenador; el push los envía al repositori
 
 🟢 **En desarrollo**
 
-- **Tema 01:** ejercicios y apuntes disponibles para practicar y rehacer las soluciones.
+- **Tema 01:** ejercicios disponibles para practicar y rehacer las soluciones.
 - **Tema 02:** proyectos 01–29 realizados; proyecto 30 incompleto.
-- **Apuntes:** seis guías del Tema 01 y siete del Tema 02, accesibles desde sus respectivos índices.
+- **Apuntes:** material centralizado en [Tema 00](Tema00_Apuntes/README.md).
 
 El repositorio seguirá creciendo con nuevos contenidos y revisiones.
 

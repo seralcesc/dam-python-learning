@@ -32,6 +32,12 @@ print(1 <= dado <= 6)  # True; ambos extremos están incluidos.
 print(azar.choice(["A", "B"]) in ("A", "B"))  # True
 ```
 
+## Pausar no es medir
+
+- `time.sleep(0.5)` espera aproximadamente medio segundo; no calcula cuánto dura una operación.
+- `time.perf_counter()` da una lectura de reloj para medir intervalos. Se toma una medida antes y otra después; la diferencia es la duración en segundos.
+- `fecha.weekday()` usa `0` para lunes y `6` para domingo. `calendar.monthrange(año, mes)` devuelve el día de la semana del primer día y la cantidad total de días del mes.
+
 ## Puntos clave
 
 - `strptime()` convierte texto en fecha.
