@@ -20,6 +20,7 @@ Tipos, operaciones, texto, control de flujo, listas, tuplas y patrones.
 | [Tuplas](01_Introduccion/08_tuplas.md) | Sintaxis, coma final, desempaquetado e inmutabilidad |
 | [Diccionarios](01_Introduccion/09_diccionarios.md) | Claves y valores, `get()`, `items()`, recuentos |
 | [Expresiones regulares con re](01_Introduccion/10_expresiones_regulares.md) | `re`, `search()`, `fullmatch()`, `groups()`, `sub()` |
+| [Guía de práctica](01_Introduccion/11_guia_de_practica.md) | Pistas y comprobaciones para los ejercicios 01–30 |
 
 ## Programación modular
 
@@ -29,6 +30,7 @@ Funciones, importaciones y estructura de los proyectos.
 | --- | --- |
 | [Funciones](02_ProgramacionModular/01_funciones.md) | parámetros, valores por defecto, `return`, alcance |
 | [Módulos, paquetes e importaciones](02_ProgramacionModular/02_modulos_paquetes_e_importaciones.md) | `main.py`, `__init__.py`, `import`, `from`, `as` |
+| [Proyecto modular paso a paso](02_ProgramacionModular/03_proyecto_modular_paso_a_paso.md) | Ejemplo con varios archivos y un paquete |
 
 ## Programación orientada a objetos
 
@@ -42,6 +44,8 @@ Clases, propiedades, composición, herencia y polimorfismo.
 | [Composición y listas de objetos](03_POO/04_composicion.md) | listas de objetos y estado de cada instancia |
 | [Métodos de clase, estáticos y especiales](03_POO/05_metodos_de_clase_y_especiales.md) | `@classmethod`, `@staticmethod`, `__str__`, `__repr__` |
 | [Herencia, polimorfismo y duck typing](03_POO/06_herencia_y_polimorfismo.md) | `super()`, MRO, `isinstance()`, duck typing |
+| [Plantilla de proyecto](03_POO/07_plantilla_de_proyecto.md) | POO con entradas por consola y lista de comprobación |
+| [Ejemplos ejecutables de POO](03_POO/ejemplos/README.md) | Nueve scripts para practicar |
 
 ## Biblioteca estándar
 
@@ -53,6 +57,7 @@ Rutas, archivos, ZIP, fechas, azar, matemáticas y procesos.
 | [Archivos, os, shutil y zipfile](04_Biblioteca_Estandar/02_archivos_os_shutil_zipfile.md) | `open()`, `os.walk()`, `make_archive()`, `ZipFile` |
 | [Fechas, tiempo, calendario y azar](04_Biblioteca_Estandar/03_fechas_tiempo_y_azar.md) | `datetime`, `time`, `calendar`, `random` |
 | [Matemáticas, argumentos y procesos](04_Biblioteca_Estandar/04_matematicas_y_procesos.md) | `math`, `statistics`, `fractions`, `sys.argv`, `subprocess` |
+| [Consultar la documentación](04_Biblioteca_Estandar/05_consultar_documentacion.md) | Encontrar una función y leer su firma |
 
 ## Ejercicios del repositorio
 

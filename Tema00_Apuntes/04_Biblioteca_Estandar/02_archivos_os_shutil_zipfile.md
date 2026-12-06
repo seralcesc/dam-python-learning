@@ -55,6 +55,17 @@ with TemporaryDirectory() as temporal:
 
 Esto permite conservar la estructura que interesa para la entrega sin copiar al ZIP la ruta local completa.
 
+## Elegir el modo de apertura
+
+| Modo | En `open()` | En `ZipFile()` |
+| --- | --- | --- |
+| `"r"` | Lee un archivo existente. | Abre un ZIP existente para leerlo. |
+| `"w"` | Crea el archivo o sustituye su contenido. | Crea un ZIP nuevo o sustituye el existente. |
+| `"a"` | Añade datos al final del archivo. | Abre un ZIP para añadir miembros. |
+| `"x"` | Crea el archivo solo si no existe. | Crea el ZIP solo si no existe. |
+
+`os.listdir(ruta)` mira un solo nivel y devuelve nombres. `os.walk(ruta)` recorre también las subcarpetas y va entregando la ruta de cada nivel, sus directorios y sus archivos.
+
 ## Puntos clave
 
 - La ruta del archivo en disco no es su nombre dentro del ZIP.

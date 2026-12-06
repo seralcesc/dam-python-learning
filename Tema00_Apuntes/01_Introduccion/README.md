@@ -14,3 +14,4 @@ Orden de lectura: fundamentos, control de flujo y estructuras de datos. Las expr
 - [Tuplas](08_tuplas.md): sintaxis, desempaquetado e inmutabilidad.
 - [Diccionarios](09_diccionarios.md): claves y valores, consultas y recuento de apariciones.
 - [Expresiones regulares con re](10_expresiones_regulares.md): `re`, `search()`, `fullmatch()`, `groups()`, `sub()`.
+- [Guía de práctica](11_guia_de_practica.md): pistas y casos de comprobación para los 30 ejercicios.

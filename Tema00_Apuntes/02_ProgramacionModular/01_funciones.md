@@ -44,6 +44,19 @@ print(mostrado)                   # None: la función no devuelve el 8.
 print(calcular_doble(4) + 1)      # 9: el 8 puede usarse en otro cálculo.
 ```
 
+## Leer el contrato de una función
+
+Antes de implementarla, se identifica qué argumentos recibe, qué devuelve y qué pasa con los casos límite. Por ejemplo, si el contrato permite un margen de **hasta** 0,5, una diferencia de exactamente 0,5 debe aceptarse.
+
+```python
+def dentro_del_margen(medida, objetivo=10, margen=0.5):
+    diferencia = abs(medida - objetivo)
+    return diferencia <= margen
+
+print(dentro_del_margen(10.5))  # True: justo en el límite.
+print(dentro_del_margen(10.6))  # False: se pasa del margen.
+```
+
 ## Puntos clave
 
 - `print()` muestra información; no sustituye a `return`.
