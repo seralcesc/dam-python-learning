@@ -1,5 +1,12 @@
-class OcultarHash:
-    def enmascarar(self, clave_raw: str) -> str:
-        if len(clave_raw) <= 12:
-            return clave_raw
-        return f"{clave_raw[:4]}{'*' * (len(clave_raw) - 12)}{clave_raw[-3:]}"
+import re
+
+
+class EvaluadorHashOT:
+    def __init__(self, key_original: str):
+        self.__hash_key = key_original
+
+    def evaluar_cumplimiento(self) -> str:
+        patron = r"^[a-zA-Z0-9]{12}$"
+        if re.fullmatch(patron, self.__hash_key):
+            return "CUMPLE"
+        return "NO_CUMPLE"

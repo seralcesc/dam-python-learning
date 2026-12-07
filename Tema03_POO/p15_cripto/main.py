@@ -12,17 +12,26 @@
 
 import sys
 
+from encriptacion.evaluador import EvaluadorHashOT
+from enmascarado.mascara import OcultarHash
+
 
 def ejecutar_aplicacion():
     print("=== AUDITORÍA CRIPTOGRÁFICA CAN BUS ===")
     if len(sys.argv) == 2:
-        desbaste = int(sys.argv[1])
+        key_original = sys.argv[1]
     else:
-        desbaste = int(input("Duración fase Desbaste (seg): "))
+        key_original = input("Introduce la clave Hash de comunicación OT: ")
 
     print("-------------------------------------------")
 
-    print(f"🔐 Hash OT analizado | Estado: CUMPLE | OTKE********EC1")
+    evaluador = EvaluadorHashOT(key_original)
+    estado = evaluador.evaluar_cumplimiento()
+
+    enmascarador = OcultarHash()
+    clave_oculta = enmascarador.enmascarar(key_original)
+
+    print(f"🔐 Hash OT analizado | Estado: {estado} | {clave_oculta}")
 
 
 if __name__ == "__main__":
