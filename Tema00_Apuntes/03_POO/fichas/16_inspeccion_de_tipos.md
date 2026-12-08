@@ -1,0 +1,42 @@
+# Inspección de tipos: isinstance() e issubclass()
+
+[Índice de POO](../README.md)
+
+Estas funciones permiten comprobar en ejecución de qué tipo es un objeto o qué relación de herencia existe entre dos clases.
+
+## Cómo reconocerlo en un ejercicio
+
+«Comprobar si un objeto es un vehículo» o «comprobar si `Coche` deriva de `Vehiculo`».
+
+## Cómo hacerlo, paso a paso
+
+1. Si lo primero es un **objeto**, usar `isinstance(objeto, Clase)`.
+2. Si lo primero es una **clase**, usar `issubclass(Clase, ClaseBase)`.
+3. Leer el resultado como un booleano: `True` o `False`.
+
+## Ejemplo
+
+```python
+class Vehiculo:
+    pass
+
+class Coche(Vehiculo):
+    pass
+
+coche = Coche()
+print(isinstance(coche, Vehiculo))
+print(issubclass(Coche, Vehiculo))
+print(issubclass(Vehiculo, Coche))
+```
+
+Salida:
+
+```text
+True
+True
+False
+```
+
+## Qué conviene recordar
+
+Las comprobaciones de esta ficha se hacen en ejecución. No son las [anotaciones de tipo](24_anotaciones_de_tipo.md) escritas en la firma.

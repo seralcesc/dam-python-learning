@@ -1,0 +1,42 @@
+# Principio de responsabilidad única: repartir el trabajo
+
+[Índice de POO](../README.md)
+
+Una clase debe tener un propósito claro. Conviene separar tareas que cambian por motivos distintos, por ejemplo calcular una factura y notificar al cliente.
+
+## Cómo reconocerlo en un ejercicio
+
+«Separar responsabilidades», «organizar modelos y servicios» o un enunciado donde se pide calcular, guardar y mostrar los resultados.
+
+## Cómo hacerlo, paso a paso
+
+1. Separar las tareas expresadas por los verbos del enunciado: calcular, guardar, pedir datos, mostrar.
+2. Mantener el cálculo cerca de los datos que lo necesitan. No mezclarlo con cómo se lee o presenta.
+3. Coordinar las clases y presentar la salida desde `main.py` cuando el ejercicio esté organizado en varios archivos.
+
+## Ejemplo
+
+```python
+class Factura:
+    def __init__(self, base):
+        self.base = base
+
+    def calcular_total(self):
+        return self.base * 1.21
+
+def formatear(total):
+    return f"Total: {total:.2f} €"
+
+factura = Factura(100)
+print(formatear(factura.calcular_total()))
+```
+
+Salida:
+
+```text
+Total: 121.00 €
+```
+
+## Qué conviene recordar
+
+Separar responsabilidades no obliga a convertir todas las funciones en clases. [Plantilla de proyecto con consola y argumentos](../07_plantilla_de_proyecto.md).
