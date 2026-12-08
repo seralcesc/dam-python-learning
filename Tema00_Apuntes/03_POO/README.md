@@ -71,5 +71,5 @@ Las fichas siguen el orden de la Unidad 4 de clase. Cada ficha trata una duda co
 - [Listas como argumentos: modificar, reasignar o devolver una copia](fichas/25_listas_como_argumentos.md)
 - [Contadores y acumuladores privados sin listas](fichas/26_acumuladores_sin_listas.md)
 - [Paquetes e imports: clase padre, clase hija y main.py](fichas/27_paquetes_e_imports.md)
-- [Plantilla de proyecto: entrada por teclado y argumentos de terminal](07_plantilla_de_proyecto.md)
+- [Plantilla de proyecto: entrada por teclado y argumentos de terminal](plantilla_de_proyecto.md)
 - [Ejemplos ejecutables de POO](ejemplos/README.md)
