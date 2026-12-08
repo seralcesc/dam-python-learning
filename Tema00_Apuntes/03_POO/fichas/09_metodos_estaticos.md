@@ -4,6 +4,14 @@
 
 Un método estático vive dentro de una clase, pero Python no le pasa automáticamente ni la instancia (`self`) ni la clase (`cls`).
 
+## Consulta rápida: self, cls o ninguno
+
+| Tipo de método | Qué recibe automáticamente | Cuándo conviene |
+| --- | --- | --- |
+| De instancia | `self`, el objeto concreto. | Leer o cambiar sus propios datos. |
+| De clase (`@classmethod`) | `cls`, la clase usada en la llamada. | Crear una instancia desde otro formato o trabajar con la clase. |
+| Estático (`@staticmethod`) | Ninguno. | Operar solo con los argumentos recibidos, dentro de la clase por organización. |
+
 ## Cómo reconocerlo en un ejercicio
 
 | Si el enunciado dice… | Qué hacer |

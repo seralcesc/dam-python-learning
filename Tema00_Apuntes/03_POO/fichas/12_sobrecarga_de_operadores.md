@@ -45,4 +45,4 @@ True
 
 ## Qué conviene recordar
 
-`NotImplemented` es un valor especial, no `NotImplementedError`. La suma del ejemplo crea otro monedero; no cambia los operandos.
+`NotImplemented` es un valor especial, no `NotImplementedError`. Significa «este método no admite ese otro operando» y permite que Python pruebe la operación alternativa si existe, por ejemplo `__radd__` en el operando derecho. La suma del ejemplo crea otro monedero; no cambia los operandos.

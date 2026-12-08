@@ -14,6 +14,16 @@ Una clase debe tener un propósito claro. Conviene separar tareas que cambian po
 2. Mantener el cálculo cerca de los datos que lo necesitan. No mezclarlo con cómo se lee o presenta.
 3. Coordinar las clases y presentar la salida desde `main.py` cuando el ejercicio esté organizado en varios archivos.
 
+## Cómo repartirlo en archivos
+
+| Lugar | Responsabilidad |
+| --- | --- |
+| `modelos/` | Representar los objetos y guardar su estado, por ejemplo una `Factura` y sus datos. |
+| `servicios/` | Coordinar una operación que usa uno o varios modelos, si la necesita el ejercicio. |
+| `main.py` | Leer y convertir las entradas, crear los objetos, llamar a la operación y presentar el resultado. |
+
+Si se pide entrada por teclado y desde terminal, ambas pueden llamar a la misma operación. No hace falta duplicar la lógica por cambiar cómo llegan los datos. Véase [argumentos de terminal con `sys.argv`](../../04_Biblioteca_Estandar/04_matematicas_y_procesos.md#argumentos-y-procesos).
+
 ## Ejemplo
 
 ```python

@@ -34,9 +34,15 @@ def autonomia(energia, consumo):
 def autonomia_de_bateria(bateria, consumo):
     return autonomia(bateria.energia_util(), consumo)
 
+class Estimador:
+    def calcular(self, bateria: Bateria, consumo: float) -> float:
+        return autonomia_de_bateria(bateria, consumo)
+
 bateria = Bateria(20)
 print(autonomia(16, 2))  # Dos números.
 print(autonomia_de_bateria(bateria, 2))  # Un objeto y un número.
+estimador = Estimador()
+print(estimador.calcular(bateria, 2))  # El método también recibe el objeto.
 ```
 
 Salida:
@@ -44,7 +50,10 @@ Salida:
 ```text
 8.0
 8.0
+8.0
 ```
+
+En `calcular(self, bateria: Bateria, consumo: float)`, `self` es el **estimador sobre el que se llama al método** y `bateria` es **el otro objeto, que se pasa como argumento**. `bateria: Bateria` es un [type hint](24_type_hints.md), no una conversión.
 
 ## Si algo falla, qué revisar
 
@@ -54,4 +63,4 @@ Salida:
 | El dato se ha cambiado también fuera de la función. | Pasar un objeto no lo copia: una asignación a su atributo puede observarse desde fuera. |
 | Se confunde pasar un objeto con declarar un método estático. | Pasar objetos es una decisión sobre los argumentos. `@staticmethod` decide si hay un `self` o `cls` automático. |
 
-**Comprobación rápida.** Comprobar que ambos ejemplos dan el mismo resultado, aunque uno recibe un número y el otro, un objeto.
+**Comprobación rápida.** Comprobar que las tres llamadas dan el mismo resultado. En la primera se pasan dos números; en las otras dos, una batería y un número.

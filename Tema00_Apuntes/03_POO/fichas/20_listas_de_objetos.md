@@ -39,21 +39,31 @@ class Pale:
     def peso_total(self):
         return sum(caja.peso for caja in self._cajas)
 
+    @property
+    def cajas(self):
+        return tuple(self._cajas)  # Permite consultar, sin entregar la lista interna.
+
 pale = Pale()
+print(pale.peso_total())  # La suma de un palé vacío es 0.
 caja = Caja(8)
 pale.agregar(caja)
 pale.agregar(Caja(12.5))
-print(pale.peso_total())
+print(len(pale.cajas), pale.peso_total())
 pale.cambiar_peso(0, 10)
-print(pale.peso_total(), caja.peso)
+print(pale.peso_total(), pale.cajas[0].peso, caja.peso)
+print(len(Pale().cajas))  # Otro palé empieza vacío.
 ```
 
 Salida:
 
 ```text
-20.5
-22.5 10
+0
+2 20.5
+22.5 10 10
+0
 ```
+
+`sum(caja.peso for caja in self._cajas)` recorre la lista, obtiene el peso de cada caja y suma esos números. La propiedad `cajas` devuelve una tupla: desde fuera no se puede añadir, retirar ni sustituir posiciones **en esa tupla**, pero las cajas que contiene siguen siendo las mismas y sus atributos pueden cambiar.
 
 ## Si algo falla, qué revisar
 

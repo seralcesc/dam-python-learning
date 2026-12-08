@@ -2,13 +2,14 @@
 
 [Índice de POO](../README.md)
 
-Los *type hints* (anotaciones de tipo) indican los tipos esperados a quien lee y a herramientas de análisis. Por sí solas no convierten los valores ni los validan en ejecución.
+Los *type hints* (anotaciones de tipo) indican los tipos esperados a quien lee y a herramientas de análisis. Por sí solos no convierten los valores ni los validan en ejecución.
 
 ## Cómo reconocerlo en un ejercicio
 
 | Si el enunciado dice… | Qué hacer |
 | --- | --- |
 | «Recibe una lista de enteros y devuelve un entero» | Escribir `def sumar(numeros: list[int]) -> int:`. |
+| «El método recibe un objeto de nuestra clase Bateria» | Escribir `bateria: Bateria`. Véase el método `Estimador.calcular()` en [pasar objetos como argumentos](23_objetos_como_argumentos.md). |
 | «Añadir type hints» | Anotar los parámetros y el retorno; no añadir conversiones por defecto. |
 
 ## Cómo hacerlo, paso a paso

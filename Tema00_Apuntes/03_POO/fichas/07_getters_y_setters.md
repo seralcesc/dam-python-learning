@@ -23,8 +23,13 @@ El getter controla la lectura y el setter controla la asignación. Con `@propert
 
 ```python
 class Producto:
-    def __init__(self, precio):
+    def __init__(self, codigo, precio):
+        self._codigo = codigo
         self.precio = precio  # Se reutiliza el setter.
+
+    @property
+    def codigo(self):
+        return self._codigo  # Solo lectura: no hay setter para codigo.
 
     @property
     def precio(self):
@@ -36,15 +41,18 @@ class Producto:
             raise ValueError("El precio no puede ser negativo")
         self._precio = valor
 
-producto = Producto(12)
+producto = Producto("A01", 12)
+print(producto.codigo, producto.precio)
 producto.precio = 15
 print(producto.precio)
-# producto.precio = -1  # Prueba opcional: Python mostrará ValueError.
+# producto.precio = -1  # Prueba opcional: ValueError.
+# producto.codigo = "B02"  # Prueba opcional: AttributeError.
 ```
 
 Salida:
 
 ```text
+A01 12
 15
 ```
 
@@ -55,6 +63,7 @@ Salida:
 | El setter vuelve a llamarse sin parar (`RecursionError`). | Dentro del setter debe escribirse `self._precio = valor`, no `self.precio = valor`. |
 | Al leer `producto.precio()` se produce un error. | Una propiedad se lee como atributo: `producto.precio`, sin paréntesis. |
 | Valida al cambiar el precio, pero no al crear el producto. | Revisar si `__init__` guarda en `_precio` saltándose el setter. Para validar también al inicio, asignar `self.precio = precio`. |
+| Se intenta cambiar `producto.codigo` y Python da `AttributeError`. | `codigo` no tiene setter: se puede leer como `producto.codigo`, pero no se puede asignar por esa propiedad. |
 | La asignación no funciona aunque se haya escrito un setter. | Comprobar que el getter, `@precio.setter` y el segundo `def precio(...)` usan el mismo nombre. |
 
-**Comprobación rápida.** Primero ejecutar el ejemplo normal. Para la prueba inválida, descomentar solo la última línea: Python mostrará `ValueError` porque se intenta guardar un precio negativo. El ejemplo no necesita `try`.
+**Comprobación rápida.** Ejecutar primero el ejemplo normal. Después se puede descomentar **una prueba a la vez**, porque el programa se detiene al encontrar el error. El precio negativo se rechaza antes de escribir en `_precio`: no llega a sustituir el `15`.
