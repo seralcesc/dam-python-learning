@@ -18,19 +18,19 @@ Las fichas siguen el orden de la Unidad 4 de clase. Cada ficha trata una duda co
 
 - [Encapsulación: atributos públicos, _internos y __privados](fichas/06_encapsulacion.md)
 - [Getters y setters: leer y validar con @property](fichas/07_getters_y_setters.md)
-- [Borrado de propiedades: @deleter](fichas/08_deleter.md)
+- [Borrado de propiedades: @deleter](fichas/08_borrado_de_propiedades_deleter.md)
 
 ### Métodos de clase, estáticos y mágicos · diapositivas 16–20
 
 - [Métodos estáticos: @staticmethod](fichas/09_metodos_estaticos.md)
 - [Métodos de clase: @classmethod y cls](fichas/10_metodos_de_clase.md)
-- [Métodos mágicos: representación con __str__ y __repr__](fichas/11_representacion_str_repr.md)
-- [Métodos mágicos: sobrecarga de operadores](fichas/12_operadores.md)
+- [Métodos mágicos: representación con __str__ y __repr__](fichas/11_metodos_magicos_str_repr.md)
+- [Métodos mágicos: sobrecarga de operadores](fichas/12_sobrecarga_de_operadores.md)
 
 ### Herencia, inspección de tipos y polimorfismo · diapositivas 21–29
 
 - [Herencia simple: clases padre e hijas y super()](fichas/13_herencia_simple.md)
-- [Sobrescritura de métodos: overriding](fichas/14_sobrescritura.md)
+- [Sobrescritura de métodos: overriding](fichas/14_sobrescritura_de_metodos.md)
 - [Herencia múltiple y orden de búsqueda de métodos (MRO)](fichas/15_herencia_multiple_y_mro.md)
 - [Inspección de tipos: isinstance() e issubclass()](fichas/16_inspeccion_de_tipos.md)
 - [Polimorfismo y duck typing: la misma llamada, distintas respuestas](fichas/17_polimorfismo_y_duck_typing.md)

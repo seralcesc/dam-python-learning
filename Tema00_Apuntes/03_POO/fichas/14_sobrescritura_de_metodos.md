@@ -38,4 +38,4 @@ Arranque silencioso
 
 ## Qué conviene recordar
 
-No confundir **sobrescritura** (redefinir un método heredado) con [sobrecarga de operadores](12_operadores.md) (definir qué hace un símbolo como `+`).
+No confundir **sobrescritura** (redefinir un método heredado) con [sobrecarga de operadores](12_sobrecarga_de_operadores.md) (definir qué hace un símbolo como `+`).
