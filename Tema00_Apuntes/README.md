@@ -34,18 +34,16 @@ Funciones, importaciones y estructura de los proyectos.
 
 ## Programación orientada a objetos
 
-Clases, propiedades, composición, herencia y polimorfismo.
+[Índice de POO en el orden de clase](03_POO/README.md) · [Ejemplos ejecutables](03_POO/ejemplos/README.md)
 
-| Ficha | Contenido |
+| Si se busca… | Fichas de consulta |
 | --- | --- |
-| [Clases, objetos y atributos](03_POO/01_clases_y_atributos.md) | `__init__`, `self`, clase frente a instancia |
-| [Encapsulación y propiedades](03_POO/02_encapsulacion_y_propiedades.md) | `_`, `__`, `@property`, setter |
-| [Colaboración, tipos y organización](03_POO/03_colaboracion_y_tipos.md) | colaboración entre objetos y anotaciones de tipo |
-| [Composición y listas de objetos](03_POO/04_composicion.md) | listas de objetos y estado de cada instancia |
-| [Métodos de clase, estáticos y especiales](03_POO/05_metodos_de_clase_y_especiales.md) | `@classmethod`, `@staticmethod`, `__str__`, `__repr__` |
-| [Herencia, polimorfismo y duck typing](03_POO/06_herencia_y_polimorfismo.md) | `super()`, MRO, `isinstance()`, duck typing |
-| [Plantilla de proyecto](03_POO/07_plantilla_de_proyecto.md) | POO con entradas por consola y lista de comprobación |
-| [Ejemplos ejecutables de POO](03_POO/ejemplos/README.md) | Nueve scripts para practicar |
+| Definir clases y crear objetos | [Clases: cómo definir una clase](03_POO/fichas/01_clases.md) · [Objetos: cómo crear y usar una instancia](03_POO/fichas/02_objetos.md) · [Constructor de clase: inicialización con __init__ y self](03_POO/fichas/03_constructor_y_self.md) |
+| Controlar el acceso a un atributo | [Encapsulación: atributos públicos, _internos y __privados](03_POO/fichas/06_encapsulacion.md) · [Getters y setters: leer y validar con @property](03_POO/fichas/07_getters_y_setters.md) · [Borrado de propiedades: @deleter](03_POO/fichas/08_borrado_de_propiedades_deleter.md) |
+| Distinguir las formas de los métodos | [Métodos estáticos: @staticmethod](03_POO/fichas/09_metodos_estaticos.md) · [Métodos de clase: @classmethod y cls](03_POO/fichas/10_metodos_de_clase.md) · [Métodos mágicos: representación con __str__ y __repr__](03_POO/fichas/11_metodos_magicos_str_repr.md) |
+| Diseñar clases relacionadas | [Herencia simple: clases padre e hijas y super()](03_POO/fichas/13_herencia_simple.md) · [Polimorfismo y duck typing: la misma llamada, distintas respuestas](03_POO/fichas/17_polimorfismo_y_duck_typing.md) · [Abstracción y clases abstractas: ABC y @abstractmethod](03_POO/fichas/18_abstraccion_y_clases_abstractas.md) · [Composición: un objeto contiene otro («tiene un»)](03_POO/fichas/19_composicion.md) |
+| Trabajar con objetos y listas | [Listas de objetos: guardar, añadir, consultar y modificar elementos](03_POO/fichas/20_listas_de_objetos.md) · [Pasar objetos como argumentos a funciones o métodos](03_POO/fichas/23_objetos_como_argumentos.md) · [Listas como argumentos: modificar, reasignar o devolver una copia](03_POO/fichas/25_listas_como_argumentos.md) |
+| Preparar la entrega | [Plantilla de proyecto](03_POO/07_plantilla_de_proyecto.md) · [Caso integrador: carrito con productos](03_POO/fichas/22_caso_integrador_carrito.md) |
 
 ## Biblioteca estándar
 

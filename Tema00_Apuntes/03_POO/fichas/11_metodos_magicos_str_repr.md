@@ -1,0 +1,44 @@
+# Métodos mágicos: representación con __str__ y __repr__
+
+[Índice de POO](../README.md)
+
+Los métodos especiales o *dunder* tienen doble guion bajo antes y después del nombre. `__str__` y `__repr__` definen cómo representar un objeto con texto.
+
+## Cómo reconocerlo en un ejercicio
+
+«Mostrar la información al imprimir el objeto», «sobrescribir `__str__`» o «dar una representación útil para depuración».
+
+## Cómo hacerlo, paso a paso
+
+1. Escribir `def __str__(self):` y devolver un texto legible.
+2. Si se pide información para depurar, definir `def __repr__(self):` con el nombre de la clase y los datos relevantes.
+3. Probar `print(objeto)` y `print(repr(objeto))` por separado.
+
+## Ejemplo
+
+```python
+class Producto:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def __str__(self):
+        return f"Producto: {self.nombre}"
+
+    def __repr__(self):
+        return f"Producto({self.nombre!r})"
+
+producto = Producto("Cable")
+print(producto)
+print(repr(producto))
+```
+
+Salida:
+
+```text
+Producto: Cable
+Producto('Cable')
+```
+
+## Qué conviene recordar
+
+Estos métodos devuelven un `str`; no deben limitarse a imprimir. `!r` pide la representación de depuración del valor.
