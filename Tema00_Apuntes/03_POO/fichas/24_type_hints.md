@@ -1,8 +1,8 @@
-# Anotaciones de tipo (type hints): parámetros, listas y retorno
+# Type hints: parámetros, listas y retorno
 
 [Índice de POO](../README.md)
 
-Las anotaciones indican los tipos esperados a quien lee y a herramientas de análisis. Por sí solas no convierten los valores ni los validan en ejecución.
+Los *type hints* (anotaciones de tipo) indican los tipos esperados a quien lee y a herramientas de análisis. Por sí solas no convierten los valores ni los validan en ejecución.
 
 ## Cómo reconocerlo en un ejercicio
 

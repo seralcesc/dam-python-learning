@@ -52,7 +52,7 @@ Las fichas siguen el orden de la Unidad 4 de clase. Cada ficha trata una duda co
 ## Complementos para los ejercicios
 
 - [Pasar objetos como argumentos a funciones o métodos](fichas/23_objetos_como_argumentos.md)
-- [Anotaciones de tipo (type hints): parámetros, listas y retorno](fichas/24_anotaciones_de_tipo.md)
+- [Type hints: parámetros, listas y retorno](fichas/24_type_hints.md)
 - [Listas como argumentos: modificar, reasignar o devolver una copia](fichas/25_listas_como_argumentos.md)
 - [Plantilla de proyecto: entrada por teclado y argumentos de terminal](07_plantilla_de_proyecto.md)
 - [Ejemplos ejecutables de POO](ejemplos/README.md)

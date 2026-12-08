@@ -39,4 +39,4 @@ False
 
 ## Qué conviene recordar
 
-Las comprobaciones de esta ficha se hacen en ejecución. No son las [anotaciones de tipo](24_anotaciones_de_tipo.md) escritas en la firma.
+Las comprobaciones de esta ficha se hacen en ejecución. No son las [type hints](24_type_hints.md) escritas en la firma.
