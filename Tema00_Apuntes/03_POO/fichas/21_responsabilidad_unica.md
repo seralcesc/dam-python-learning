@@ -51,4 +51,4 @@ Total: 121.00 €
 
 **Clase: `return`; `main.py`: `print()`.** Si un método calcula un valor o prepara un texto, lo devuelve y `main.py` lo muestra. No se debe escribir `return print(...)`: imprime en pantalla, pero devuelve `None`.
 
-Separar responsabilidades no obliga a convertir todas las funciones en clases. [Plantilla de proyecto con consola y argumentos](../07_plantilla_de_proyecto.md).
+Separar responsabilidades no obliga a convertir todas las funciones en clases. [Plantilla de proyecto con consola y argumentos](../plantilla_de_proyecto.md).
