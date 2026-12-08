@@ -6,13 +6,16 @@ En clase se llama constructor a `__init__`. En Python, `__init__` inicializa la 
 
 ## Cómo reconocerlo en un ejercicio
 
-«El objeto se crea con un nombre y un precio», «inicializar los atributos» o «cada objeto tendrá su propio estado».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Se crea con nombre y unidades» | Esos valores son parámetros de `__init__`. |
+| «Cada producto guarda su nombre» | Debe quedarse en `self.nombre`, no solo en una variable local. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Escribir `def __init__(self, nombre, unidades):` dentro de la clase.
-2. Guardar cada valor que deba mantenerse: `self.nombre = nombre`. A la izquierda va el atributo; a la derecha, el parámetro recibido.
-3. Al llamar a `Producto("Cable", 3)`, pasar `"Cable"` y `3`. Python aporta `self` automáticamente.
+1. Escribir `def __init__(self, nombre, unidades):` dentro de la clase. `self` lo pasa Python; `nombre` y `unidades` los aporta quien llama.
+2. Guardar lo que haga falta después con `self.nombre = nombre`: izquierda, atributo del objeto; derecha, parámetro recibido.
+3. Crear `Producto("Cable", 3)` y comprobar los atributos desde fuera.
 
 ## Ejemplo
 
@@ -32,6 +35,12 @@ Salida:
 Cable 3
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-`nombre = nombre` no guarda nada en el objeto. `__init__` no debe devolver un valor distinto de `None`.
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| El atributo no existe al imprimirlo. | Comprobar que se escribió `self.nombre = nombre`, no `nombre = nombre`. |
+| Falta un argumento o sobran argumentos. | Comparar la llamada con la firma sin contar `self`: `Producto("Cable", 3)` lleva dos argumentos. |
+| El constructor devuelve un valor. | `__init__` inicializa el objeto. No debe usar `return` para devolver un producto ni otro valor distinto de `None`. |
+
+**Comprobación rápida.** Crear dos productos con datos distintos y comprobar que cada uno conserva los suyos.

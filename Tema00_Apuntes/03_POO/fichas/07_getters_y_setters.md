@@ -6,14 +6,18 @@ El getter controla la lectura y el setter controla la asignación. Con `@propert
 
 ## Cómo reconocerlo en un ejercicio
 
-«Validar al cambiar el precio», «crear getters y setters», «solo lectura» o «no permitir valores negativos». Si el profesor exige métodos `get_precio()` y `set_precio()` explícitos, se respeta esa interfaz: no es la misma sintaxis que `@property`.
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Crear un getter y un setter» o «validar antes de asignar» | Definir una propiedad de lectura y escritura si el ejercicio pide `@property`. |
+| «Solo lectura» | Definir el getter y no el setter. |
+| «Crear get_precio() y set_precio()» | Respetar esos métodos si el enunciado los pide literalmente; no confundirse con la sintaxis de propiedad. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Escribir `@property` justo encima de `def precio(self):` y devolver el atributo interno, por ejemplo `self._precio`.
-2. Escribir `@precio.setter` sobre otro `def precio(self, valor):`. `valor` recibe lo que está a la derecha de `producto.precio = ...`.
-3. Validar antes de guardar en `self._precio`. Para validar también al construir, usar `self.precio = precio` en `__init__`.
-4. Probar una asignación válida y otra inválida. Para solo lectura, no se define setter y se inicializa el atributo interno directamente.
+1. Definir el getter: `@property` sobre `def precio(self):`; devolver `self._precio`.
+2. Definir el setter: `@precio.setter` sobre `def precio(self, valor):`. Ambos métodos se llaman `precio`; `valor` recibe lo que hay a la derecha de `producto.precio = ...`.
+3. Validar antes de guardar en `self._precio`. Para usar la misma comprobación al crear el objeto, escribir `self.precio = precio` en `__init__`.
+4. Si la propiedad es de solo lectura, inicializar `self._precio` directamente y omitir `@precio.setter`.
 
 ## Ejemplo
 
@@ -35,19 +39,22 @@ class Producto:
 producto = Producto(12)
 producto.precio = 15
 print(producto.precio)
-try:
-    producto.precio = -1
-except ValueError:
-    print("Precio conservado:", producto.precio)
+# producto.precio = -1  # Prueba opcional: Python mostrará ValueError.
 ```
 
 Salida:
 
 ```text
 15
-Precio conservado: 15
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-Dentro del setter no se escribe `self.precio = valor`: eso llama al mismo setter otra vez. Se escribe `self._precio = valor`.
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| El setter vuelve a llamarse sin parar (`RecursionError`). | Dentro del setter debe escribirse `self._precio = valor`, no `self.precio = valor`. |
+| Al leer `producto.precio()` se produce un error. | Una propiedad se lee como atributo: `producto.precio`, sin paréntesis. |
+| Valida al cambiar el precio, pero no al crear el producto. | Revisar si `__init__` guarda en `_precio` saltándose el setter. Para validar también al inicio, asignar `self.precio = precio`. |
+| La asignación no funciona aunque se haya escrito un setter. | Comprobar que el getter, `@precio.setter` y el segundo `def precio(...)` usan el mismo nombre. |
+
+**Comprobación rápida.** Primero ejecutar el ejemplo normal. Para la prueba inválida, descomentar solo la última línea: Python mostrará `ValueError` porque se intenta guardar un precio negativo. El ejemplo no necesita `try`.

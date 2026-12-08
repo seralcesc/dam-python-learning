@@ -6,13 +6,17 @@ Se puede pasar un objeto igual que se pasa un número. La diferencia es que el c
 
 ## Cómo reconocerlo en un ejercicio
 
-«El método recibe una batería», «pasar una caja al paletizador» o «calcular usando los datos del objeto».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Recibe un objeto Bateria y consulta su energía» | Pasar `bateria` y llamar a su método dentro. |
+| «Recibe la energía disponible y el consumo» | Si el cálculo solo necesita números, pasar esos valores. |
+| «Recibe una caja, la guarda y después la usa» | Además de pasar un objeto, el contenedor mantiene la referencia: consultar [composición](19_composicion.md). |
 
 ## Cómo hacerlo, paso a paso
 
-1. Si solo se necesita un valor ya calculado, puede pasarse directamente ese valor.
-2. Si la función debe pedirle información al objeto, pasar el objeto entero.
-3. Dentro de la función, llamar a la operación necesaria, por ejemplo `bateria.energia_util()`.
+1. Leer qué dice la firma o el enunciado que entra: un dato concreto o toda una instancia.
+2. Si se necesita el objeto, pasarlo sin paréntesis: `autonomia_de_bateria(bateria, 2)`.
+3. Dentro de la función, obtener el dato mediante `bateria.energia_util()` y pasarlo al cálculo.
 
 ## Ejemplo
 
@@ -42,6 +46,12 @@ Salida:
 8.0
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-Pasar un objeto no crea una copia. Si se cambia un atributo del objeto desde la función, el cambio podrá observarse desde fuera. No es lo mismo que colocar `@staticmethod` en una clase.
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| Falla la llamada a `bateria.energia_util()` porque se recibió un número. | Revisar el argumento: si la función pide un objeto, no pasar `bateria.energia_util()` en su lugar. |
+| El dato se ha cambiado también fuera de la función. | Pasar un objeto no lo copia: una asignación a su atributo puede observarse desde fuera. |
+| Se confunde pasar un objeto con declarar un método estático. | Pasar objetos es una decisión sobre los argumentos. `@staticmethod` decide si hay un `self` o `cls` automático. |
+
+**Comprobación rápida.** Comprobar que ambos ejemplos dan el mismo resultado, aunque uno recibe un número y el otro, un objeto.

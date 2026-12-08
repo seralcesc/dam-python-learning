@@ -53,10 +53,7 @@ carrito.agregar(cable)
 carrito.agregar(Producto("Ratón", 8))
 print(cable)
 print(f"Total: {carrito.total():.2f} €")
-try:
-    Producto("Prueba", -1)
-except ValueError:
-    print("Precio rechazado")
+# Producto("Prueba", -1)  # Prueba opcional: Python mostrará ValueError.
 ```
 
 Salida:
@@ -65,9 +62,13 @@ Salida:
 Vacío: 0.00 €
 Cable: 12.50 €
 Total: 20.50 €
-Precio rechazado
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
+
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| El total no cambia al agregar un producto. | Comprobar que se añadió el objeto a la lista del carrito y que el total se calcula consultando los precios guardados. |
+| Un producto entra con precio negativo. | Comprobar que el constructor usa el setter. La última línea comentada permite probar aisladamente el caso inválido. |
 
 El carrito consulta los precios; no vuelve a validar cómo se guardan. Los `float` simplifican el ejemplo; para importes reales conviene usar una representación decimal adecuada.

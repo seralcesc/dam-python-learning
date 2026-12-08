@@ -6,13 +6,16 @@ Sobrescribir significa redefinir en la clase hija un método heredado con el mis
 
 ## Cómo reconocerlo en un ejercicio
 
-«Redefinir», «sobrescribir», «personalizar el comportamiento en la clase hija» o «ampliar conservando la acción original».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Cambiar el comportamiento heredado» | Redefinir el método del mismo nombre en la clase hija. |
+| «Mantener lo que hace el padre y añadir algo» | Llamar a `super().metodo(...)` desde la sobrescritura y aprovechar su resultado. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Identificar el método de la clase base.
-2. Definir el método del mismo nombre en la clase hija, respetando la forma de llamarlo que espera quien lo usa.
-3. Si se desea ampliar en vez de reemplazar, llamar a `super().metodo(...)` y usar su resultado.
+1. Identificar el método que ya existe en la clase base.
+2. Escribir en la hija un método con el mismo nombre y una firma compatible con las llamadas del enunciado.
+3. Si se amplía en lugar de reemplazar, guardar o usar el resultado de `super().metodo(...)`.
 
 ## Ejemplo
 
@@ -36,6 +39,12 @@ Arranque
 Arranque silencioso
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-No confundir **sobrescritura** (redefinir un método heredado) con [sobrecarga de operadores](12_sobrecarga_de_operadores.md) (definir qué hace un símbolo como `+`).
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| Al usar la hija sigue saliendo el resultado genérico. | Revisar el nombre exacto del método y que el objeto se creó con la clase hija. |
+| El resultado de la clase base se pierde. | Si el enunciado pide conservarlo, llamar a `super().metodo(...)` y usar lo que devuelve. |
+| Se llama a `self.arrancar()` dentro de `arrancar()` y no termina. | Eso llama otra vez al método de la hija. Para continuar en el método heredado, usar `super().arrancar()`. |
+
+**Comprobación rápida.** Comparar la salida del padre y la hija. La sobrescritura de métodos no es la [sobrecarga de operadores](12_sobrecarga_de_operadores.md).

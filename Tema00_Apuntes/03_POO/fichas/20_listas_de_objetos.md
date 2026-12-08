@@ -6,14 +6,18 @@ Una lista de objetos guarda referencias a instancias. Añadir o quitar elementos
 
 ## Cómo reconocerlo en un ejercicio
 
-«Un palé contiene varias cajas», «añadir una caja», «modificar su peso» o «recorrer las cajas y sumar sus pesos».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Cada palé contiene varias cajas» | Crear una lista propia para cada palé. |
+| «Añadir una caja» | Guardar la instancia completa con `append(caja)`, no solo `caja.peso`, si luego se necesita el objeto. |
+| «Cambiar el peso de una caja» o «sustituir una caja» | Son operaciones distintas: `cajas[i].peso = ...` modifica la caja; `cajas[i] = otra_caja` la reemplaza en esa posición. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Crear la lista en `__init__`, por ejemplo `self._cajas = []`.
-2. Recibir la instancia en `agregar(self, caja)` y añadirla con `self._cajas.append(caja)`.
-3. Para cambiar el objeto guardado, asignar al atributo del elemento: `self._cajas[indice].peso = nuevo_peso`.
-4. Para reemplazar el objeto entero, asignar a la posición: `self._cajas[indice] = otra_caja`. Para acceder por índice, seguir las validaciones del enunciado.
+1. Crear `self._cajas = []` dentro de `__init__`.
+2. Añadir una instancia con `self._cajas.append(caja)`. Para retirarla, usar la operación que indique el criterio del enunciado: por posición (`pop(i)`) o por objeto (`remove(caja)`).
+3. Al consultar, recorrer las cajas con `for caja in self._cajas:` y leer `caja.peso`. Si se modifica por índice, comprobar el rango exigido por el ejercicio antes de acceder.
+4. Probar la lista vacía, con dos cajas y después de modificar una de ellas.
 
 ## Ejemplo
 
@@ -51,6 +55,13 @@ Salida:
 22.5 10
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-`append(caja)` no copia la caja: cualquier otro nombre que se refiera a ella verá el peso nuevo. Devolver `tuple(self._cajas)` protege la estructura de la lista, pero no vuelve inmutables sus cajas. [Listas como argumentos](25_listas_como_argumentos.md).
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| `caja.peso` falla porque el elemento es un número. | Comprobar si se añadió `caja.peso` en vez de `caja`. |
+| Se cambia el peso y también cambia al consultar la variable original `caja`. | `append(caja)` no crea una copia; la variable y la lista apuntan al mismo objeto. |
+| La primera caja no cambia al asignar `caja = otra_caja` en un bucle. | Eso solo reasigna la variable del bucle. Para sustituir una posición de la lista, usar `cajas[i] = otra_caja`. |
+| Desde fuera se puede vaciar la lista interna. | Si se quiere proteger la estructura, devolver una tupla o una copia. Las cajas que contiene siguen siendo los mismos objetos. |
+
+**Comprobación rápida.** Predecir si cambia la lista, la caja o solo un nombre local. Para el último caso, [listas como argumentos](25_listas_como_argumentos.md).

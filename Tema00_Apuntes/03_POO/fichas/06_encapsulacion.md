@@ -6,13 +6,17 @@ Encapsular consiste en ofrecer una forma pública de usar el objeto y mantener s
 
 ## Cómo reconocerlo en un ejercicio
 
-«Proteger el saldo», «evitar que se modifique directamente» o «usar atributos privados».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «El saldo no se puede cambiar de cualquier manera» | Controlar el cambio mediante un método público o un setter. |
+| «Atributo protegido o interno» | Normalmente se usa `_saldo` como convención. |
+| «Atributo privado con doble guion bajo» | Usar `__saldo` si el enunciado lo exige. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Elegir qué interfaz pública necesita el ejercicio: un método, una propiedad o ambos.
-2. Usar `_saldo` para indicar uso interno por convención. Si el enunciado exige doble guion bajo, escribir `__saldo`.
-3. Validar en los métodos o en una propiedad, no confiar solo en el nombre.
+1. Elegir el nombre donde se guarda el dato: `_saldo` o `__saldo`.
+2. Decidir qué puede hacer el resto del programa: consultar, ingresar, retirar o asignar mediante una [propiedad](07_getters_y_setters.md).
+3. Aplicar las reglas en esas operaciones públicas antes de guardar el dato. El guion bajo, por sí solo, no valida nada.
 
 ## Ejemplo
 
@@ -38,6 +42,12 @@ False
 True
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-`__saldo` se renombra dentro de la clase (*name mangling*), aproximadamente como `_Cuenta__saldo`. No se recomienda usar ese nombre desde fuera en el código habitual.
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| El dato admite valores que el enunciado prohíbe. | Revisar si existe una comprobación antes de asignar y si todas las escrituras pasan por ella. |
+| `cuenta.__saldo` no se encuentra. | Python renombra `__saldo` dentro de `Cuenta` a `_Cuenta__saldo` (*name mangling*). Usar el método o propiedad pública; el renombrado no es una barrera de seguridad. |
+| Hay dudas entre `saldo`, `_saldo` y `__saldo`. | `saldo` puede ser la interfaz pública; `_saldo` o `__saldo`, el dato interno. No son nombres intercambiables. |
+
+**Comprobación rápida.** Intentar consultar el dato usando solo la interfaz pública, sin acceder a `_saldo` ni a `_Cuenta__saldo`.

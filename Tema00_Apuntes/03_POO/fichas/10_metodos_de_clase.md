@@ -6,13 +6,16 @@ Un método de clase recibe automáticamente en `cls` la clase con la que se hizo
 
 ## Cómo reconocerlo en un ejercicio
 
-«Crear un producto a partir de una línea CSV» o «añadir un constructor alternativo».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Constructor alternativo», «crear desde CSV» | `@classmethod` permite convertir esos datos y construir la instancia con `cls(...)`. |
+| «Comprobar unidades sin acceder a la clase ni al objeto» | Consultar [métodos estáticos](09_metodos_estaticos.md). |
 
 ## Cómo hacerlo, paso a paso
 
-1. Escribir `@classmethod` y poner `cls` como primer parámetro.
-2. Transformar los datos recibidos al formato que espera `__init__`.
-3. Usar `return cls(...)` para crear el objeto de esa clase.
+1. Escribir `@classmethod` justo encima de `def desde_csv(cls, linea):`.
+2. Separar y convertir los datos recibidos al formato de `__init__`.
+3. Devolver `cls(nombre, int(unidades))`. La llamada `Producto.desde_csv("Cable,3")` no pasa `cls` explícitamente.
 
 ## Ejemplo
 
@@ -37,6 +40,12 @@ Salida:
 Cable 3
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-`cls` es la clase, no un producto concreto. Con `cls(...)`, una clase hija que pueda usar esos argumentos puede heredar el constructor alternativo.
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| Se intenta leer `self.nombre` en el constructor alternativo. | Todavía no hay una instancia. Se están preparando los valores para crearla con `cls(...)`. |
+| El método devuelve el texto, no un producto. | Comprobar si el objetivo es construir una instancia; en ese caso se devuelve `cls(...)`. |
+| Se escribe `return Producto(...)` en vez de `return cls(...)`. | Puede funcionar para Producto, pero fijar el nombre impide reutilizar bien el método con subclases compatibles. |
+
+**Comprobación rápida.** Comprobar el tipo y los atributos de lo que devuelve el método.

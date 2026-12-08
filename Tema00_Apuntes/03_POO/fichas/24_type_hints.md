@@ -6,14 +6,16 @@ Los *type hints* (anotaciones de tipo) indican los tipos esperados a quien lee y
 
 ## Cómo reconocerlo en un ejercicio
 
-«Añadir anotaciones de tipo», «la función recibe una lista de enteros y devuelve un entero» o notas en la firma como `-> float`.
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Recibe una lista de enteros y devuelve un entero» | Escribir `def sumar(numeros: list[int]) -> int:`. |
+| «Añadir type hints» | Anotar los parámetros y el retorno; no añadir conversiones por defecto. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Escribir `nombre: Tipo` después de cada parámetro que se desee anotar.
-2. Para anotar una lista de enteros, usar `list[int]` en Python 3.9 o posterior.
-3. Tras los paréntesis, escribir `-> Tipo` para el retorno. Si no se devuelve un resultado útil, usar `-> None`.
-4. Si el enunciado exige rechazar valores inválidos, añadir validación explícita: la anotación no sustituye un `if`.
+1. Anotar el parámetro como `nombre: Tipo` y el resultado tras `->`.
+2. Usar `list[int]` para una lista de enteros desde Python 3.9. Usar `-> None` si la función no devuelve un resultado útil.
+3. Decidir por separado si el enunciado exige validar o convertir datos.
 
 ## Ejemplo
 
@@ -35,6 +37,11 @@ Salida:
 3.0
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-`numeros: list[int]` describe el parámetro; no convierte una lista de cadenas en una de enteros. `-> float` tampoco convierte el valor devuelto. [Inspección de tipos](16_inspeccion_de_tipos.md).
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| Se espera que `-> float` convierta el resultado. | La anotación informa; para convertir, se necesita una operación explícita, como `float(...)` cuando corresponda. |
+| El programa admite argumentos distintos a los anotados. | Los type hints no validan por sí solos. Si se pide comprobar el tipo durante la ejecución, revisar [inspección de tipos](16_inspeccion_de_tipos.md). |
+
+**Comprobación rápida.** Leer `numeros: list[int]` como «se espera una lista de enteros», no como instrucción de conversión.

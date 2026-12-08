@@ -6,13 +6,17 @@ Un método estático vive dentro de una clase, pero Python no le pasa automátic
 
 ## Cómo reconocerlo en un ejercicio
 
-«Validar un dato sin crear ningún objeto» o «añadir un método que no use ni los atributos de la instancia ni los de la clase».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Validar un dato sin crear ningún objeto» | Puede ser `@staticmethod` si la operación pertenece a la clase. |
+| «Usar los datos de este objeto» | Es un método de instancia: necesita `self`. |
+| «Crear una instancia a partir de texto» | Suele encajar un [método de clase](10_metodos_de_clase.md) con `cls`. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Comprobar si basta con los argumentos recibidos.
-2. Colocar `@staticmethod` encima de `def nombre(argumentos):` dentro de la clase.
-3. Llamarlo, por ejemplo, con `Producto.existencias_validas(3)`.
+1. Preguntar si la operación necesita la instancia (`self`), la clase (`cls`) o solo los datos que se le pasan.
+2. Si solo necesita argumentos y el enunciado pide un estático, colocar `@staticmethod` encima de `def existencias_validas(unidades):` dentro de la clase.
+3. Probar `Producto.existencias_validas(3)` sin construir ningún `Producto`.
 
 ## Ejemplo
 
@@ -33,6 +37,12 @@ True
 False
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-Un método con `self` sigue siendo de instancia aunque no lo utilice. Una función definida fuera de la clase tampoco es un método estático.
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| Se usa `self.unidades` pero `self` no existe. | Si se quiere leer el almacén de un producto concreto, quitar `@staticmethod`, añadir `self` y llamar desde esa instancia. |
+| Falta un argumento al llamar a `Producto.existencias_validas(3)`. | Con `@staticmethod` Python no completa ni `self` ni `cls`; revisar si sobran en la firma. |
+| No está claro si una función normal es estática. | Una función fuera de la clase no es un método. Un método con `self` sigue siendo de instancia aunque no utilice ese parámetro. |
+
+**Comprobación rápida.** Probar un valor válido y otro inválido directamente desde la clase.

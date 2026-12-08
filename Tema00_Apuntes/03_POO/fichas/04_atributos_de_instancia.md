@@ -6,13 +6,16 @@ Los atributos de instancia pertenecen a un objeto concreto. Habitualmente se ini
 
 ## Cómo reconocerlo en un ejercicio
 
-«Cada alumno tiene su propia nota» o «cada palé empieza con su propia lista de cajas».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Cada palé empieza con sus propias cajas» | La lista pertenece a cada instancia. |
+| «Todos comparten un contador o un valor común» | Puede ser un [atributo de clase](05_atributos_de_clase.md), no de instancia. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Identificar qué valores pueden ser diferentes de un objeto a otro.
-2. Crear esos atributos con `self`. Si el valor inicial es una lista vacía propia, escribir `self.cajas = []` dentro de `__init__`.
-3. Probar con dos objetos y modificar solo uno.
+1. Identificar los datos que cambian de un objeto a otro.
+2. Colocar `self.cajas = []` dentro de `__init__`, para crear una lista nueva por objeto.
+3. Crear dos objetos y modificar solo uno.
 
 ## Ejemplo
 
@@ -35,6 +38,11 @@ Salida:
 []
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-Una lista colocada en el cuerpo de la clase, fuera de `__init__`, puede quedar compartida. También conviene evitar valores por defecto mutables como `def __init__(self, cajas=[])`.
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| Al añadir una caja al palé A aparece también en B. | Buscar una lista puesta fuera de `__init__` o un parámetro con valor por defecto `[]`: ambos pueden compartir la misma lista. |
+| Dos variables muestran siempre los mismos cambios. | Comprobar si se hizo `b = a`: eso no llama a la clase ni crea un objeto nuevo. |
+
+**Comprobación rápida.** Añadir una caja a A; B debería seguir vacío.

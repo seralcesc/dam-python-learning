@@ -6,13 +6,16 @@ Una clase puede tener varias bases. El *Method Resolution Order* es el orden que
 
 ## Cómo reconocerlo en un ejercicio
 
-«Hereda de dos clases», «dos bases definen el mismo método» o «mostrar el MRO».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Hereda de dos clases» | Usar dos clases base: `class Hija(BaseA, BaseB):`. |
+| «Las bases definen el mismo método» | Comprobar el orden real de resolución con `Hija.mro()`. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Declarar las bases en orden: `class RelojDigital(Reloj, Calendario):`.
-2. Consultar el orden real con `RelojDigital.mro()`.
-3. Para imprimir solo los nombres, recorrer la lista de clases y leer `clase.__name__`.
+1. Identificar las clases base y localizar el método repetido.
+2. Consultar `RelojDigital.mro()` antes de suponer qué método se ejecuta.
+3. Si hace falta imprimir los nombres, recorrer el resultado y leer `clase.__name__` en cada iteración.
 
 ## Ejemplo
 
@@ -43,6 +46,12 @@ Salida:
 Hora
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-`mro()` devuelve clases, no cadenas. `clase.__name__` no es el `__name__` del archivo ni comprueba si se ejecuta directamente. En jerarquías más complejas, confiar en `mro()`, no en una regla general de recorrer todos los ancestros de izquierda a derecha.
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| El resultado de mro() se ve como objetos de clase en vez de nombres. | `mro()` devuelve clases. Usar `clase.__name__` solo para mostrarlas como texto. |
+| Se ejecuta el método de otra base. | Buscar la primera clase del MRO que aporta el método. En una jerarquía compleja no basta con mirar de izquierda a derecha. |
+| Se da por hecho que `super()` llama siempre a un padre concreto. | `super()` continúa desde la posición de la clase actual en el MRO. |
+
+**Comprobación rápida.** Predecir qué imprime `mostrar()` y confirmarlo. `clase.__name__` no pregunta si el archivo es el programa principal.

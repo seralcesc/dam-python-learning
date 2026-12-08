@@ -6,13 +6,17 @@ En composición, un objeto guarda una referencia a otro y puede delegarle una op
 
 ## Cómo reconocerlo en un ejercicio
 
-«El coche tiene un motor», «el objeto contiene un componente» o «delegar la operación en el componente».
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «El coche tiene un motor» | Guardar un objeto componente en un atributo. |
+| «El coche es un vehículo» | Identificar una posible [herencia](13_herencia_simple.md), no composición. |
+| «El coche debe arrancar usando su motor» | Delegar llamando al método del motor que ya está guardado. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Identificar el contenedor y el componente.
-2. Guardar el componente en un atributo, creándolo dentro o recibiéndolo según lo que pida el ejercicio.
-3. Delegar con `self.motor.encender()`: primero se accede al motor guardado y después se llama a su método.
+1. Separar el contenedor (Coche) de su componente (Motor).
+2. Guardar el componente en el constructor: `self.motor = Motor()` o `self.motor = motor` si se recibe ya creado.
+3. Desde el coche, delegar con `self.motor.encender()`.
 
 ## Ejemplo
 
@@ -37,6 +41,12 @@ Salida:
 Motor encendido
 ```
 
-## Qué conviene recordar
+## Si algo falla, qué revisar
 
-Si el enunciado dice «tiene varios», consultar [listas de objetos](20_listas_de_objetos.md). Si solo se recibe un objeto para usarlo en una llamada y no se guarda, es [paso de objetos como argumentos](23_objetos_como_argumentos.md), no necesariamente composición.
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| Cada arranque usa un motor nuevo. | Comprobar si se escribe `Motor().encender()`; para usar el motor del coche, llamar a `self.motor.encender()`. |
+| La relación está escrita como `class Coche(Motor)`. | Leerlo en voz alta. «Coche es un motor» no describe el caso; aquí se guarda un motor como atributo. |
+| No está claro si una función compone con el objeto que recibe. | Si solo se usa el objeto durante la llamada y no se guarda, basta con [pasarlo como argumento](23_objetos_como_argumentos.md). |
+
+**Comprobación rápida.** Si el enunciado dice «tiene varios», consultar [listas de objetos](20_listas_de_objetos.md).

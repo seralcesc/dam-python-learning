@@ -6,14 +6,18 @@ Al pasar una lista, la variable local del parámetro empieza apuntando a la mism
 
 ## Cómo reconocerlo en un ejercicio
 
-«Modificar la lista recibida» suele indicar un cambio visible fuera. «Sin modificar la original» pide una lista nueva. «Devolver una lista» pide un `return`: no dice por sí solo si también se puede cambiar la original.
+| Si el enunciado dice… | Qué hacer |
+| --- | --- |
+| «Modificar la lista recibida» o «actualizar la lista original» | Cambiar esa misma lista con un método o una asignación a sus posiciones. |
+| «Sin modificar la lista original» | Crear otra lista o copiar antes de cambiar. Si contiene objetos o listas anidadas, comprobar qué nivel debe quedar intacto. |
+| «Devolver una lista» | Escribir `return` y guardar el resultado al llamar. Esa frase, por sí sola, no indica si la original puede cambiar. |
 
 ## Cómo hacerlo, paso a paso
 
-1. Identificar el resultado y si la lista original debe cambiar.
-2. Para modificarla en el sitio, usar operaciones como `append`, `extend`, `lista[i] = ...` o `lista[:] = ...` según lo pedido.
-3. Para conservarla, hacer una copia (`lista.copy()`) o construir una lista nueva y devolverla. Guardar el retorno al llamar: `nueva = funcion(original)`.
-4. Probar imprimiendo antes y después tanto la original como el resultado.
+1. Preguntar primero: ¿debe cambiar la original o deben salir dos listas distintas?
+2. Para modificarla en el sitio: usar `append`/`extend`, `lista[i] = ...` o `lista[:] = ...`, según lo pedido.
+3. Para conservarla: crear o copiar la lista, modificar la nueva y devolverla. Guardar el retorno: `nueva = funcion(original)`.
+4. Imprimir la original y el resultado después de cada llamada. Si hay objetos dentro, imprimir su estado también.
 
 ## Ejemplo
 
@@ -49,7 +53,7 @@ Salida:
 [9, 2, 3, 4]
 ```
 
-## Qué conviene recordar
+## Qué cambios se ven fuera de la función
 
 | Dentro de la función | ¿Cambia la lista original? |
 | --- | --- |
@@ -60,4 +64,13 @@ Salida:
 | `lista[:] = [4]` | Sí: reemplaza el contenido de la misma lista. |
 | `lista = []` | No: el nombre local pasa a apuntar a otra lista. |
 
-`append()` y `extend()` devuelven `None`; no conviene escribir `lista = lista.append(4)`. Una copia con `.copy()` es **superficial**: protege los cambios en la estructura exterior, pero no duplica las listas anidadas ni los objetos que contiene. [Listas de objetos](20_listas_de_objetos.md).
+## Si algo falla, qué revisar
+
+| Lo que ocurre | Qué revisar |
+| --- | --- |
+| El cambio no se ve fuera. | Buscar `lista = ...`: esa asignación cambia el nombre local. Para reemplazar el contenido de la misma lista, usar `lista[:] = ...` si eso pide el enunciado. |
+| La variable se queda en `None`. | `append()` y `extend()` cambian la lista y devuelven `None`. Usar `lista.append(x)`, no `lista = lista.append(x)`. |
+| Aparece una lista dentro de otra. | `append([4, 5])` añade un solo elemento (la lista); `extend([4, 5])` añade `4` y `5` por separado. |
+| La copia cambia también por dentro. | `.copy()` es superficial. Las listas anidadas y los objetos siguen compartidos. Ver [listas de objetos](20_listas_de_objetos.md). |
+
+**Comprobación rápida.** Predecir si cambia la lista original antes de mirar el resultado. Comparar `lista += [4]` con `lista = lista + [4]`: para listas, la primera amplía la existente y la segunda reasigna el nombre local.
