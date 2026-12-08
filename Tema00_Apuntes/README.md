@@ -43,7 +43,7 @@ Funciones, importaciones y estructura de los proyectos.
 | Distinguir las formas de los métodos | [Métodos estáticos: @staticmethod](03_POO/fichas/09_metodos_estaticos.md) · [Métodos de clase: @classmethod y cls](03_POO/fichas/10_metodos_de_clase.md) · [Métodos mágicos: representación con __str__ y __repr__](03_POO/fichas/11_metodos_magicos_str_repr.md) |
 | Diseñar clases relacionadas | [Herencia simple: clases padre e hijas y super()](03_POO/fichas/13_herencia_simple.md) · [Polimorfismo y duck typing: la misma llamada, distintas respuestas](03_POO/fichas/17_polimorfismo_y_duck_typing.md) · [Abstracción y clases abstractas: ABC y @abstractmethod](03_POO/fichas/18_abstraccion_y_clases_abstractas.md) · [Composición: un objeto contiene otro («tiene un»)](03_POO/fichas/19_composicion.md) |
 | Trabajar con objetos y listas | [Listas de objetos: guardar, añadir, consultar y modificar elementos](03_POO/fichas/20_listas_de_objetos.md) · [Pasar objetos como argumentos a funciones o métodos](03_POO/fichas/23_objetos_como_argumentos.md) · [Listas como argumentos: modificar, reasignar o devolver una copia](03_POO/fichas/25_listas_como_argumentos.md) |
-| Preparar la entrega | [Plantilla de proyecto](03_POO/07_plantilla_de_proyecto.md) · [Caso integrador: carrito con productos](03_POO/fichas/22_caso_integrador_carrito.md) |
+| Preparar la entrega | [Plantilla de proyecto](03_POO/plantilla_de_proyecto.md) · [Caso integrador: carrito con productos](03_POO/fichas/22_caso_integrador_carrito.md) |
 
 ## Biblioteca estándar
 
