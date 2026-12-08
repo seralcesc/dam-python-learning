@@ -1,58 +1,79 @@
 # Abstracción y clases abstractas: ABC y @abstractmethod
 
-[Índice de POO](../README.md)
+[Índice de POO](../README.md) · [Herencia y super()](13_herencia_simple.md) · [Type hints](24_type_hints.md)
 
-Abstraer consiste en mostrar lo que se puede hacer sin exigir conocer cómo está implementado. Una clase base abstracta puede fijar operaciones que sus clases hijas concretas deben ofrecer.
+La clase base abstracta fija **qué debe saber hacer** una clase hija concreta; la hija decide **cómo hacerlo**. Por ejemplo, todas las máquinas deben ofrecer `arrancar()`. Esa obligación es el **contrato**.
 
-## Cómo reconocerlo en un ejercicio
+## Cómo detectarlo en un enunciado
 
-«Crear una clase abstracta», «no se puede instanciar la clase base» u «obligar a cada subclase concreta a implementar el método». Si el enunciado solo dice «hereda de», no se debe asumir que exige `ABC`.
+- **Señal directa:** aparece `ClaseBase(ABC)`, `@abstractmethod` o se pide una **clase abstracta**.
+- **Pista:** habla de «contrato», «interfaz» o dice que las clases hijas **deben implementar** un método. Conviene comprobar qué mecanismo pide el enunciado: esas palabras no obligan por sí solas a usar `ABC`.
+- **No basta:** si solo dice «hereda de» o «reutiliza estos atributos», puede ser [herencia normal](13_herencia_simple.md).
 
-## Cómo hacerlo, paso a paso
+## Cuatro pasos: de la clase base a main.py
 
-1. Importar `ABC` y `abstractmethod` desde `abc`.
-2. Declarar `class Figura(ABC):`.
-3. Poner `@abstractmethod` justo encima de cada método obligatorio, con su firma, por ejemplo `def area(self):`.
-4. Declarar `class Rectangulo(Figura):` e implementar `area()` sin el decorador. Probar con una instancia de la hija.
-5. Como comprobación, intentar instanciar la base o una hija que no implemente `area()`: se obtiene `TypeError`.
+### 1. Importar las dos herramientas en el archivo de la clase base
 
-## Ejemplo
+En `maquina_base.py`, importar `ABC` y `abstractmethod` desde `abc`, que viene con Python.
+
+### 2. Definir qué es común y qué es obligatorio
+
+`MaquinaBase(ABC)` indica la herencia. `@abstractmethod` va justo encima del método obligatorio. Aquí `pass` solo deja su cuerpo vacío.
 
 ```python
+# maquina_base.py
 from abc import ABC, abstractmethod
 
-class Figura(ABC):
+
+class MaquinaBase(ABC):
+    def __init__(self, id_maquina: str):
+        self.id_maquina = id_maquina  # Dato común a todas las máquinas.
+
     @abstractmethod
-    def area(self):
-        pass
+    def arrancar(self) -> str:
+        pass  # La base marca la operación; aquí no la implementa.
+```
 
-class Rectangulo(Figura):
-    def __init__(self, base, altura):
-        self.base = base
-        self.altura = altura
+### 3. Implementar la operación en la clase hija
 
-    def area(self):
-        return self.base * self.altura
+`TornoCNC` hereda de `MaquinaBase`. `super().__init__(id_maquina)` inicializa el dato común y `self.rpm` guarda el propio del torno. `arrancar()` se implementa **sin** `@abstractmethod`.
 
-class Pendiente(Figura):
-    pass
+```python
+# torno_cnc.py
+from maquina_base import MaquinaBase
 
-print(Rectangulo(4, 3).area())
-for clase in (Figura, Pendiente):
-    try:
-        clase()
-    except TypeError:
-        print(clase.__name__, "sigue siendo abstracta")
+
+class TornoCNC(MaquinaBase):
+    def __init__(self, id_maquina: str, rpm: int):
+        super().__init__(id_maquina)
+        self.rpm = rpm
+
+    def arrancar(self) -> str:
+        return f"Torno {self.id_maquina} girando a {self.rpm} RPM"
+```
+
+### 4. Crear un objeto de la hija concreta y probarlo
+
+Con los tres archivos en la misma carpeta, ejecutar `python main.py`.
+
+```python
+# main.py
+from torno_cnc import TornoCNC
+
+
+torno = TornoCNC("CNC-01", 3000)
+print(torno.arrancar())
 ```
 
 Salida:
 
 ```text
-12
-Figura sigue siendo abstracta
-Pendiente sigue siendo abstracta
+Torno CNC-01 girando a 3000 RPM
 ```
 
-## Qué conviene recordar
+## Qué comprobar antes de dar el ejercicio por bueno
 
-Heredar de `ABC` por sí solo no impide crear instancias: debe quedar algún método o propiedad abstractos sin implementar. La clase abstracta también puede contener atributos y métodos normales ya implementados.
+- **¿Se está creando un objeto de la clase base?** `MaquinaBase("M-01")` da `TypeError`, porque queda un método abstracto. En `main.py` se crea el `TornoCNC`.
+- **¿Falta implementar algún método obligatorio?** Si la hija define `arranque` en vez de `arrancar`, o implementa solo uno de dos métodos abstractos, la hija sigue siendo abstracta y tampoco se puede instanciar. Mantener el nombre y los parámetros que pide el contrato: `ABC` no comprueba por sí solo si la firma es compatible ni si el método devuelve el tipo anotado.
+- **¿La base necesita datos comunes?** Si el enunciado no pide inicializar ningún dato común, se puede omitir su `__init__`. Si sí lo pide y la hija define el suyo, se llama a `super().__init__(...)` para inicializarlos sin repetir código. Una clase abstracta también puede tener métodos normales.
+- **¿Solo se ha escrito `class Base(ABC):`?** Heredar de `ABC` por sí solo no impide crear objetos: debe quedar algún método o propiedad abstractos sin implementar.
