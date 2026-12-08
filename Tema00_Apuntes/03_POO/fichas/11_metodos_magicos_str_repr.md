@@ -42,3 +42,5 @@ Producto('Cable')
 ## Qué conviene recordar
 
 Estos métodos devuelven un `str`; no deben limitarse a imprimir. `!r` pide la representación de depuración del valor.
+
+**Clase: `return`; `main.py`: `print()`.** Si un método calcula un valor o prepara un texto, lo devuelve y `main.py` lo muestra. No se debe escribir `return print(...)`: imprime en pantalla, pero devuelve `None`.

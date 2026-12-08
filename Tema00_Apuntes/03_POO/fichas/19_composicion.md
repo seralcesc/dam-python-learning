@@ -49,4 +49,6 @@ Motor encendido
 | La relación está escrita como `class Coche(Motor)`. | Leerlo en voz alta. «Coche es un motor» no describe el caso; aquí se guarda un motor como atributo. |
 | No está claro si una función compone con el objeto que recibe. | Si solo se usa el objeto durante la llamada y no se guarda, basta con [pasarlo como argumento](23_objetos_como_argumentos.md). |
 
+**Composición estricta:** el componente forma parte del objeto y queda guardado como atributo, por ejemplo `self.motor = Motor()` en `__init__`. **Colaboración puntual:** un método como `calcular(bateria)` o `agregar(caja)` usa el objeto recibido para leer sus datos, pero no conserva la referencia. Recibir un parámetro no determina la relación: importa si se guarda y si forma parte del objeto.
+
 **Comprobación rápida.** Si el enunciado dice «tiene varios», consultar [listas de objetos](20_listas_de_objetos.md).
