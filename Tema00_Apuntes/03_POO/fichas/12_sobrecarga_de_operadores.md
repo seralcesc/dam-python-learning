@@ -46,3 +46,28 @@ True
 ## Qué conviene recordar
 
 `NotImplemented` es un valor especial, no `NotImplementedError`. Significa «este método no admite ese otro operando» y permite que Python pruebe la operación alternativa si existe, por ejemplo `__radd__` en el operando derecho. La suma del ejemplo crea otro monedero; no cambia los operandos.
+
+## Dar longitud a un objeto con `__len__`
+
+Si el enunciado pide que funcione `len(carrito)`, se define `__len__` en la clase. Python llama a este método, que debe devolver un entero no negativo.
+
+```python
+class Carrito:
+    def __init__(self):
+        self._productos = []
+
+    def agregar(self, producto):
+        self._productos.append(producto)
+
+    def __len__(self) -> int:
+        return len(self._productos)
+
+
+carrito = Carrito()
+print(len(carrito))  # 0
+carrito.agregar("Cable")
+carrito.agregar("Adaptador")
+print(len(carrito))  # 2
+```
+
+Si el enunciado no permite listas, `__len__` puede devolver un [contador privado](26_acumuladores_sin_listas.md).

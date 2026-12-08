@@ -40,3 +40,5 @@ False
 ## Qué conviene recordar
 
 Las comprobaciones de esta ficha se hacen en ejecución. No son las [type hints](24_type_hints.md) escritas en la firma.
+
+**Truco visual:** en `isinstance(coche, Vehiculo)`, `coche` es un objeto ya creado y `Vehiculo` es el nombre de la clase, **sin paréntesis**. `Vehiculo()` crearía otro objeto.

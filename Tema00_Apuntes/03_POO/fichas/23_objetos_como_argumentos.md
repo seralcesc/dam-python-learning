@@ -63,4 +63,6 @@ En `calcular(self, bateria: Bateria, consumo: float)`, `self` es el **estimador 
 | El dato se ha cambiado también fuera de la función. | Pasar un objeto no lo copia: una asignación a su atributo puede observarse desde fuera. |
 | Se confunde pasar un objeto con declarar un método estático. | Pasar objetos es una decisión sobre los argumentos. `@staticmethod` decide si hay un `self` o `cls` automático. |
 
+**Composición estricta:** el componente forma parte del objeto y queda guardado como atributo, por ejemplo `self.motor = Motor()` en `__init__`. **Colaboración puntual:** un método como `calcular(bateria)` o `agregar(caja)` usa el objeto recibido para leer sus datos, pero no conserva la referencia. Recibir un parámetro no determina la relación: importa si se guarda y si forma parte del objeto.
+
 **Comprobación rápida.** Comprobar que las tres llamadas dan el mismo resultado. En la primera se pasan dos números; en las otras dos, una batería y un número.

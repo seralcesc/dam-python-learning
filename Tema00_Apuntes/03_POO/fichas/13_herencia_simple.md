@@ -47,6 +47,10 @@ Toyota 8F
 2.5
 ```
 
+## Qué conviene recordar
+
+**En `main.py` se crea la instancia hija; no hace falta instanciar la clase padre.** `super().__init__(...)` inicializa los atributos de la base en esa misma instancia. Los métodos heredados ya están disponibles por la herencia; `super()` no los copia.
+
 ## Si algo falla, qué revisar
 
 | Lo que ocurre | Qué revisar |

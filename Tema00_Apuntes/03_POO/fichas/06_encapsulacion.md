@@ -50,4 +50,6 @@ True
 | `cuenta.__saldo` no se encuentra. | Python renombra `__saldo` dentro de `Cuenta` a `_Cuenta__saldo` (*name mangling*). Usar el método o propiedad pública; el renombrado no es una barrera de seguridad. |
 | Hay dudas entre `saldo`, `_saldo` y `__saldo`. | `saldo` puede ser la interfaz pública; `_saldo` o `__saldo`, el dato interno. No son nombres intercambiables. |
 
+Dentro de la clase se puede leer o escribir `self._dato` o `self.__dato` directamente. `@property` ofrece una vía de acceso controlada desde fuera; una escritura directa no ejecuta la validación del setter.
+
 **Comprobación rápida.** Intentar consultar el dato usando solo la interfaz pública, sin acceder a `_saldo` ni a `_Cuenta__saldo`.
