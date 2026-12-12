@@ -48,3 +48,7 @@ Arranque silencioso
 | Se llama a `self.arrancar()` dentro de `arrancar()` y no termina. | Eso llama otra vez al método de la hija. Para continuar en el método heredado, usar `super().arrancar()`. |
 
 **Comprobación rápida.** Comparar la salida del padre y la hija. La sobrescritura de métodos no es la [sobrecarga de operadores](12_sobrecarga_de_operadores.md).
+
+## Del enunciado al método sobrescrito
+
+En el **proyecto 18**, el método a sobrescribir es `calcular_sueldo()`. La hija amplía el cálculo con el plus; con los datos del enunciado el resultado pasa de 3000 a 3500. Si la base ofrece ese cálculo, `super().calcular_sueldo()` obtiene su resultado; `super().__init__(...)` solo cumple la tarea de inicializar.
