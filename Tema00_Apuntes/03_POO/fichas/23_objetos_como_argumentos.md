@@ -10,7 +10,7 @@ Se puede pasar un objeto igual que se pasa un número. La diferencia es que el c
 | --- | --- |
 | «Recibe un objeto Bateria y consulta su energía» | Pasar `bateria` y llamar a su método dentro. |
 | «Recibe la energía disponible y el consumo» | Si el cálculo solo necesita números, pasar esos valores. |
-| «Recibe una caja, la guarda y después la usa» | Además de pasar un objeto, el contenedor mantiene la referencia: consultar [composición](19_composicion.md). |
+| «Recibe una caja, la guarda y después la usa» | Además de pasar un objeto, el contenedor mantiene la referencia: consultar [listas de objetos](20_listas_de_objetos.md). |
 
 ## Cómo hacerlo, paso a paso
 
@@ -55,6 +55,17 @@ Salida:
 
 En `calcular(self, bateria: Bateria, consumo: float)`, `self` es el **estimador sobre el que se llama al método** y `bateria` es **el otro objeto, que se pasa como argumento**. `bateria: Bateria` es un [type hint](24_type_hints.md), no una conversión.
 
+
+## Del enunciado al código: pasar un dato, usar un objeto o guardarlo
+
+| Qué se pide realmente | Qué se pasa y qué se conserva |
+| --- | --- |
+| Proyecto 3: estimar la distancia a partir de un porcentaje. | Se pasa el número: `calculador.estimar_distancia_m(robot.bateria_pct)`. |
+| Proyecto 37: calcular el OEE con un `FactorOEE`. | Se pasa el objeto: `evaluador.calcular_oee_porcentaje(factor)`. Se leen sus datos, sin guardarlo como atributo. |
+| Proyecto 13: añadir una caja al palé. | Se pasa el objeto: `pale.agregar_caja(caja)`. El palé conserva la caja en su lista. Véase [lista de objetos](20_listas_de_objetos.md). |
+
+En `pale.agregar_caja(caja)`, `self` representa el palé y `caja_obj` recibe la caja creada en `main.py`. El nombre del parámetro puede ser distinto del nombre usado al llamar.
+
 ## Si algo falla, qué revisar
 
 | Lo que ocurre | Qué revisar |
@@ -63,6 +74,6 @@ En `calcular(self, bateria: Bateria, consumo: float)`, `self` es el **estimador 
 | El dato se ha cambiado también fuera de la función. | Pasar un objeto no lo copia: una asignación a su atributo puede observarse desde fuera. |
 | Se confunde pasar un objeto con declarar un método estático. | Pasar objetos es una decisión sobre los argumentos. `@staticmethod` decide si hay un `self` o `cls` automático. |
 
-**Composición estricta:** el componente forma parte del objeto y queda guardado como atributo, por ejemplo `self.motor = Motor()` en `__init__`. **Colaboración puntual:** un método como `calcular(bateria)` o `agregar(caja)` usa el objeto recibido para leer sus datos, pero no conserva la referencia. Recibir un parámetro no determina la relación: importa si se guarda y si forma parte del objeto.
+**Composición estricta:** el componente forma parte del objeto y queda guardado como atributo, por ejemplo `self.motor = Motor()` en `__init__`. **Colaboración puntual:** un método como `calcular(bateria)` usa el objeto recibido para leer sus datos, pero no conserva la referencia. Recibir un parámetro no determina la relación: importa si se guarda y si forma parte del objeto.
 
 **Comprobación rápida.** Comprobar que las tres llamadas dan el mismo resultado. En la primera se pasan dos números; en las otras dos, una batería y un número.
