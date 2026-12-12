@@ -6,12 +6,12 @@ En composición, un objeto guarda una referencia a otro y puede delegarle una op
 
 ## Cómo reconocerlo en un ejercicio
 
-| Si el enunciado dice… | Qué hacer |
-| --- | --- |
+| Si el enunciado dice…                                        | Qué hacer                                                                       |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | «El robot tiene un servomotor instanciado en su constructor» | Crear el servomotor dentro del `__init__` del robot y guardarlo en un atributo. |
-| «El coche debe arrancar usando su motor» | Llamar a `self.motor.encender()` desde el método `arrancar()` del coche. |
-| «Mostrar las especificaciones del motor desde `main.py`» | Acceder al componente y luego a su atributo: `coche.motor.potencia_cv`. |
-| «El coche es un vehículo» | Identificar una posible [herencia](13_herencia_simple.md), no composición. |
+| «El coche debe arrancar usando su motor»                     | Llamar a `self.motor.encender()` desde el método `arrancar()` del coche.        |
+| «Mostrar las especificaciones del motor desde `main.py`»     | Acceder al componente y luego a su atributo: `coche.motor.potencia_cv`.         |
+| «El coche es un vehículo»                                    | Identificar una posible [herencia](13_herencia_simple.md), no composición.      |
 
 ## Cómo hacerlo, paso a paso
 
@@ -82,13 +82,13 @@ Motor Hybrid-2.0 encendido
 
 ## Si algo falla, qué revisar
 
-| Lo que ocurre | Qué revisar |
-| --- | --- |
-| `ModuleNotFoundError` al ejecutar. | Ejecutar `main.py` desde la carpeta que contiene `componentes/` y `vehiculos/`, no ejecutar `coche.py` directamente. Comprobar que los nombres coinciden con los imports. |
-| `coche.modelo` no existe. | `modelo` pertenece al motor: se consulta con `coche.motor.modelo`. |
-| `coche.motor` no existe después de crear el coche. | Comprobar que el constructor guarda la pieza en `self.motor`, no solo en una variable local `motor`. |
-| Cada arranque crea un motor nuevo. | `Motor(...).encender()` crea otra pieza. Para usar la que ya tiene el coche, llamar a `self.motor.encender()`. |
-| Aparece `class Coche(Motor)`. | «El coche tiene un motor» se expresa con un atributo, no con herencia. |
+| Lo que ocurre                                      | Qué revisar                                                                                                                                                               |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ModuleNotFoundError` al ejecutar.                 | Ejecutar `main.py` desde la carpeta que contiene `componentes/` y `vehiculos/`, no ejecutar `coche.py` directamente. Comprobar que los nombres coinciden con los imports. |
+| `coche.modelo` no existe.                          | `modelo` pertenece al motor: se consulta con `coche.motor.modelo`.                                                                                                        |
+| `coche.motor` no existe después de crear el coche. | Comprobar que el constructor guarda la pieza en `self.motor`, no solo en una variable local `motor`.                                                                      |
+| Cada arranque crea un motor nuevo.                 | `Motor(...).encender()` crea otra pieza. Para usar la que ya tiene el coche, llamar a `self.motor.encender()`.                                                            |
+| Aparece `class Coche(Motor)`.                      | «El coche tiene un motor» se expresa con un atributo, no con herencia.                                                                                                    |
 
 ## Variante: si el componente llega ya creado
 
