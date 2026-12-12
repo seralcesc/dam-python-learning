@@ -1,4 +1,4 @@
-# 27. Paquetes e imports: clase padre, clase hija y main.py
+# 27. Paquetes e imports: qué importa cada archivo
 
 [Índice general](../../README.md) · [Índice de POO](../README.md)
 
@@ -62,3 +62,14 @@ Desde la carpeta `proyecto/`, se ejecuta `python main.py`. No hace falta importa
 | Padre e hija se importan mutuamente. | El módulo de la hija importa al padre; el padre no necesita importar a la hija. |
 
 Relacionado: [Herencia simple](13_herencia_simple.md), [inspección de tipos](16_inspeccion_de_tipos.md) y [responsabilidad única](21_responsabilidad_unica.md).
+
+## Del enunciado a los imports: cuatro estructuras
+
+| Relación y proyecto | Qué se importa y dónde |
+| --- | --- |
+| **Herencia**, P17 | `logistica/carretilla.py` importa `Maquinaria`; `main.py` importa `CarretillaElevadora`. |
+| **Composición**, P33 | `robot_twin/ensamblaje.py` importa `ServomotorIndustrial` porque lo crea. `main.py` solo necesita importar `RobotIndustrialTwin` para crear el robot. |
+| **Colaboración**, P31 | `validacion_ot/lectura.py` importa `EtiquetaRFID` para anotarla en la firma. `main.py` importa la etiqueta y el validador para crear ambos. |
+| **Clases en un mismo archivo**, P26 | Las alarmas están juntas en `sistema_alarmas/emisores.py`; no se importan entre sí. `main.py` importa las clases concretas que usa. |
+
+Si el enunciado exige `ejecutar_aplicacion()`, véase la [plantilla de proyecto](../plantilla_de_proyecto.md).
