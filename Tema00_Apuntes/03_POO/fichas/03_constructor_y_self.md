@@ -44,3 +44,7 @@ Cable 3
 | El constructor devuelve un valor. | `__init__` inicializa el objeto. No debe usar `return` para devolver un producto ni otro valor distinto de `None`. |
 
 **Comprobación rápida.** Crear dos productos con datos distintos y comprobar que cada uno conserva los suyos.
+
+## Del enunciado a los argumentos del constructor
+
+En el **proyecto 33** llegan tres argumentos al robot: nombre, modelo del servo y par. El nombre se guarda en el robot; modelo y par se pasan al constructor del servo. El servo que se crea queda guardado en un atributo del robot. `self` representa ese robot y no se escribe al invocar su constructor. Véase [composición](19_composicion.md).
