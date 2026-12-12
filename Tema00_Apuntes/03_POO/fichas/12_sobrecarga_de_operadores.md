@@ -77,6 +77,18 @@ total = a + b                        # __add__ devuelve otro Monedero.
 print(total.euros)                    # 20
 ```
 
+
+## Del enunciado al código: qué llamada se escribe
+
+| Enunciado | Qué debe verse desde `main.py` |
+| --- | --- |
+| P27, comparar potencia | Se construyen dos motores y se llama al comparador; su método usa `motor_a > motor_b`. Un empate devuelve `False`. |
+| P28, sumar cargas | Se usa `+`. Conviene identificar qué tipo devuelve `__add__` antes de imprimir el resultado. |
+| P29, contar recambios | Se llama a `len(almacen)` desde fuera; `__len__` cuenta los elementos de la lista privada desde dentro. |
+| P31, comparar etiquetas | Se pasan ambas etiquetas al validador; el `==` que usa su método compara los códigos mediante `__eq__`. |
+
+Si el modelo y el comparador están en archivos distintos, `main.py` importa las clases que instancia; el comparador importa el tipo del modelo si lo nombra en la firma. Véase [paquetes e imports](27_paquetes_e_imports.md).
+
 ## Qué conviene recordar
 
 `NotImplemented` es un valor especial, no `NotImplementedError`. Significa «este método no admite ese otro operando» y permite que Python pruebe la operación alternativa si existe, por ejemplo `__radd__` en el operando derecho. La suma del ejemplo crea otro monedero; no cambia los operandos.

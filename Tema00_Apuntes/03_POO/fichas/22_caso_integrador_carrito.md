@@ -64,6 +64,16 @@ Cable: 12.50 €
 Total: 20.50 €
 ```
 
+
+## Del carrito al proyecto de clase
+
+El carrito ensaya el patrón del **proyecto 34**: una clase representa el elemento con su coste y otra conserva los elementos y calcula el total. Para pasar del ejemplo corto a un proyecto:
+
+1. Se dibuja el árbol del enunciado y se decide en qué módulo se define cada clase.
+2. Se prueba el modelo y su validación por separado; después, la colección vacía, con dos productos y en un segundo carrito independiente.
+3. Se lleva la creación y la salida a `ejecutar_aplicacion()`; la [plantilla](../plantilla_de_proyecto.md) muestra teclado y terminal. Con los mismos datos debe salir el mismo total.
+4. Se comprueba el formato de la salida. Como reto de transferencia, en el proyecto 40 se añade una regla de capacidad: hasta el límite se acepta y el intento siguiente no cambia la ocupación.
+
 ## Si algo falla, qué revisar
 
 | Lo que ocurre | Qué revisar |

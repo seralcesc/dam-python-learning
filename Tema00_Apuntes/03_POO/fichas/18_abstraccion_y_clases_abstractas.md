@@ -77,3 +77,12 @@ Torno CNC-01 girando a 3000 RPM
 - **¿Falta implementar algún método obligatorio?** Si la hija define `arranque` en vez de `arrancar`, o implementa solo uno de dos métodos abstractos, la hija sigue siendo abstracta y tampoco se puede instanciar. Mantener el nombre y los parámetros que pide el contrato: `ABC` no comprueba por sí solo si la firma es compatible ni si el método devuelve el tipo anotado.
 - **¿La base necesita datos comunes?** Si el enunciado no pide inicializar ningún dato común, se puede omitir su `__init__`. Si sí lo pide y la hija define el suyo, se llama a `super().__init__(...)` para inicializarlos sin repetir código. Una clase abstracta también puede tener métodos normales.
 - **¿Solo se ha escrito `class Base(ABC):`?** Heredar de `ABC` por sí solo no impide crear objetos: debe quedar algún método o propiedad abstractos sin implementar.
+
+## Del enunciado al código: una base con datos o sin ellos
+
+| Enunciado | Qué se define y qué se instancia |
+| --- | --- |
+| P25, pasarela | El archivo base declara el método abstracto con su parámetro y no exige constructor propio. La hija de otro paquete lo implementa. `main.py` crea la hija y llama a su método. |
+| P26, alarmas | La base guarda la zona común. Las dos hijas implementan `disparar()`; `main.py` crea ambas y recorre la lista de alarmas. |
+
+Si no se puede instanciar la hija, se comprueba primero si falta implementar algún método obligatorio o si su nombre no coincide.

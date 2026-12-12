@@ -56,6 +56,13 @@ A01 12
 15
 ```
 
+
+## Del enunciado al código: sensor y analizador
+
+En el **proyecto 1**, la ruta de lectura es `sensor_obj.vibracion_rms` → *getter* → `_vibracion_rms`. En una escritura como `sensor.vibracion_rms = 8.4`, el setter recibe `8.4` y solo lo guarda si es válido. Un valor negativo se rechaza; la comparación con `7.1` pertenece al analizador, no al setter.
+
+El proyecto 1 indica guardar el valor inicial directamente en `_vibracion_rms`. La asignación mediante la propiedad que se muestra en esta ficha también valida al construir: se usa cuando se exige esa comprobación inicial.
+
 ## Si algo falla, qué revisar
 
 | Lo que ocurre | Qué revisar |

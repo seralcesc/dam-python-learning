@@ -47,6 +47,17 @@ Toyota 8F
 2.5
 ```
 
+
+## Del enunciado al código: carretilla en dos paquetes
+
+En el **proyecto 17**, `base_maquinaria/padre.py` declara `Maquinaria`. `logistica/carretilla.py` importa esa clase y declara `CarretillaElevadora(Maquinaria)`. El flujo es:
+
+1. `main.py` crea una carretilla con marca, modelo y capacidad.
+2. La hija pasa **marca y modelo** a `super().__init__(...)` y guarda la capacidad en su propio atributo.
+3. `main.py` llama al resumen de la carretilla e imprime su retorno.
+
+Se crea una sola instancia. El padre inicializa parte de ella; no se fabrica una segunda máquina.
+
 ## Qué conviene recordar
 
 **En `main.py` se crea la instancia hija; no hace falta instanciar la clase padre.** `super().__init__(...)` inicializa los atributos de la base en esa misma instancia. Los métodos heredados ya están disponibles por la herencia; `super()` no los copia.

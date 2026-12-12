@@ -80,6 +80,16 @@ Motor Hybrid-2.0 encendido
 
 **Cómo se lee:** `coche.motor` es el objeto `Motor` completo; `coche.motor.modelo` es solo su modelo. `coche.arrancar()` entra en el método de `Coche`, que llama a `self.motor.encender()` y devuelve el texto que imprime `main.py`.
 
+
+## Del enunciado al código: servomotor y evaluador
+
+| Pista del enunciado | Dónde queda la pieza |
+| --- | --- |
+| P33: el robot instancia el servomotor en su constructor. | `RobotIndustrialTwin` crea y guarda `self.servo_principal`; `main.py` accede al par con `robot.servo_principal.torque_nm`. |
+| P37: el evaluador recibe un `FactorOEE` en su método. | El evaluador lee los factores para calcular. La firma no pide guardar el objeto, aunque el título incluya «composición». |
+
+La pregunta útil es quién crea el objeto y si debe conservarse después de la llamada. Para el segundo caso, véase [objetos como argumentos](23_objetos_como_argumentos.md).
+
 ## Si algo falla, qué revisar
 
 | Lo que ocurre                                      | Qué revisar                                                                                                                                                               |

@@ -39,3 +39,9 @@ Navega
 ## Qué conviene recordar
 
 Aquí no hace falta una clase base común. Si un objeto no tiene `mover()`, la llamada produce `AttributeError`. Si el ejercicio exige un contrato común, se puede usar una [clase abstracta](18_abstraccion_y_clases_abstractas.md).
+
+## Del enunciado al código: dos alarmas y un bucle
+
+En el **proyecto 26** hay dos clases concretas que comparten `disparar()`. En `ejecutar_aplicacion()` se crea una sirena y una notificación para la zona. Se guardan en la misma lista y el bucle hace una llamada a `alarma.disparar()` por vuelta. Cada objeto decide qué texto devolver.
+
+Dos llamadas escritas por separado pueden producir la misma salida, pero no muestran el recorrido polimórfico que pide ese enunciado. Si el método está declarado como obligatorio, véase [clases abstractas](18_abstraccion_y_clases_abstractas.md).
