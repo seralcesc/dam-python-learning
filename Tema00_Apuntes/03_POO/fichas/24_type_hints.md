@@ -46,3 +46,15 @@ Salida:
 | El programa admite argumentos distintos a los anotados. | Los type hints no validan por sí solos. Si se pide comprobar el tipo durante la ejecución, revisar [inspección de tipos](16_inspeccion_de_tipos.md). |
 
 **Comprobación rápida.** Leer `numeros: list[int]` como «se espera una lista de enteros», no como instrucción de conversión.
+
+## Del enunciado al código: tipos en el palé
+
+En el **proyecto 13**, `CajaEstandar` es un tipo definido en otro módulo. El archivo del palé importa ese nombre con `from embalaje.caja import CajaEstandar`.
+
+| Línea | Qué indica |
+| --- | --- |
+| `self.__cajas: list[CajaEstandar] = []` | `list[CajaEstandar]` describe los elementos esperados; `[]` crea la lista vacía. |
+| `def agregar_caja(self, caja_obj: CajaEstandar) -> None:` | Se recibe **una caja**. El método la guarda y no devuelve un resultado útil. |
+| `def calcular_peso_total_kg(self) -> float:` | El resultado esperado es un número decimal. |
+
+El código de entrada convierte el peso con `float(...)` antes de construir la caja; el *type hint* no lo convierte. Si el enunciado exige `typing.List`, se importa `List` desde `typing` y se escribe `List[CajaEstandar]`.
