@@ -60,6 +60,15 @@ Con `.copy()` se copia la **lista**, no las cajas que contiene. `copia[0] = otra
 | «Sin modificar la lista original» | Crear otra lista o copiarla antes de cambiarla. Si contiene objetos, comprobar si también deben conservarse intactos. |
 | «Devolver una lista» | Usar `return` y guardar el resultado al llamar. Esa frase, por sí sola, no dice si la original puede cambiar. |
 
+
+## Cómo distinguir qué se pasa en un proyecto
+
+| Firma o llamada | Qué llega al método |
+| --- | --- |
+| `pale.agregar_caja(caja)` | Una caja. El palé ya tiene su lista: [ficha 20](20_listas_de_objetos.md). |
+| `procesar(muestras)`, si `muestras` es una lista | La lista entera. Se decide si se modifica o se devuelve otra, según los casos de esta ficha. |
+| P38: el evaluador recibe `sonda_obj` | Llega una sonda. Una función auxiliar podría recibir las muestras, pero no es el parámetro del evaluador que pide el enunciado. |
+
 ## Qué cambios se ven fuera de la función
 
 Cada fila parte de una lista `[1, 2]` distinta, recibida como `lista`.

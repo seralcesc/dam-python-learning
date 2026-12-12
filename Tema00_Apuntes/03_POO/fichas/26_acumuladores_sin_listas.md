@@ -4,6 +4,13 @@
 
 Si el enunciado dice «sin listas» y solo pide **cuántos elementos se han añadido** y **cuánto suman**, no hace falta guardar los objetos. El **contador** suma uno por cada alta; el **acumulador** suma el valor de cada objeto en el momento del alta.
 
+
+## Cuándo se puede usar este patrón
+
+La condición **«sin listas»** debe venir del enunciado. Los proyectos 10, 13, 16 y 29 de la guía adjunta sí especifican listas; mostrar solo un número al final no elimina ese requisito.
+
+Si después de añadir una caja de 8 kg su peso cambia a 10 kg, un total recalculado desde la lista lee 10 kg. Un acumulador que registró 8 kg al añadirla conserva 8 kg hasta que haya una operación que ajuste el total.
+
 ## Cómo se hace
 
 1. En `__init__`, se inicializan `self.__num_cajas = 0` y `self.__peso_total = 0.0`.

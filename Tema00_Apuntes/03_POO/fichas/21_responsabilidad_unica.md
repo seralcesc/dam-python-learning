@@ -52,3 +52,7 @@ Total: 121.00 €
 **Clase: `return`; `main.py`: `print()`.** Si un método calcula un valor o prepara un texto, lo devuelve y `main.py` lo muestra. No se debe escribir `return print(...)`: imprime en pantalla, pero devuelve `None`.
 
 Separar responsabilidades no obliga a convertir todas las funciones en clases. [Plantilla de proyecto con consola y argumentos](../plantilla_de_proyecto.md).
+
+## Del enunciado al reparto de tareas
+
+En el **proyecto 1** se reparten tres tareas: el sensor guarda y valida su medida, el analizador decide el estado a partir de la medida y `main.py` se encarga de entrada y salida. Se usan los paquetes pedidos por el enunciado; no hace falta crear carpetas adicionales para aplicar la separación.

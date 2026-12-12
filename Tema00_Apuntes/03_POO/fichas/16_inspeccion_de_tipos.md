@@ -42,3 +42,7 @@ False
 Las comprobaciones de esta ficha se hacen en ejecución. No son las [type hints](24_type_hints.md) escritas en la firma.
 
 **Truco visual:** en `isinstance(coche, Vehiculo)`, `coche` es un objeto ya creado y `Vehiculo` es el nombre de la clase, **sin paréntesis**. `Vehiculo()` crearía otro objeto.
+
+## Del enunciado a la comprobación de tipo
+
+En el **proyecto 22**, se instancia `DriverSiemensS7` y se comprueba `isinstance(driver, DriverOPCUA)`. Se importan ambas clases en `main.py`: una se usa para crear el objeto y la otra se nombra en la comprobación. La relación de herencia hace que el resultado sea `True`, sin necesidad de crear un objeto de la base.
