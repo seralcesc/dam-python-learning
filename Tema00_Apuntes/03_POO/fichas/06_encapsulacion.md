@@ -18,6 +18,11 @@ Encapsular consiste en ofrecer una forma pública de usar el objeto y mantener s
 2. Decidir qué puede hacer el resto del programa: consultar, ingresar, retirar o asignar mediante una [propiedad](07_getters_y_setters.md).
 3. Aplicar las reglas en esas operaciones públicas antes de guardar el dato. El guion bajo, por sí solo, no valida nada.
 
+
+## Del enunciado al acceso controlado
+
+En el **proyecto 2**, `__temperatura` guarda el dato dentro del horno. Desde fuera se consulta con `horno.temperatura`; el cambio se solicita con `horno.enfriar(...)`, que aplica la regla del ejercicio. Si el enunciado solo pide getter, no se añade un setter por costumbre. El renombrado interno que se muestra abajo es un detalle de Python, no la interfaz del ejercicio.
+
 ## Ejemplo
 
 ```python

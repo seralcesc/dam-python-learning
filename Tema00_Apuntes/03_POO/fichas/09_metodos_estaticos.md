@@ -54,3 +54,7 @@ False
 | No está claro si una función normal es estática. | Una función fuera de la clase no es un método. Un método con `self` sigue siendo de instancia aunque no utilice ese parámetro. |
 
 **Comprobación rápida.** Probar un valor válido y otro inválido directamente desde la clase.
+
+## Del enunciado a la llamada estática
+
+En el **proyecto 11**, se lee la frecuencia y se invoca `ConversorVariador.hz_a_rpm(frecuencia.hz)` si se ha construido el objeto `FrecuenciaMotor`. El conversor recibe **el número**, no el objeto; no hace falta instanciar `ConversorVariador`. Omitir el segundo argumento usa la cantidad de pares de polos por defecto; pasarlo explícitamente cambia ese valor.

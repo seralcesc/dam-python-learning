@@ -46,3 +46,7 @@ Salida:
 | Dos variables muestran siempre los mismos cambios. | Comprobar si se hizo `b = a`: eso no llama a la clase ni crea un objeto nuevo. |
 
 **Comprobación rápida.** Añadir una caja a A; B debería seguir vacío.
+
+## Del enunciado a un dato por instancia
+
+En el **proyecto 13**, `__cajas` pertenece al palé; el peso pertenece a cada caja. Crear dos palés y añadir una caja al primero permite comprobar que la lista se inicializa por instancia. El segundo conserva su lista vacía. Véase [listas de objetos](20_listas_de_objetos.md).
