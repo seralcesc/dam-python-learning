@@ -1,77 +1,74 @@
 # Listas de objetos: guardar, añadir, consultar y modificar elementos
 
-[Índice de POO](../README.md)
+[Índice de POO](../README.md) · [Listas como argumentos](25_listas_como_argumentos.md)
 
-Una lista de objetos guarda referencias a instancias. Añadir o quitar elementos cambia la lista; modificar el atributo de un elemento cambia el objeto que ya está dentro.
+**Al añadir una caja al palé, se pasa la caja entera, no su peso ni la lista.** El palé guarda las cajas y consulta el peso de cada una cuando se le pide el total.
 
-## Cómo reconocerlo en un ejercicio
+## Consulta rápida
 
-| Si el enunciado dice… | Qué hacer |
+| Si el enunciado pide… | Qué se hace |
 | --- | --- |
-| «Cada palé contiene varias cajas» | Crear una lista propia para cada palé. |
-| «Añadir una caja» | Guardar la instancia completa con `append(caja)`, no solo `caja.peso`, si luego se necesita el objeto. |
-| «Cambiar el peso de una caja» o «sustituir una caja» | Son operaciones distintas: `cajas[i].peso = ...` modifica la caja; `cajas[i] = otra_caja` la reemplaza en esa posición. |
+| Cada palé empieza vacío | Se crea su lista en `__init__`: `self.__cajas = []`. |
+| Añadir una caja | Se llama a `pale.agregar_caja(caja)`; el método guarda el objeto con `self.__cajas.append(caja)`. |
+| Calcular el peso total | Se recorre la lista y se suma `caja.peso_kg` de cada caja. |
+| Cambiar el peso de una caja | `cajas[i].peso_kg = 10` modifica la caja; `cajas[i] = otra_caja` la sustituye. |
 
-## Cómo hacerlo, paso a paso
-
-1. Crear `self._cajas = []` dentro de `__init__`.
-2. Añadir una instancia con `self._cajas.append(caja)`. Para retirarla, usar la operación que indique el criterio del enunciado: por posición (`pop(i)`) o por objeto (`remove(caja)`).
-3. Al consultar, recorrer las cajas con `for caja in self._cajas:` y leer `caja.peso`. Si se modifica por índice, comprobar el rango exigido por el ejercicio antes de acceder.
-4. Probar la lista vacía, con dos cajas y después de modificar una de ellas.
-
-## Ejemplo
+## Ejemplo breve: de la caja al total
 
 ```python
 class Caja:
-    def __init__(self, peso):
-        self.peso = peso
+    def __init__(self, peso_kg):
+        self.peso_kg = peso_kg
+
 
 class Pale:
     def __init__(self):
-        self._cajas = []
+        self.__cajas = []
 
-    def agregar(self, caja):
-        self._cajas.append(caja)
+    def agregar_caja(self, caja):
+        self.__cajas.append(caja)
 
-    def cambiar_peso(self, indice, peso):
-        self._cajas[indice].peso = peso
+    def calcular_peso_total_kg(self):
+        total = 0.0
+        for caja in self.__cajas:
+            total += caja.peso_kg
+        return total
 
-    def peso_total(self):
-        return sum(caja.peso for caja in self._cajas)
-
-    @property
-    def cajas(self):
-        return tuple(self._cajas)  # Permite consultar, sin entregar la lista interna.
 
 pale = Pale()
-print(pale.peso_total())  # La suma de un palé vacío es 0.
-caja = Caja(8)
-pale.agregar(caja)
-pale.agregar(Caja(12.5))
-print(len(pale.cajas), pale.peso_total())
-pale.cambiar_peso(0, 10)
-print(pale.peso_total(), pale.cajas[0].peso, caja.peso)
-print(len(Pale().cajas))  # Otro palé empieza vacío.
+print(f"{pale.calcular_peso_total_kg():.2f} kg")  # 0.00 kg
+
+caja = Caja(14.5)
+pale.agregar_caja(caja)
+pale.agregar_caja(Caja(18.2))
+print(f"{pale.calcular_peso_total_kg():.2f} kg")  # 32.70 kg
 ```
 
-Salida:
+En `pale.agregar_caja(caja)`, `self` es el palé y `caja` es el objeto recibido. En el bucle, `caja` representa **una caja distinta en cada vuelta**: primero se suma `14.5` y luego `18.2`. El método devuelve el total; el programa principal lo muestra.
 
-```text
-0
-2 20.5
-22.5 10 10
-0
-```
+## Del enunciado al código: proyecto 13, paletizado
 
-`sum(caja.peso for caja in self._cajas)` recorre la lista, obtiene el peso de cada caja y suma esos números. La propiedad `cajas` devuelve una tupla: desde fuera no se puede añadir, retirar ni sustituir posiciones **en esa tupla**, pero las cajas que contiene siguen siendo las mismas y sus atributos pueden cambiar.
+| Archivo | Qué le corresponde |
+| --- | --- |
+| `embalaje/caja.py` | `CajaEstandar` guarda el identificador y el peso de **una** caja. |
+| `celula/pale.py` | `PalePaletizador` guarda su lista privada `__cajas`. `agregar_caja(caja_obj)` recibe un objeto y lo añade; `calcular_peso_total_kg()` devuelve la suma. |
+| `main.py` | Importa ambas clases. Dentro de `ejecutar_aplicacion()` se leen y convierten los datos, se crea el palé y se crea y añade cada caja. Después se imprime el peso total. |
+
+`embalaje/` y `celula/` llevan su propio `__init__.py`. En el módulo del palé se importa `CajaEstandar` si se usa en los *type hints*, por ejemplo `list[CajaEstandar]` para la lista y `caja_obj: CajaEstandar` para el parámetro. El bloque `if __name__ == "__main__":` llama a `ejecutar_aplicacion()`. Véanse [paquetes e imports](27_paquetes_e_imports.md) y la [plantilla de proyecto](../plantilla_de_proyecto.md).
+
+**Prueba de control:** con cajas de `14.5` y `18.2` kg, el total que debe mostrar `main.py` es `32.70 kg`. Un segundo palé recién creado sigue vacío.
 
 ## Si algo falla, qué revisar
 
-| Lo que ocurre | Qué revisar |
+| Síntoma | Qué se comprueba |
 | --- | --- |
-| `caja.peso` falla porque el elemento es un número. | Comprobar si se añadió `caja.peso` en vez de `caja`. |
-| Se cambia el peso y también cambia al consultar la variable original `caja`. | `append(caja)` no crea una copia; la variable y la lista apuntan al mismo objeto. |
-| La primera caja no cambia al asignar `caja = otra_caja` en un bucle. | Eso solo reasigna la variable del bucle. Para sustituir una posición de la lista, usar `cajas[i] = otra_caja`. |
-| Desde fuera se puede vaciar la lista interna. | Si se quiere proteger la estructura, devolver una tupla o una copia. Las cajas que contiene siguen siendo los mismos objetos. |
+| `caja.peso_kg` falla porque el elemento es un número. | Se añadió `caja.peso_kg` en lugar de `caja`. |
+| El total solo incluye la última caja. | Se usa `+=`, no `=`, y el acumulador se inicializa antes del bucle. |
+| Al asignar `caja = otra_caja` en un bucle no cambia la lista. | Esa asignación cambia el nombre local. Para sustituir un elemento, se escribe `cajas[i] = otra_caja`. |
+| Cambia el peso al consultar la variable original después de editar una caja del palé. | `append(caja)` no crea una copia: la variable y la lista se refieren a la misma caja. |
 
-**Comprobación rápida.** Predecir si cambia la lista, la caja o solo un nombre local. Para el último caso, [listas como argumentos](25_listas_como_argumentos.md).
+## Otras operaciones, si el ejercicio las pide
+
+- **Quitar:** `pop(i)` quita por posición y devuelve lo quitado; `remove(caja)` quita el primer elemento que compara igual. Antes de acceder por índice, se comprueba el rango que admita el ejercicio.
+- **Sumar en una línea:** `sum(caja.peso_kg for caja in self.__cajas)` hace la misma suma del ejemplo.
+- **Consultar la colección sin exponer la lista interna:** se puede devolver una tupla o una copia. Así no se puede alterar la estructura original desde fuera, pero las cajas siguen siendo los mismos objetos. Véase [listas como argumentos](25_listas_como_argumentos.md).
