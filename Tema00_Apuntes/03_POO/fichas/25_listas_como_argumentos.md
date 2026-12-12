@@ -1,76 +1,85 @@
 # Listas como argumentos: modificar, reasignar o devolver una copia
 
-[Índice de POO](../README.md)
+[Índice de POO](../README.md) · [Listas de objetos](20_listas_de_objetos.md)
 
-Al pasar una lista, la variable local del parámetro empieza apuntando a la misma lista que el nombre de fuera. El resultado depende de si se toca esa lista o solo se cambia a qué lista apunta el nombre local.
+Al llamar a `probar(datos)`, la función recibe la lista que ya existe. Dentro la conoce con el nombre `lista`; fuera se llama `datos`. **Al entrar en la función hay dos nombres, pero una sola lista.**
+
+## 1. Modificar la lista original
+
+```python
+def probar(lista):
+    lista.append(3)  # Añade un 3 a la lista que ya existe.
+
+datos = [1, 2]
+probar(datos)
+print(datos)  # [1, 2, 3]
+```
+
+El cambio se ve fuera porque `datos` sigue apuntando a la lista a la que se acaba de añadir el `3`. No hace falta devolverla. Lo mismo ocurre con `lista[0] = 9`: si la lista empieza en `[1, 2]`, fuera se verá `[9, 2]`. Los corchetes indican que se cambia una posición de la lista.
+
+## 2. Cambiar solo el nombre dentro de la función
+
+```python
+def probar(lista):
+    lista = [3]  # Dentro de la función, lista pasa a apuntar a otra lista.
+
+datos = [1, 2]
+probar(datos)
+print(datos)  # [1, 2]
+```
+
+`[3]` es una lista nueva. Solo `lista` pasa a señalarla; `datos` sigue apuntando a `[1, 2]`. Eso es **reasignar**: usar un nombre que ya existía para referirse a otro valor.
+
+## 3. Obtener una lista nueva sin tocar la original
+
+```python
+def con_otro_elemento(lista):
+    copia = lista.copy()  # Crea otra lista con los mismos elementos.
+    copia.append(3)
+    return copia
+
+datos = [1, 2]
+resultado = con_otro_elemento(datos)
+print(datos)      # [1, 2]
+print(resultado)  # [1, 2, 3]
+```
+
+`return copia` entrega la nueva lista a quien llamó a la función. `resultado = ...` la guarda en un nombre fuera de la función.
+
+## Si la lista contiene objetos
+
+Con una lista de cajas se aplica la misma regla: `lista.append(caja)` añade la caja a la lista original; `lista = [caja]` crea otra lista sin añadir nada a la original.
+
+Con `.copy()` se copia la **lista**, no las cajas que contiene. `copia[0] = otra_caja` sustituye una posición solo en la copia. En cambio, `copia[0].peso = 9` cambia la caja que ambas listas comparten. También pasa con listas anidadas. Véase [ficha 20 · Listas de objetos](20_listas_de_objetos.md).
 
 ## Cómo reconocerlo en un ejercicio
 
 | Si el enunciado dice… | Qué hacer |
 | --- | --- |
-| «Modificar la lista recibida» o «actualizar la lista original» | Cambiar esa misma lista con un método o una asignación a sus posiciones. |
-| «Sin modificar la lista original» | Crear otra lista o copiar antes de cambiar. Si contiene objetos o listas anidadas, comprobar qué nivel debe quedar intacto. |
-| «Devolver una lista» | Escribir `return` y guardar el resultado al llamar. Esa frase, por sí sola, no indica si la original puede cambiar. |
-
-## Cómo hacerlo, paso a paso
-
-1. Preguntar primero: ¿debe cambiar la original o deben salir dos listas distintas?
-2. Para modificarla en el sitio: usar `append`/`extend`, `lista[i] = ...` o `lista[:] = ...`, según lo pedido.
-3. Para conservarla: crear o copiar la lista, modificar la nueva y devolverla. Guardar el retorno: `nueva = funcion(original)`.
-4. Imprimir la original y el resultado después de cada llamada. Si hay objetos dentro, imprimir su estado también.
-
-## Ejemplo
-
-```python
-def modificar(lista):
-    lista.append(3)       # Añade un elemento a la lista existente.
-    lista[0] = 9          # Cambia la posición 0 de esa misma lista.
-
-def reasignar(lista):
-    lista = [99]          # Solo cambia la variable local.
-
-def con_otro_elemento(lista):
-    copia = lista.copy()
-    copia.append(4)
-    return copia
-
-datos = [1, 2]
-modificar(datos)
-print(datos)
-reasignar(datos)
-print(datos)
-nueva = con_otro_elemento(datos)
-print(datos)
-print(nueva)
-```
-
-Salida:
-
-```text
-[9, 2, 3]
-[9, 2, 3]
-[9, 2, 3]
-[9, 2, 3, 4]
-```
+| «Modificar la lista recibida» | Cambiar esa misma lista, por ejemplo con `append()` o `lista[i] = ...`. |
+| «Sin modificar la lista original» | Crear otra lista o copiarla antes de cambiarla. Si contiene objetos, comprobar si también deben conservarse intactos. |
+| «Devolver una lista» | Usar `return` y guardar el resultado al llamar. Esa frase, por sí sola, no dice si la original puede cambiar. |
 
 ## Qué cambios se ven fuera de la función
 
-| Dentro de la función | ¿Cambia la lista original? |
+Cada fila parte de una lista `[1, 2]` distinta, recibida como `lista`.
+
+| Dentro de la función | ¿Qué se ve fuera? |
 | --- | --- |
-| `lista.append([4, 5])` | Sí: añade una lista como **un** elemento. |
-| `lista.extend([4, 5])` | Sí: añade `4` y `5` por separado. |
-| `lista += [4]` | Sí para una lista: amplía la existente. |
-| `lista = lista + [4]` | No: crea otra lista y reasigna el nombre local. |
-| `lista[:] = [4]` | Sí: reemplaza el contenido de la misma lista. |
-| `lista = []` | No: el nombre local pasa a apuntar a otra lista. |
+| `lista.append(3)` | `[1, 2, 3]`: añade un elemento. |
+| `lista[0] = 9` | `[9, 2]`: cambia la primera posición. |
+| `lista.append([4, 5])` | `[1, 2, [4, 5]]`: añade la lista entera como un elemento. |
+| `lista.extend([4, 5])` | `[1, 2, 4, 5]`: añade los elementos por separado. |
+| `lista += [4]` | `[1, 2, 4]`: para una lista, `+=` amplía la original. |
+| `lista = lista + [4]` | `[1, 2]`: la suma crea otra lista, que solo queda en el nombre local. |
+| `lista[:] = [4]` | `[4]`: `[:]` selecciona todo el contenido de la lista existente y lo reemplaza. |
+| `lista = []` | `[1, 2]`: solo el nombre local apunta a la nueva lista vacía. |
 
 ## Si algo falla, qué revisar
 
-| Lo que ocurre | Qué revisar |
-| --- | --- |
-| El cambio no se ve fuera. | Buscar `lista = ...`: esa asignación cambia el nombre local. Para reemplazar el contenido de la misma lista, usar `lista[:] = ...` si eso pide el enunciado. |
-| La variable se queda en `None`. | `append()` y `extend()` cambian la lista y devuelven `None`. Usar `lista.append(x)`, no `lista = lista.append(x)`. |
-| Aparece una lista dentro de otra. | `append([4, 5])` añade un solo elemento (la lista); `extend([4, 5])` añade `4` y `5` por separado. |
-| La copia cambia también por dentro. | `.copy()` es superficial. Las listas anidadas y los objetos siguen compartidos. Ver [listas de objetos](20_listas_de_objetos.md). |
+- **El cambio no se ve fuera:** comprobar si se escribió `lista = ...` cuando el ejercicio pedía modificar la lista original.
+- **Aparece `None`:** `append()` y `extend()` cambian la lista, pero no devuelven la lista modificada. Usar `lista.append(x)`, no `lista = lista.append(x)`.
+- **Aparece una lista dentro de otra:** `append([4, 5])` añade un solo elemento. Para añadir `4` y `5` por separado se usa `extend([4, 5])`.
+- **Cambian los objetos de la original al tocar la copia:** `.copy()` hace otra lista, pero deja los elementos compartidos.
 
-**Comprobación rápida.** Predecir si cambia la lista original antes de mirar el resultado. Comparar `lista += [4]` con `lista = lista + [4]`: para listas, la primera amplía la existente y la segunda reasigna el nombre local.
+**Comprobación rápida.** Si `datos` vale `[1, 2]`, ¿qué se ve fuera después de `lista[0] = 9`? ¿Y si se escribe `lista = [9]`? En el primer caso, `[9, 2]`; en el segundo, `[1, 2]`.
