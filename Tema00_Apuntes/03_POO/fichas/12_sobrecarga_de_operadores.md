@@ -2,45 +2,79 @@
 
 [Índice de POO](../README.md)
 
-Sobrecargar un operador consiste en decidir qué significa usar, por ejemplo, `==` o `+` con objetos de una clase.
+Sobrecargar un operador consiste en decidir qué significa usar, por ejemplo, `==`, `>` o `+` con objetos de una clase.
 
 ## Cómo reconocerlo en un ejercicio
 
-«Comparar dos productos por código», «ordenar por peso» o «sumar dos monederos con `+`».
+«Comparar dos productos por código», «comparar la potencia de dos motores con `>`» o «sumar dos cargas con `+`».
 
 ## Cómo hacerlo, paso a paso
 
 1. Identificar operador y criterio: `__eq__` para `==`, `__lt__` para `<`, `__gt__` para `>`, `__add__` para `+`, `__sub__` para `-` y `__mul__` para `*`.
-2. En `def __add__(self, otro):`, `self` representa el operando izquierdo y `otro`, el derecho.
-3. Devolver el resultado indicado en el enunciado. Si el tipo de `otro` no se admite, devolver `NotImplemented`.
+2. En `a + b`, `self` representa el monedero de la izquierda (`a`) y `otro` el valor de la derecha (`b`). El *type hint* `object` permite representar cualquier valor recibido; `isinstance()` comprueba si se puede operar con él.
+3. Validar el tipo con `isinstance(otro, Monedero)` y devolver `NotImplemented` si no coincide. Después devolver el resultado pedido.
 
-## Ejemplo
+## Cómo usarlos desde otra clase o desde `main.py`
+
+Normalmente no se llama a un método *dunder* directamente, como `a.__eq__(b)`. Se escribe el operador o la función habitual y Python busca el método correspondiente.
+
+| Lo que se escribe | Método que Python usa en estos ejemplos |
+| --- | --- |
+| `a == b` | `__eq__` |
+| `a > b` | `__gt__` |
+| `a + b` | `__add__` |
+| `len(carrito)` | `__len__` |
+
+Para una misma comparación hay dos caminos:
+
+- **Directo desde `main.py`:** `a == b` → Python llama a `__eq__`.
+- **Desde otro método:** `comparador.son_iguales(a, b)` → el método hace `m1 == m2` → Python llama a `__eq__`.
+
+El comparador solo hace falta si el enunciado pide que otra clase se encargue de comparar.
+
+## Ejemplo completo en un solo `main.py`
+
+El siguiente bloque se puede copiar y ejecutar tal cual. Las dos clases están en el mismo archivo, así que no requieren imports.
 
 ```python
 class Monedero:
-    def __init__(self, euros):
+    def __init__(self, euros: float):
         self.euros = euros
 
-    def __add__(self, otro):
+    def __add__(self, otro: object):
         if not isinstance(otro, Monedero):
             return NotImplemented
         return Monedero(self.euros + otro.euros)
 
-    def __eq__(self, otro):
+    def __gt__(self, otro: object):
+        if not isinstance(otro, Monedero):
+            return NotImplemented
+        return self.euros > otro.euros
+
+    def __eq__(self, otro: object):
         if not isinstance(otro, Monedero):
             return NotImplemented
         return self.euros == otro.euros
 
-a, b = Monedero(8), Monedero(12)
-print((a + b).euros)
-print(a == Monedero(8))
-```
 
-Salida:
+class ComparadorMonederos:
+    def son_iguales(self, m1: Monedero, m2: Monedero) -> bool:
+        return m1 == m2  # Aquí se activa __eq__.
 
-```text
-20
-True
+    def es_mayor(self, m1: Monedero, m2: Monedero) -> bool:
+        return m1 > m2  # Aquí se activa __gt__.
+
+
+# Uso desde main.py
+a = Monedero(8)
+b = Monedero(12)
+comparador = ComparadorMonederos()
+
+print(a == b)                         # False: comparación directa.
+print(comparador.son_iguales(a, b))    # False: comparación a través del método.
+print(comparador.es_mayor(b, a))       # True: 12 es mayor que 8.
+total = a + b                        # __add__ devuelve otro Monedero.
+print(total.euros)                    # 20
 ```
 
 ## Qué conviene recordar
@@ -49,7 +83,7 @@ True
 
 ## Dar longitud a un objeto con `__len__`
 
-Si el enunciado pide que funcione `len(carrito)`, se define `__len__` en la clase. Python llama a este método, que debe devolver un entero no negativo.
+Si el enunciado pide que funcione `len(carrito)`, se define `__len__` en la clase contenedora. Desde `main.py` o desde otra clase se llama siempre a `len(carrito)`, que devuelve un entero no negativo.
 
 ```python
 class Carrito:
