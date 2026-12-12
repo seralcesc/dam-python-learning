@@ -42,3 +42,7 @@ False
 ## Qué conviene recordar
 
 `otro = primero` no crea una copia: los dos nombres se refieren al mismo objeto.
+
+## Del enunciado a las instancias
+
+En el **proyecto 31**, se construyen dos etiquetas y se pasan ambas al validador. Dos instancias pueden tener el mismo código: `a is b` pregunta si son el mismo objeto; `a == b` compara según el criterio de la clase. Véase [sobrecarga de operadores](12_sobrecarga_de_operadores.md).
