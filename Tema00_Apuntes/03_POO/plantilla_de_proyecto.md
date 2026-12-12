@@ -1,33 +1,44 @@
 # Preparar un proyecto de POO
 
-[Índice general](../README.md) · [POO](README.md)
+[Índice general](../README.md) · [POO](README.md) · [Paquetes e imports](fichas/27_paquetes_e_imports.md)
 
-En los ejercicios que piden una entrada interactiva y otra desde terminal, `main.py` se ocupa de leer y convertir los datos. Las clases reciben los valores ya convertidos. Así pueden reutilizarse sin depender de cómo se inició el programa.
+**`main.py` lee los datos, crea los objetos, llama a los métodos y muestra el resultado.** Los métodos de las clases reciben los valores ya convertidos. En la guía de proyectos DAM, el bloque final llama a `ejecutar_aplicacion()`.
 
-## Esqueleto de entrada
+## Plantilla: teclado o argumentos de terminal
 
 ```python
 import sys
 
-def leer_datos():
-    # sys.argv[0] es el nombre o la ruta del programa.
-    if len(sys.argv) == 3:
-        return sys.argv[1], int(sys.argv[2])
 
-    nombre = input("Nombre: ")
-    cantidad = int(input("Cantidad: "))
-    return nombre, cantidad
+def ejecutar_aplicacion():
+    argumentos = sys.argv[1:]  # Excluye el nombre del archivo.
+
+    if len(argumentos) == 2:
+        nombre, cantidad_texto = argumentos
+    elif len(argumentos) == 0:
+        nombre = input("Nombre: ")
+        cantidad_texto = input("Cantidad: ")
+    else:
+        print("Uso: python main.py [nombre cantidad]")
+        return
+
+    cantidad = int(cantidad_texto)
+    # Aquí se crean los objetos y se llaman los métodos del ejercicio.
+    print(f"{nombre}: {cantidad}")
+
 
 if __name__ == "__main__":
-    nombre, cantidad = leer_datos()
-    print(f"{nombre}: {cantidad}")
+    ejecutar_aplicacion()
 ```
 
-`python main.py Tornillos 3` muestra `Tornillos: 3`. Si se ejecuta `python main.py` sin argumentos, se piden los mismos datos por teclado. Las dos entradas pasan por `int()` porque tanto `sys.argv` como `input()` entregan texto. Esta plantilla supone que se introducen datos válidos; no incluye todavía gestión de errores.
+- `python main.py Tornillos 3` toma los valores de la terminal.
+- `python main.py` pide esos dos valores por teclado.
+- Ambos caminos imprimen `Tornillos: 3` con los mismos datos. Con un número incorrecto de argumentos se muestra el uso. El ejemplo supone que el texto de la cantidad representa un entero.
 
 ## Lista de comprobación
 
-- Organizar los paquetes al lado del punto de entrada cuando así lo pida el enunciado. Las clases se importan desde `main.py`; no importan `main.py` para leer datos.
-- Probar primero las clases por separado. Al pasar un objeto a otra clase, el método accede a sus datos como `objeto.atributo`; no hace falta pasar todos sus atributos uno por uno.
-- Si un setter valida un atributo, asignar mediante la propiedad dentro de `__init__` permite aplicar la misma validación desde el inicio. En una propiedad de solo lectura, se inicializa directamente el atributo interno.
-- Probar las dos formas de entrada y comparar la salida con el formato del enunciado.
+- Se respetan los nombres de archivos, paquetes, clases y métodos del enunciado. Los paquetes llevan `__init__.py` cuando se exige.
+- Se importa en cada archivo lo que utiliza. Las clases no importan `main.py` para pedir datos.
+- Se elige qué se pasa en cada llamada: un valor, un objeto o una lista. El tipo anotado no sustituye la conversión.
+- Si se exige validar también al crear un objeto, asignar mediante la propiedad reaprovecha el setter; con una propiedad de solo lectura se inicializa el atributo interno.
+- Se prueban las dos formas de entrada desde la raíz y se compara la salida con el formato pedido.
