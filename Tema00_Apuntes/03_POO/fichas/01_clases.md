@@ -33,3 +33,7 @@ Producto
 ## Qué conviene recordar
 
 No se escribe `class Producto()` para crear un objeto; se escribe `Producto()` fuera del encabezado de la clase. [Objetos e instancias](02_objetos.md).
+
+## Del enunciado al esquema de clases
+
+En el **proyecto 1** aparecen dos clases con papeles distintos: `SensorVibracion` guarda una lectura y `AnalizadorVibracion` evalúa un sensor. Antes de programar, se anota una línea por clase: **archivo → datos que guarda → métodos que ofrece**. `main.py` las usa; no es necesario definirlas allí.
