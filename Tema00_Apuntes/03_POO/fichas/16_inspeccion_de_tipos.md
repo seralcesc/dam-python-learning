@@ -16,6 +16,8 @@ Estas funciones permiten comprobar en ejecución de qué tipo es un objeto o qu�
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/09_polimorfismo_y_duck_typing.py)**: Bloque 1: se compara una instancia con `isinstance()` y dos clases con `issubclass()`.
+
 ```python
 class Vehiculo:
     pass

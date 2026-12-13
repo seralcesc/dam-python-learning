@@ -16,6 +16,8 @@ Los métodos especiales o *dunder* tienen doble guion bajo antes y después del 
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/07_metodos_especiales_y_dunder.py)**: Bloque 3: se comparan las salidas de `str()` y `repr()`.
+
 ```python
 class Producto:
     def __init__(self, nombre):

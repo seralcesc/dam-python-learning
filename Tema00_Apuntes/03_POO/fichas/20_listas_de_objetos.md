@@ -15,6 +15,8 @@
 
 ## Ejemplo breve: de la caja al total
 
+**[Ejemplo ejecutable](../ejemplos/06_composicion_y_listas_de_objetos.py)**: En las dos pruebas se guardan objetos completos con `append()` y se suman sus atributos.
+
 ```python
 class Caja:
     def __init__(self, peso_kg):

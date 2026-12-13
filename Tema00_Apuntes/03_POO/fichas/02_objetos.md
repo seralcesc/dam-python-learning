@@ -16,6 +16,8 @@ Un objeto o instancia es un ejemplar concreto de una clase. Dos instancias de la
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/01_clases_y_objetos.py)**: `toby` y `luna` permiten ver dos objetos distintos creados a partir de la misma clase.
+
 ```python
 class Coche:
     def __init__(self, marca):

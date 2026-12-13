@@ -21,6 +21,8 @@ El getter controla la lectura y el setter controla la asignación. Con `@propert
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/05_getters_y_setters.py)**: En `Producto`, la asignación del precio pasa por el setter desde `__init__`.
+
 ```python
 class Producto:
     def __init__(self, codigo, precio):

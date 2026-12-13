@@ -19,6 +19,8 @@ Sobrescribir significa redefinir en la clase hija un método heredado con el mis
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/08_herencia_super_y_mro.py)**: Bloque 3: `Perro` y `Gato` redefinen `emitir_sonido()`.
+
 ```python
 class Vehiculo:
     def arrancar(self):

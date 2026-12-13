@@ -16,6 +16,8 @@ El polimorfismo permite usar una misma operación con objetos que responden de f
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/09_polimorfismo_y_duck_typing.py)**: Bloques 2 y 3: se aplica el mismo método a figuras distintas y se llama a `mover()` en objetos sin una clase base propia en común.
+
 ```python
 class Coche:
     def mover(self):

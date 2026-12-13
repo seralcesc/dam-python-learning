@@ -34,6 +34,8 @@ El comparador solo hace falta si el enunciado pide que otra clase se encargue de
 
 ## Ejemplo completo en un solo `main.py`
 
+**[Ejemplo ejecutable](../ejemplos/07_metodos_especiales_y_dunder.py)**: Bloques 4 y 5: se comparan y se operan objetos con `==`, `<`, `>`, `+` y `-`.
+
 El siguiente bloque se puede copiar y ejecutar tal cual. Las dos clases están en el mismo archivo, así que no requieren imports.
 
 ```python

@@ -22,6 +22,8 @@ En composición, un objeto guarda una referencia a otro y puede delegarle una op
 
 ## Ejemplo completo en tres archivos
 
+**[Ejemplo ejecutable](../ejemplos/06_composicion_y_listas_de_objetos.py)**: Variante con varios componentes: el palé guarda cajas ya creadas, en lugar de construir una pieza en su `__init__`.
+
 ```text
 ejemplo_composicion/
 ├── main.py

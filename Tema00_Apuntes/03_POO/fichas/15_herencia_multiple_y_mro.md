@@ -19,6 +19,8 @@ Una clase puede tener varias bases. El *Method Resolution Order* es el orden que
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/08_herencia_super_y_mro.py)**: Bloque 4: `__mro__` muestra el orden de búsqueda de métodos.
+
 ```python
 class Reloj:
     def mostrar(self):

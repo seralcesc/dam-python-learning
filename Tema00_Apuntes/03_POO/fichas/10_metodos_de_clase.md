@@ -19,6 +19,8 @@ Un método de clase recibe automáticamente en `cls` la clase con la que se hizo
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/07_metodos_especiales_y_dunder.py)**: Bloque 2: `cls(...)` permite crear instancias desde un año de nacimiento o una línea de texto.
+
 ```python
 class Producto:
     def __init__(self, nombre, unidades):
