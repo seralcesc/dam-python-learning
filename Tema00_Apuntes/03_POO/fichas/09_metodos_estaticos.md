@@ -28,6 +28,8 @@ Un método estático vive dentro de una clase, pero Python no le pasa automátic
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/07_metodos_especiales_y_dunder.py)**: Bloque 1: se llama al conversor desde la clase, sin instanciarla.
+
 ```python
 class Producto:
     @staticmethod

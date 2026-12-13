@@ -16,6 +16,8 @@ Una clase define qué datos y operaciones tendrán los objetos de ese tipo. La d
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/01_clases_y_objetos.py)**: Se define la clase `Perro` y se crean dos instancias a partir de ella.
+
 ```python
 class Producto:
     def describir(self):

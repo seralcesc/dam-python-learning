@@ -25,6 +25,8 @@ En el **proyecto 2**, `__temperatura` guarda el dato dentro del horno. Desde fue
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/04_encapsulacion.py)**: Se comparan el acceso público, el guion bajo simple y el doble guion bajo.
+
 ```python
 class Cuenta:
     def __init__(self, saldo):

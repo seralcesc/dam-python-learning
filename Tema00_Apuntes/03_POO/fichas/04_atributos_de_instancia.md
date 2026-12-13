@@ -19,6 +19,8 @@ Los atributos de instancia pertenecen a un objeto concreto. Habitualmente se ini
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/03_atributos_instancia.py)**: Cambiar `coche_1.color` no cambia el color de `coche_2`.
+
 ```python
 class Pale:
     def __init__(self):

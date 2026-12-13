@@ -19,6 +19,8 @@ En clase se llama constructor a `__init__`. En Python, `__init__` inicializa la 
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/02_constructor.py)**: Se sigue el recorrido de los argumentos hasta `self.nombre` y `self.raza`.
+
 ```python
 class Producto:
     def __init__(self, nombre, unidades):

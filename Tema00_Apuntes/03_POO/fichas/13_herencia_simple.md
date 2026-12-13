@@ -21,6 +21,8 @@ Hay herencia cuando una clase es un tipo más específico de otra. La clase hija
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/08_herencia_super_y_mro.py)**: Bloques 1 y 2: se compara un constructor heredado con uno que llama a `super().__init__(...)`.
+
 ```python
 class Maquinaria:
     def __init__(self, marca, modelo):

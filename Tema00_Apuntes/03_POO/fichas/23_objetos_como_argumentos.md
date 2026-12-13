@@ -20,6 +20,8 @@ Se puede pasar un objeto igual que se pasa un número. La diferencia es que el c
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/06_composicion_y_listas_de_objetos.py)**: En `agregar_caja(caja_obj)`, el objeto recibido se guarda para usarlo más adelante. Es el caso de guardar, no el de solo consultar.
+
 ```python
 class Bateria:
     def __init__(self, capacidad):

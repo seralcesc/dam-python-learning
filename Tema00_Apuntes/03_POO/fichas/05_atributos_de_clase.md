@@ -16,6 +16,8 @@ Un atributo de clase se define en el cuerpo de la clase, fuera de los métodos. 
 
 ## Ejemplo
 
+**[Ejemplo ejecutable](../ejemplos/03_atributos_instancia.py)**: Al modificar `Coche.impuesto_circulacion`, las dos instancias leen el nuevo valor.
+
 ```python
 class Coche:
     ruedas = 4
