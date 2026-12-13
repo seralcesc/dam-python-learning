@@ -1,33 +1,33 @@
 # Laboratorio de POO en Python · 40 proyectos
 
-Índice temático de los ejercicios de POO e Ingeniería 4.0 diseñado como **guía de consulta rápida para examen**. Cada enlace abre directamente la **ficha teórica**, la **carpeta del proyecto** o el **archivo exacto** donde se resuelve cada patrón.
+Índice temático de los ejercicios de POO e Ingeniería 4.0 para **consulta rápida**. Los enlaces llevan a las fichas teóricas, las carpetas de los proyectos o los archivos donde se aplica cada concepto.
 
-[Apuntes y fichas de POO](../Tema00_Apuntes/03_POO/README.md) · [Emergencia de examen (errores típicos)](#emergencia-de-examen-errores-típicos) · [40 proyectos por número](#proyectos-por-número)
+[Apuntes y fichas de POO](../Tema00_Apuntes/03_POO/README.md) · [Errores típicos](#errores-típicos) · [40 proyectos por número](#proyectos-por-número)
 
 ---
 
-## Consulta rápida (Mapa Ficha + Código Real)
+## Consulta rápida: fichas y código
 
 | Concepto | Ficha teórica | Cuándo consultarlo | Ejemplo directo en código |
 | --- | --- | --- | --- |
 | Atributos de clase e ID secuencial | [Ficha 05](../Tema00_Apuntes/03_POO/fichas/05_atributos_de_clase.md) | Un ID se autoincrementa solo cada vez que se instancia un objeto. | [P12 · Incidencia](p12_predictivo/mantenimiento/incidencia.py) |
 | Getters y setters con validación | [Ficha 07](../Tema00_Apuntes/03_POO/fichas/07_getters_y_setters.md) | Leer una propiedad desde fuera o validar rangos (`ValueError`) antes de asignar. | [P02 · Solo lectura](p02_horno/digital_twin/horno.py) · [P01 · Validación](p01_vibracion/iiot/vibracion.py) |
-| Objeto como argumento | [Ficha 23](../Tema00_Apuntes/03_POO/fichas/23_objetos_como_argumentos.md) | Se recibe un objeto en un método para consultar sus datos sin guardarlo. | [P37 · Calculo OEE](p37_oee/evaluador_oee/calculo.py) |
+| Objeto como argumento | [Ficha 23](../Tema00_Apuntes/03_POO/fichas/23_objetos_como_argumentos.md) | Se recibe un objeto en un método para consultar sus datos sin guardarlo. | [P37 · Cálculo OEE](p37_oee/evaluador_oee/calculo.py) |
 | Composición estricta | [Ficha 19](../Tema00_Apuntes/03_POO/fichas/19_composicion.md) | El contenedor instancia el componente dentro de `__init__` y se navega con puntos. | [P33 · Robot Twin](p33_twin/robot_twin/ensamblaje.py) · [P35 · main.py](p35_vision/main.py) |
 | Listas privadas de objetos | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | Se inicializa `self.__lista = []` en `__init__`, se guarda con `append()` y se recorre. | [P13 · Paletizado](p13_paletizado/celula/pale.py) |
 | Contar, filtrar o limitar una lista | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | Contar total, filtrar con `if` dentro de un `for` o limitar capacidad máxima (`bool`). | [P36 · Contar](p36_fleet/agv_fleet/flota.py) · [P39 · Filtrar](p39_calidad/evaluacion_calidad/inspeccion.py) · [P40 · Aforo](p40_dock/estacion_carga/dock.py) |
-| Herencia y sobrescritura | [Ficha 13](../Tema00_Apuntes/03_POO/fichas/13_herencia_simple.md) · [Ficha 14](../Tema00_Apuntes/03_POO/fichas/14_sobrescritura_de_metodos.md) | Se llama a `super().__init__()` o se redefine un método reutilizando el del padre. | [P17 · Herencia](p17_carretilla/logistica/carretilla.py) · [P18 · Override](p18_nomina_ot/rrhh_ot/personal.py) |
+| Herencia y sobrescritura | [Ficha 13](../Tema00_Apuntes/03_POO/fichas/13_herencia_simple.md) · [Ficha 14](../Tema00_Apuntes/03_POO/fichas/14_sobrescritura_de_metodos.md) | Se llama a `super().__init__()` o se redefine un método reutilizando el del padre. | [P17 · Herencia](p17_carretilla/logistica/carretilla.py) · [P18 · Sobrescritura](p18_nomina_ot/rrhh_ot/personal.py) |
 | Clases abstractas (`ABC`) y polimorfismo | [Ficha 17](../Tema00_Apuntes/03_POO/fichas/17_polimorfismo_y_duck_typing.md) · [Ficha 18](../Tema00_Apuntes/03_POO/fichas/18_abstraccion_y_clases_abstractas.md) | Se define un método obligatorio en el padre y se implementa en las hijas. | [P25 · Contrato](p25_modbus/contratos_dev/interfaz_dev.py) · [P25 · Modbus](p25_modbus/protocolos/modbus.py) · [P26 · Polimorfismo](p26_alarmas/sistema_alarmas/emisores.py) |
 | Métodos especiales (*dunder*) | [Ficha 11](../Tema00_Apuntes/03_POO/fichas/11_metodos_magicos_str_repr.md) · [Ficha 12](../Tema00_Apuntes/03_POO/fichas/12_sobrecarga_de_operadores.md) | Se usa un operador (`==`, `>`, `+`) o función (`len()`, `str()`) desde fuera. | [Tabla de operadores](#métodos-especiales-y-estáticos) |
 | Paquetes y `main.py` | [Ficha 27](../Tema00_Apuntes/03_POO/fichas/27_paquetes_e_imports.md) | Separar clases en paquetes, preparar entradas (`sys.argv` / `input`) y ejecutar. | [P13 · main.py](p13_paletizado/main.py) · [Patrones de organización](#paquetes-y-entrada-de-datos) |
 
 ---
 
-## Emergencia de examen (Errores típicos)
+## Errores típicos
 
 La tabla relaciona síntomas habituales de Python o del editor con la comprobación correspondiente.
 
-| Síntoma / Error en VS Code | Causa habitual | Solución rápida |
+| Síntoma o mensaje de error | Causa habitual | Solución rápida |
 | --- | --- | --- |
 | `RecursionError: maximum recursion depth exceeded` | El *getter* lee su propia propiedad o el *setter* le vuelve a asignar un valor. | Usar un atributo interno distinto de la propiedad: `return self._vibracion_rms` en el *getter* y `self._vibracion_rms = nuevo_valor` en el *setter*. Ver [P01](p01_vibracion/iiot/vibracion.py). |
 | `AttributeError`: no se encuentra el atributo de la lista | La lista no se guardó en `self`, el nombre no coincide o `__init__` está mal escrito. | Comprobar que `__init__` contiene, por ejemplo, `self.__recambios = []` y que los métodos usan ese mismo nombre. Ver [P34](p34_correctivo/correctivos/orden.py). |
