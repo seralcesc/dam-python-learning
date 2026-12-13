@@ -1,22 +1,43 @@
 # Laboratorio de POO en Python · 40 proyectos
 
-Índice temático de los ejercicios de POO e Ingeniería 4.0. Cada referencia **P01–P40** abre el código del proyecto o el archivo donde se aplica el concepto. Para seguir el recorrido completo, se recomienda empezar por `main.py` y continuar por el módulo que implementa el método.
+Índice temático de los ejercicios de POO e Ingeniería 4.0 diseñado como **guía de consulta rápida para examen**. Cada enlace abre directamente la **ficha teórica**, la **carpeta del proyecto** o el **archivo exacto** donde se resuelve cada patrón.
 
-[Apuntes y fichas de POO](../Tema00_Apuntes/03_POO/README.md) · [40 proyectos por número](#proyectos-por-número)
+[Apuntes y fichas de POO](../Tema00_Apuntes/03_POO/README.md) · [Emergencia de examen (errores típicos)](#emergencia-de-examen-errores-típicos) · [40 proyectos por número](#proyectos-por-número)
 
-## Consulta rápida
+---
 
-| Concepto | Cuándo consultarlo | Ejemplo directo |
+## Consulta rápida (Mapa Ficha + Código Real)
+
+| Concepto | Ficha teórica | Cuándo consultarlo | Ejemplo directo en código |
+| --- | --- | --- | --- |
+| Atributos de clase e ID secuencial | [Ficha 05](../Tema00_Apuntes/03_POO/fichas/05_atributos_de_clase.md) | Un ID se autoincrementa solo cada vez que se instancia un objeto. | [P12 · Incidencia](p12_predictivo/mantenimiento/incidencia.py) |
+| Getters y setters con validación | [Ficha 07](../Tema00_Apuntes/03_POO/fichas/07_getters_y_setters.md) | Leer una propiedad desde fuera o validar rangos (`ValueError`) antes de asignar. | [P02 · Solo lectura](p02_horno/digital_twin/horno.py) · [P01 · Validación](p01_vibracion/iiot/vibracion.py) |
+| Objeto como argumento | [Ficha 23](../Tema00_Apuntes/03_POO/fichas/23_objetos_como_argumentos.md) | Se recibe un objeto en un método para consultar sus datos sin guardarlo. | [P37 · Calculo OEE](p37_oee/evaluador_oee/calculo.py) |
+| Composición estricta | [Ficha 19](../Tema00_Apuntes/03_POO/fichas/19_composicion.md) | El contenedor instancia el componente dentro de `__init__` y se navega con puntos. | [P33 · Robot Twin](p33_twin/robot_twin/ensamblaje.py) · [P35 · main.py](p35_vision/main.py) |
+| Listas privadas de objetos | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | Se inicializa `self.__lista = []` en `__init__`, se guarda con `append()` y se recorre. | [P13 · Paletizado](p13_paletizado/celula/pale.py) |
+| Contar, filtrar o limitar una lista | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | Contar total, filtrar con `if` dentro de un `for` o limitar capacidad máxima (`bool`). | [P36 · Contar](p36_fleet/agv_fleet/flota.py) · [P39 · Filtrar](p39_calidad/evaluacion_calidad/inspeccion.py) · [P40 · Aforo](p40_dock/estacion_carga/dock.py) |
+| Herencia y sobrescritura | [Ficha 13](../Tema00_Apuntes/03_POO/fichas/13_herencia_simple.md) · [Ficha 14](../Tema00_Apuntes/03_POO/fichas/14_sobrescritura_de_metodos.md) | Se llama a `super().__init__()` o se redefine un método reutilizando el del padre. | [P17 · Herencia](p17_carretilla/logistica/carretilla.py) · [P18 · Override](p18_nomina_ot/rrhh_ot/personal.py) |
+| Clases abstractas (`ABC`) y polimorfismo | [Ficha 17](../Tema00_Apuntes/03_POO/fichas/17_polimorfismo_y_duck_typing.md) · [Ficha 18](../Tema00_Apuntes/03_POO/fichas/18_abstraccion_y_clases_abstractas.md) | Se define un método obligatorio en el padre y se implementa en las hijas. | [P25 · Contrato](p25_modbus/contratos_dev/interfaz_dev.py) · [P25 · Modbus](p25_modbus/protocolos/modbus.py) · [P26 · Polimorfismo](p26_alarmas/sistema_alarmas/emisores.py) |
+| Métodos especiales (*dunder*) | [Ficha 11](../Tema00_Apuntes/03_POO/fichas/11_metodos_magicos_str_repr.md) · [Ficha 12](../Tema00_Apuntes/03_POO/fichas/12_sobrecarga_de_operadores.md) | Se usa un operador (`==`, `>`, `+`) o función (`len()`, `str()`) desde fuera. | [Tabla de operadores](#métodos-especiales-y-estáticos) |
+| Paquetes y `main.py` | [Ficha 27](../Tema00_Apuntes/03_POO/fichas/27_paquetes_e_imports.md) | Separar clases en paquetes, preparar entradas (`sys.argv` / `input`) y ejecutar. | [P13 · main.py](p13_paletizado/main.py) · [Patrones de organización](#paquetes-y-entrada-de-datos) |
+
+---
+
+## Emergencia de examen (Errores típicos)
+
+Si te salta un error en consola o en el linter de VS Code durante el examen, revisa esta tabla antes de tocar nada:
+
+| Síntoma / Error en VS Code | Causa habitual | Solución rápida |
 | --- | --- | --- |
-| Getters y setters | Leer una propiedad desde fuera o validar antes de asignar. | [P02](p02_horno/digital_twin/horno.py) · [P01](p01_vibracion/iiot/vibracion.py) |
-| Objeto como argumento | Se recibe un objeto para consultar datos, sin guardarlo. | [P37](p37_oee/evaluador_oee/calculo.py) |
-| Composición | Se crea un componente dentro de `__init__` y se accede con puntos. | [P33](p33_twin/robot_twin/ensamblaje.py) · [P35](p35_vision/main.py) |
-| Listas de objetos | Se guarda el objeto entero con `append()` y se recorren sus atributos. | [P13](p13_paletizado/celula/pale.py) |
-| Contar, filtrar o limitar una lista | Contar elementos, contar solo los que cumplen una condición o controlar plazas. | [P36](p36_fleet/agv_fleet/flota.py) · [P39](p39_calidad/evaluacion_calidad/inspeccion.py) · [P40](p40_dock/estacion_carga/dock.py) |
-| Herencia y sobrescritura | Se llama a `super().__init__()` o se redefine un método y se reutiliza el del padre. | [P17](p17_carretilla/logistica/carretilla.py) · [P18](p18_nomina_ot/rrhh_ot/personal.py) |
-| Clases abstractas (`ABC`) | Se define un método obligatorio en el padre y se implementa en la hija. | [P25 · Contrato](p25_modbus/contratos_dev/interfaz_dev.py) · [P25 · Implementación](p25_modbus/protocolos/modbus.py) |
-| Métodos especiales (*dunder*) | Se usa un operador o una función desde `main.py`. | [Tabla de operadores](#métodos-especiales-y-estáticos) |
-| Paquetes y `main.py` | Separar clases, preparar entradas, llamar a métodos y mostrar el resultado. | [P13](p13_paletizado/main.py) · [Patrones de organización](#paquetes-y-entrada-de-datos) |
+| `RecursionError: maximum recursion depth exceeded` | Dentro del `@property` o `@setter` escribiste `self.atributo` (sin `__`) llamándose en bucle infinito. | Usa siempre **`self.__atributo`** (privado) dentro del *getter* y del *setter*. Ver [P01](p01_vibracion/iiot/vibracion.py). |
+| `AttributeError: '...' object has no attribute '__lista'` | Falta `__init__(self)` en la clase contenedora o escribiste `_init__` con un solo guion bajo. | Define `def __init__(self):` con **doble guion bajo** e inicializa `self.__lista = []`. Ver [P34](p34_correctivo/correctivos/orden.py). |
+| `AttributeError` al leer `obj.__privado` desde otra clase o `main.py` | Intentas acceder desde fuera a un atributo privado (`__`). | Expón un `@property` de solo lectura (devolviendo `.copy()` si es una lista) y léelo sin `__`. Ver [P38](p38_stdev/sensores_cal/sonda.py). |
+| `Expected a statement` en `return Clase.__cont += 1` | En Python `+=` es una orden, no una expresión retornable. | Dentro de `__init__`, haz primero `Clase.__cont += 1` y debajo `self.id = Clase.__cont`. Ver [P12](p12_predictivo/mantenimiento/incidencia.py). |
+| El método devuelve `None` en lugar de `bool` o `str` | Pusiste `return lista.append(x)` o `return print(...)`. | Separa en dos líneas: primero ejecuta `.append(x)` y en la línea siguiente haz `return True`. Ver [P40](p40_dock/estacion_carga/dock.py). |
+| El bucle `for` solo revisa el primer elemento | El `return` está indentado dentro del `for` y corta el bucle en la primera vuelta. | Saca el `return` fuera del bloque `for` (a la misma altura que el `for`). Ver [P39](p39_calidad/evaluacion_calidad/inspeccion.py). |
+| `AttributeError: 'float' object has no attribute 'copy'` | Usaste `.copy()` en un *getter* que devuelve un número o texto en vez de una lista. | `.copy()` solo se usa cuando el *getter* devuelve una **`list`**. |
+
+---
 
 ## Índice por conceptos
 
@@ -30,56 +51,56 @@
 
 ## Encapsulación, atributos y propiedades
 
-| Concepto | Proyectos | Qué revisar |
-| --- | --- | --- |
-| Atributos públicos | [P05](p05_plc/), [P07](p07_3d/), [P09](p09_mqtt/), [P11](p11_variador/), [P13](p13_paletizado/), [P14](p14_cnc/), [P16](p16_scada_sys/), [P17](p17_carretilla/), [P18](p18_nomina_ot/), [P19](p19_plm/), [P20](p20_agv/), [P22](p22_opcua/), [P23](p23_caudal/), [P24](p24_contrato/), [P27](p27_potencia/), [P28](p28_cargas/), [P31](p31_rfid/), [P32](p32_str_repr/), [P33](p33_twin/), [P37](p37_oee/) | `self.atributo = valor` en `__init__`. |
-| `@property` sin setter | [P02](p02_horno/digital_twin/horno.py), [P03](p03_amr/robotica/amr.py), [P06](p06_scada/ciberseguridad/terminal.py), [P08](p08_brazo/cinematica/articulacion.py) | Se lee `objeto.temperatura` o `objeto.intentos_fallidos` sin asignar desde fuera. |
-| Setter con validación | [P01](p01_vibracion/iiot/vibracion.py), [P04](p04_energia/energia/contador.py) | P01 valida también el valor inicial porque `__init__` asigna a través de la propiedad. P04 valida al usar el setter, pero el constructor asigna directamente. |
-| Estado interno: `_atributo` y `__atributo` | [P02](p02_horno/), [P04](p04_energia/), [P06](p06_scada/), [P08](p08_brazo/), [P10](p10_presion/), [P13](p13_paletizado/), [P14](p14_cnc/), [P15](p15_cripto/), [P16](p16_scada_sys/), [P21](p21_amort/), [P29](p29_recambios/), [P34](p34_correctivo/), [P36](p36_fleet/), [P38](p38_stdev/), [P39](p39_calidad/), [P40](p40_dock/) | Comparar el atributo de respaldo de una propiedad con las listas y los contadores internos. |
-| Propiedad que devuelve una lista | [P10](p10_presion/presion/manometro.py), [P13](p13_paletizado/celula/pale.py), [P14](p14_cnc/cnc/mecanizado.py), [P38](p38_stdev/sensores_cal/sonda.py), [P40](p40_dock/estacion_carga/dock.py) | Sin setter no se puede reasignar la propiedad, pero sí modificar la lista devuelta. Estos proyectos devuelven la original; `.copy()` devolvería una copia superficial. |
-| Atributo de clase e ID secuencial | [P12](p12_predictivo/mantenimiento/incidencia.py) | El contador se comparte entre instancias; el ID se guarda en cada una. |
-| Parámetros con valor por defecto | [P02](p02_horno/), [P03](p03_amr/), [P04](p04_energia/), [P07](p07_3d/), [P11](p11_variador/), [P25](p25_modbus/), [P40](p40_dock/) | Ejemplos: tarifa en P04, pares de polos en P11, puerto en P25 y capacidad en P40. |
+| Concepto | Ficha | Proyectos | Qué revisar |
+| --- | --- | --- | --- |
+| Atributos públicos | [Ficha 04](../Tema00_Apuntes/03_POO/fichas/04_atributos_de_instancia.md) | [P05](p05_plc/), [P07](p07_3d/), [P09](p09_mqtt/), [P11](p11_variador/), [P13](p13_paletizado/), [P14](p14_cnc/), [P16](p16_scada_sys/), [P17](p17_carretilla/), [P18](p18_nomina_ot/), [P19](p19_plm/), [P20](p20_agv/), [P22](p22_opcua/), [P23](p23_caudal/), [P24](p24_contrato/), [P27](p27_potencia/), [P28](p28_cargas/), [P31](p31_rfid/), [P32](p32_str_repr/), [P33](p33_twin/), [P37](p37_oee/) | `self.atributo = valor` en `__init__`. |
+| `@property` sin setter | [Ficha 07](../Tema00_Apuntes/03_POO/fichas/07_getters_y_setters.md) | [P02](p02_horno/digital_twin/horno.py), [P03](p03_amr/robotica/amr.py), [P06](p06_scada/ciberseguridad/terminal.py), [P08](p08_brazo/cinematica/articulacion.py) | Se lee `objeto.temperatura` o `objeto.intentos_fallidos` sin permitir modificación externa. |
+| Setter con validación (`ValueError`) | [Ficha 07](../Tema00_Apuntes/03_POO/fichas/07_getters_y_setters.md) | [P01](p01_vibracion/iiot/vibracion.py), [P04](p04_energia/energia/contador.py) | P01 valida también el valor inicial porque `__init__` asigna a través de `self.vibracion_rms = ...`. |
+| Estado interno: `_atributo` y `__atributo` | [Ficha 06](../Tema00_Apuntes/03_POO/fichas/06_encapsulacion.md) | [P02](p02_horno/), [P04](p04_energia/), [P06](p06_scada/), [P08](p08_brazo/), [P10](p10_presion/), [P13](p13_paletizado/), [P14](p14_cnc/), [P15](p15_cripto/), [P16](p16_scada_sys/), [P21](p21_amort/), [P29](p29_recambios/), [P34](p34_correctivo/), [P36](p36_fleet/), [P38](p38_stdev/), [P39](p39_calidad/), [P40](p40_dock/) | Atributos protegidos o privados para listas internas, contadores o respaldo de propiedades. |
+| Propiedad que devuelve una lista | [Ficha 07](../Tema00_Apuntes/03_POO/fichas/07_getters_y_setters.md) | [P10](p10_presion/presion/manometro.py), [P13](p13_paletizado/celula/pale.py), [P14](p14_cnc/cnc/mecanizado.py), [P38](p38_stdev/sensores_cal/sonda.py), [P40](p40_dock/estacion_carga/dock.py) | Expone la lista privada a otra clase o `main.py`. Usar `.copy()` evita que la modifiquen desde fuera. |
+| Atributo de clase e ID secuencial | [Ficha 05](../Tema00_Apuntes/03_POO/fichas/05_atributos_de_clase.md) | [P12](p12_predictivo/mantenimiento/incidencia.py) | El contador se comparte entre todas las instancias; se suma `+= 1` en `__init__` y se asigna a `self.id_...`. |
+| Parámetros con valor por defecto | [Ficha 03](../Tema00_Apuntes/03_POO/fichas/03_constructor_y_self.md) | [P02](p02_horno/), [P03](p03_amr/), [P04](p04_energia/), [P07](p07_3d/), [P11](p11_variador/), [P25](p25_modbus/), [P40](p40_dock/) | Ejemplos: tarifa en P04, pares de polos en P11, puerto `502` en P25 y capacidad `8` en P40. |
 
 ## Composición, colaboración y listas
 
-| Concepto | Proyectos | Qué revisar |
-| --- | --- | --- |
-| Pasar un objeto para leer sus datos | [P01](p01_vibracion/diagnostico/analizador.py), [P07](p07_3d/tiempo/estimador.py), [P27](p27_potencia/evaluadores/comparador.py), [P31](p31_rfid/validacion_ot/lectura.py), [P37](p37_oee/evaluador_oee/calculo.py), [P38](p38_stdev/calibracion/evaluador.py) | El método recibe la instancia y consulta sus atributos; no la guarda. |
-| Crear y guardar un componente | [P33](p33_twin/robot_twin/ensamblaje.py), [P35](p35_vision/inspec_vision/estacion.py) | El contenedor crea su servomotor o cámara en `__init__`; desde `main.py` se accede con `robot.servo_principal` o `estacion.camara`. |
-| Lista privada de números | [P10](p10_presion/presion/manometro.py), [P38](p38_stdev/sensores_cal/sonda.py) | `list[float]`: se añaden presiones o temperaturas, no objetos. |
-| Lista privada de objetos | [P13](p13_paletizado/), [P14](p14_cnc/), [P16](p16_scada_sys/), [P29](p29_recambios/), [P34](p34_correctivo/), [P36](p36_fleet/), [P39](p39_calidad/), [P40](p40_dock/) | El contenedor crea su lista en `__init__`; un método recibe el objeto y lo añade con `append()`. |
-| Capacidad máxima | [P40](p40_dock/estacion_carga/dock.py) | Se consulta `len(self.__acoplados)` antes de añadir. El método devuelve `True` o `False` según haya sitio. |
+| Concepto | Ficha | Proyectos | Qué revisar |
+| --- | --- | --- | --- |
+| Pasar un objeto para leer sus datos | [Ficha 23](../Tema00_Apuntes/03_POO/fichas/23_objetos_como_argumentos.md) | [P01](p01_vibracion/diagnostico/analizador.py), [P07](p07_3d/tiempo/estimador.py), [P27](p27_potencia/evaluadores/comparador.py), [P31](p31_rfid/validacion_ot/lectura.py), [P37](p37_oee/evaluador_oee/calculo.py), [P38](p38_stdev/calibracion/evaluador.py) | El método recibe la instancia externa como parámetro y consulta sus atributos; no la almacena. |
+| Composición estricta (objeto dentro de otro) | [Ficha 19](../Tema00_Apuntes/03_POO/fichas/19_composicion.md) | [P33](p33_twin/robot_twin/ensamblaje.py), [P35](p35_vision/inspec_vision/estacion.py) | El contenedor instancia su servomotor o cámara en `__init__`; desde `main.py` se navega con `robot.servo_principal.modelo`. |
+| Lista privada de números (`list[float]`) | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | [P10](p10_presion/presion/manometro.py), [P38](p38_stdev/sensores_cal/sonda.py) | Se inicializa vacía en `__init__` y se añaden mediciones numéricas con `.append()`. |
+| Lista privada de objetos (`list[Clase]`) | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | [P13](p13_paletizado/), [P14](p14_cnc/), [P16](p16_scada_sys/), [P29](p29_recambios/), [P34](p34_correctivo/), [P36](p36_fleet/), [P39](p39_calidad/), [P40](p40_dock/) | El contenedor inicializa `self.__lista = []` en `__init__` (aunque el diagrama no lo indique) y añade objetos con `append()`. |
+| Control de capacidad máxima en lista | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | [P40](p40_dock/estacion_carga/dock.py) | Se compara `len(self.__acoplados) < self.capacidad_max` antes de hacer `.append()` y se devuelve `True` o `False`. |
 
 ## Herencia, sobrescritura y clases abstractas
 
-| Concepto | Proyectos | Qué revisar |
-| --- | --- | --- |
-| Herencia y `super().__init__()` | [P17](p17_carretilla/), [P18](p18_nomina_ot/), [P19](p19_plm/), [P20](p20_agv/), [P21](p21_amort/), [P22](p22_opcua/), [P23](p23_caudal/) | P17 separa padre e hija en dos paquetes. P22 los define en el mismo módulo. [P24](p24_contrato/) hereda de una base vacía, sin llamar a `super()`. |
-| Sobrescribir y reutilizar el cálculo del padre | [P18](p18_nomina_ot/rrhh_ot/personal.py), [P20](p20_agv/agv_transport/orden.py) | La hija redefine `calcular_sueldo()` o `calcular_coste()` y usa `super()` para sumar un suplemento. |
-| Usar una propiedad heredada | [P21](p21_amort/celdas/robotica.py) | La hija lee y actualiza `self.valor_residual` mediante la propiedad definida en el padre. |
-| Comprobar el tipo con `isinstance()` | [P22](p22_opcua/main.py) | El primer argumento es una instancia; el segundo, la clase base sin paréntesis. |
-| `ABC` y `@abstractmethod` | [P25](p25_modbus/), [P26](p26_alarmas/), [P30](p30_scada_log/) | P25 separa contrato e implementación; P26 tiene dos variantes del mismo método; P30 muestra una clase abstracta con constructor. |
-| Polimorfismo: mismo método, distinto resultado | [P26](p26_alarmas/sistema_alarmas/emisores.py) · [P26](p26_alarmas/main.py) | Ambas subclases implementan `disparar()`. El código actual las llama por separado; el enunciado propone recorrerlas con `for`. |
+| Concepto | Ficha | Proyectos | Qué revisar |
+| --- | --- | --- | --- |
+| Herencia y `super().__init__()` | [Ficha 13](../Tema00_Apuntes/03_POO/fichas/13_herencia_simple.md) | [P17](p17_carretilla/), [P18](p18_nomina_ot/), [P19](p19_plm/), [P20](p20_agv/), [P21](p21_amort/), [P22](p22_opcua/), [P23](p23_caudal/) | P17 separa padre e hija en dos paquetes. P22 los define en el mismo módulo. [P24](p24_contrato/) hereda de una base vacía. |
+| Sobrescribir y reutilizar el cálculo del padre | [Ficha 14](../Tema00_Apuntes/03_POO/fichas/14_sobrescritura_de_metodos.md) | [P18](p18_nomina_ot/rrhh_ot/personal.py), [P20](p20_agv/agv_transport/orden.py) | La hija redefine `calcular_sueldo()` o `calcular_coste()` y llama a `super()` para sumar un suplemento. |
+| Usar un atributo o propiedad heredada | [Ficha 13](../Tema00_Apuntes/03_POO/fichas/13_herencia_simple.md) | [P21](p21_amort/celdas/robotica.py) | La hija lee y actualiza el valor residual definido en la clase padre. |
+| Comprobar el tipo con `isinstance()` | [Ficha 16](../Tema00_Apuntes/03_POO/fichas/16_inspeccion_de_tipos.md) | [P22](p22_opcua/main.py) | Primer argumento: instancia (`driver`); segundo argumento: clase base sin paréntesis (`DriverOPCUA`). |
+| `ABC` y `@abstractmethod` | [Ficha 18](../Tema00_Apuntes/03_POO/fichas/18_abstraccion_y_clases_abstractas.md) | [P25](p25_modbus/), [P26](p26_alarmas/), [P30](p30_scada_log/) | P25 separa contrato e implementación; P26 tiene dos variantes; P30 muestra una clase abstracta con constructor. |
+| Polimorfismo: mismo método, distinto resultado | [Ficha 17](../Tema00_Apuntes/03_POO/fichas/17_polimorfismo_y_duck_typing.md) | [P26](p26_alarmas/sistema_alarmas/emisores.py) · [P26](p26_alarmas/main.py) | Ambas subclases implementan `disparar()` y se pueden recorrer en una misma lista con un `for`. |
 
 ## Métodos especiales y estáticos
 
-| Concepto | Proyectos | Qué revisar |
-| --- | --- | --- |
-| `@staticmethod` | [P11](p11_variador/variadores/calculo.py) · [P11](p11_variador/main.py) | `ConversorVariador.hz_a_rpm(...)` se llama desde la clase, sin `self`. |
-| `__gt__` → `a > b` | [P27](p27_potencia/electromecanica/motor.py) · [comparador](p27_potencia/evaluadores/comparador.py) | El comparador usa el operador; Python llama a `__gt__`. |
-| `__add__` → `a + b` | [P28](p28_cargas/electrotecnia/circuito.py) · [P28](p28_cargas/main.py) | La suma devuelve una nueva instancia de `CargaElectrica`. |
-| `__len__` → `len(almacen)` | [P29](p29_recambios/almacenes/inventario_ot.py) · [P29](p29_recambios/main.py) | Se puede aplicar `len()` al contenedor. En P36, en cambio, un método normal cuenta la lista interna. |
-| `__eq__` → `a == b` | [P31](p31_rfid/rfid/tag.py) · [validador](p31_rfid/validacion_ot/lectura.py) | Se comparan etiquetas por su código, no por identidad. |
-| `__str__` y `__repr__` | [P32](p32_str_repr/celula_info/estado.py) · [P32](p32_str_repr/main.py) | Comparar lo que se imprime para lectura humana con la representación para inspección. |
+| Concepto | Ficha | Proyectos | Qué revisar |
+| --- | --- | --- | --- |
+| `@staticmethod` | [Ficha 09](../Tema00_Apuntes/03_POO/fichas/09_metodos_estaticos.md) | [P11](p11_variador/variadores/calculo.py) · [P11](p11_variador/main.py) | `ConversorVariador.hz_a_rpm(...)` se invoca directamente desde la clase, sin `self`. |
+| `__gt__` → `a > b` | [Ficha 12](../Tema00_Apuntes/03_POO/fichas/12_sobrecarga_de_operadores.md) | [P27](p27_potencia/electromecanica/motor.py) · [comparador](p27_potencia/evaluadores/comparador.py) | Se define `__gt__` en el modelo y se invoca con el operador `>` desde fuera. |
+| `__add__` → `a + b` | [Ficha 12](../Tema00_Apuntes/03_POO/fichas/12_sobrecarga_de_operadores.md) | [P28](p28_cargas/electrotecnia/circuito.py) · [P28](p28_cargas/main.py) | La suma devuelve una **nueva instancia** de `CargaElectrica` con la suma de valores. |
+| `__len__` → `len(almacen)` | [Ficha 12](../Tema00_Apuntes/03_POO/fichas/12_sobrecarga_de_operadores.md) | [P29](p29_recambios/almacenes/inventario_ot.py) · [P29](p29_recambios/main.py) | Permite aplicar `len(objeto)` directamente al contenedor. En P36 se usa un método normal. |
+| `__eq__` → `a == b` | [Ficha 12](../Tema00_Apuntes/03_POO/fichas/12_sobrecarga_de_operadores.md) | [P31](p31_rfid/rfid/tag.py) · [validador](p31_rfid/validacion_ot/lectura.py) | Compara etiquetas por contenido (`codigo_epc`) usando `==` en lugar de identidad en memoria. |
+| `__str__` y `__repr__` | [Ficha 11](../Tema00_Apuntes/03_POO/fichas/11_metodos_magicos_str_repr.md) | [P32](p32_str_repr/celula_info/estado.py) · [P32](p32_str_repr/main.py) | `__str__` para formato legible de usuario (`print(obj)`); `__repr__` para formato técnico (`repr(obj)`). |
 
 ## Bucles, acumuladores y contadores
 
-| Concepto | Proyectos | Qué revisar |
-| --- | --- | --- |
-| Sumar atributos de los objetos | [P13](p13_paletizado/), [P14](p14_cnc/), [P16](p16_scada_sys/), [P34](p34_correctivo/) | `for` con `total += elemento.atributo`: peso, segundos, carga o coste. |
-| Contar solo los que cumplen una condición | [P39](p39_calidad/evaluacion_calidad/inspeccion.py) | `for` + `if pieza.es_conforme` antes de calcular la nota. |
-| Crear varios objetos desde `main.py` | [P39](p39_calidad/main.py), [P40](p40_dock/main.py) | `range(...)` genera una instancia por vuelta y la pasa al contenedor. |
-| Convertir segundos a minutos y segundos | [P14](p14_cnc/cnc/mecanizado.py) | `// 60` para minutos enteros y `% 60` para los segundos restantes. |
+| Concepto | Ficha | Proyectos | Qué revisar |
+| --- | --- | --- | --- |
+| Sumar atributos de los objetos | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | [P13](p13_paletizado/), [P14](p14_cnc/), [P16](p16_scada_sys/), [P34](p34_correctivo/) | `for` con `total += elemento.atributo`: peso, segundos, carga o coste. |
+| Contar solo los que cumplen una condición | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | [P39](p39_calidad/evaluacion_calidad/inspeccion.py) | `for` + `if pieza.es_conforme:` antes de calcular la nota escalada sobre `10.0`. |
+| Crear varios objetos desde `main.py` | [Ficha 20](../Tema00_Apuntes/03_POO/fichas/20_listas_de_objetos.md) | [P39](p39_calidad/main.py), [P40](p40_dock/main.py) | `for i in range(...)` genera instancias simuladas cuando la entrada por teclado es un número total. |
+| Convertir segundos a minutos y segundos | — | [P14](p14_cnc/cnc/mecanizado.py) | `// 60` para minutos enteros y `% 60` para los segundos restantes. |
 
 ## Cadenas y biblioteca estándar
 
@@ -92,11 +113,11 @@
 
 ## Paquetes y entrada de datos
 
-| Concepto | Proyectos | Qué revisar |
-| --- | --- | --- |
-| Proyectos con una carpeta de módulos | [P02](p02_horno/), [P04](p04_energia/), [P06](p06_scada/), [P08](p08_brazo/), [P10](p10_presion/), [P12](p12_predictivo/), [P14](p14_cnc/), [P16](p16_scada_sys/), [P18](p18_nomina_ot/), [P20](p20_agv/), [P22](p22_opcua/), [P24](p24_contrato/), [P26](p26_alarmas/), [P28](p28_cargas/), [P30](p30_scada_log/), [P32](p32_str_repr/), [P34](p34_correctivo/), [P36](p36_fleet/), [P39](p39_calidad/) | P18 es una referencia para dos clases en un mismo módulo. Para copiar la estructura con `__init__.py`, se recomienda P18. |
-| Proyectos con dos carpetas de módulos | [P01](p01_vibracion/), [P03](p03_amr/), [P05](p05_plc/), [P07](p07_3d/), [P09](p09_mqtt/), [P11](p11_variador/), [P13](p13_paletizado/), [P15](p15_cripto/), [P17](p17_carretilla/), [P19](p19_plm/), [P21](p21_amort/), [P23](p23_caudal/), [P25](p25_modbus/), [P27](p27_potencia/), [P29](p29_recambios/), [P31](p31_rfid/), [P33](p33_twin/), [P35](p35_vision/), [P37](p37_oee/), [P38](p38_stdev/), [P40](p40_dock/) | P17 muestra el import del padre en la hija; P33, el import del componente en el contenedor. |
-| Entrada por terminal o por teclado | [P13](p13_paletizado/main.py) · [P39](p39_calidad/main.py) | Los 40 `main.py` usan `sys.argv` e `input()`. Buscar `ejecutar_aplicacion()` y `if __name__ == "__main__":`. |
+| Concepto | Ficha | Proyectos | Qué revisar |
+| --- | --- | --- | --- |
+| Proyectos con una carpeta de módulos | [Ficha 27](../Tema00_Apuntes/03_POO/fichas/27_paquetes_e_imports.md) | [P02](p02_horno/), [P04](p04_energia/), [P06](p06_scada/), [P08](p08_brazo/), [P10](p10_presion/), [P12](p12_predictivo/), [P14](p14_cnc/), [P16](p16_scada_sys/), [P18](p18_nomina_ot/), [P20](p20_agv/), [P22](p22_opcua/), [P24](p24_contrato/), [P26](p26_alarmas/), [P28](p28_cargas/), [P30](p30_scada_log/), [P32](p32_str_repr/), [P34](p34_correctivo/), [P36](p36_fleet/), [P39](p39_calidad/) | P18 es una referencia para dos clases en un mismo módulo dentro de un paquete con `__init__.py`. |
+| Proyectos con dos carpetas de módulos | [Ficha 27](../Tema00_Apuntes/03_POO/fichas/27_paquetes_e_imports.md) | [P01](p01_vibracion/), [P03](p03_amr/), [P05](p05_plc/), [P07](p07_3d/), [P09](p09_mqtt/), [P11](p11_variador/), [P13](p13_paletizado/), [P15](p15_cripto/), [P17](p17_carretilla/), [P19](p19_plm/), [P21](p21_amort/), [P23](p23_caudal/), [P25](p25_modbus/), [P27](p27_potencia/), [P29](p29_recambios/), [P31](p31_rfid/), [P33](p33_twin/), [P35](p35_vision/), [P37](p37_oee/), [P38](p38_stdev/), [P40](p40_dock/) | P17 muestra el import del padre en la hija; P33, el import del componente en el contenedor. |
+| Entrada por terminal o por teclado | [Plantilla](../Tema00_Apuntes/03_POO/plantilla_de_proyecto.md) | [P13](p13_paletizado/main.py) · [P39](p39_calidad/main.py) | Los 40 `main.py` usan `sys.argv` e `input()` dentro de `ejecutar_aplicacion()` y cierran con `if __name__ == "__main__":`. |
 
 ## Proyectos por número
 
