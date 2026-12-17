@@ -14,7 +14,10 @@
 
 import sys
 
-from metrologia.patron import GalgaCalibracion, MaletinGalgas
+from Tema03_POO.p45_calibracion.metrologia.patron import (
+    GalgaCalibracion,
+    MaletinGalgas,
+)
 
 
 def ejecutar_aplicacion():

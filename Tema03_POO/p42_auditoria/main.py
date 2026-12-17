@@ -14,8 +14,11 @@
 
 import sys
 
-from auditoria.supervisor import SupervisorVuelo
-from flota_drones.hangar import DronInspeccion, HangarDrones
+from Tema03_POO.p42_auditoria.auditoria.supervisor import SupervisorVuelo
+from Tema03_POO.p42_auditoria.flota_drones.hangar import (
+    DronInspeccion,
+    HangarDrones,
+)
 
 
 def ejecutar_aplicacion():

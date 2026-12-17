@@ -1,4 +1,4 @@
-from contratos_iiot.dispositivo import ActuadorBase
+from Tema03_POO.p44_bus.contratos_iiot.dispositivo import ActuadorBase
 
 
 class ValvulaProporcional(ActuadorBase):

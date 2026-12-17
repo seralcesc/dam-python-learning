@@ -14,8 +14,11 @@
 
 import sys
 
-from actuadores.campo import ValvulaProporcional, VariadorBomba
-from contratos_iiot.dispositivo import ActuadorBase
+from Tema03_POO.p44_bus.actuadores.campo import (
+    ValvulaProporcional,
+    VariadorBomba,
+)
+from Tema03_POO.p44_bus.contratos_iiot.dispositivo import ActuadorBase
 
 
 def ejecutar_aplicacion():

@@ -1,4 +1,4 @@
-from optica_laser.generador import GeneradorLaser
+from Tema03_POO.p41_laser.optica_laser.generador import GeneradorLaser
 
 
 class CelulaSoldadura:

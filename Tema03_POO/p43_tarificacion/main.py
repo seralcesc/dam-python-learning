@@ -14,7 +14,10 @@
 
 import sys
 
-from logistica_planta.transporte import PorteInterno, PorteRefrigerado
+from Tema03_POO.p43_tarificacion.logistica_planta.transporte import (
+    PorteInterno,
+    PorteRefrigerado,
+)
 
 
 def ejecutar_aplicacion():

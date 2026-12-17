@@ -14,7 +14,9 @@
 
 import sys
 
-from celulas_soldadura.estacion_laser import CelulaSoldadura
+from Tema03_POO.p41_laser.celulas_soldadura.estacion_laser import (
+    CelulaSoldadura,
+)
 
 
 def ejecutar_aplicacion():
