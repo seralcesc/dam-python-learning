@@ -61,4 +61,4 @@ Rutas, archivos, ZIP, fechas, azar, matemáticas y procesos.
 
 - [Tema 01 · Introducción](../Tema01_IntroduccionPython/README.md)
 - [Tema 02 · Programación modular](../Tema02_ProgramacionModular/README.md)
-- [Tema 03 · POO](../Tema03_POO/)
+- [Tema 03 · POO: 45 proyectos](../Tema03_POO/README.md)

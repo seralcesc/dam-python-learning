@@ -1,8 +1,10 @@
 # Programación orientada a objetos
 
-[Índice general](../README.md) · [Proyectos del Tema 03](../../Tema03_POO/) · [Ejemplos ejecutables](ejemplos/README.md)
+[Índice general](../README.md) · [45 proyectos de POO](../../Tema03_POO/README.md) · [Ejemplos ejecutables](ejemplos/README.md)
 
 Las fichas siguen el orden de la Unidad 4 de clase. Cada ficha trata una duda concreta: qué pide el enunciado, cómo escribirlo, cuál es el resultado y qué errores son habituales.
+
+Para pasar de la ficha al código, el [índice por conceptos](../../Tema03_POO/README.md#índice-por-conceptos) enlaza directamente con los módulos de cada proyecto.
 
 ## Consulta rápida
 
